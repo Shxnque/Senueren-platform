@@ -442,8 +442,6 @@ body::before {
 .system-card:hover                     { transform: translateY(-3px); }
 .system-card.sys-quesen:hover::before  { background: linear-gradient(135deg, #4F8CFF, #22D3EE); }
 .system-card.sys-shinren:hover::before { background: linear-gradient(135deg, #22D3EE, #4F8CFF); }
-.system-card.sys-qarsar:hover::before  { background: linear-gradient(135deg, #34D399, #22D3EE); }
-.system-card.sys-diosen:hover::before  { background: linear-gradient(135deg, #4F8CFF, #34D399); }
 
 .system-card-inner {
   position: relative;
@@ -484,8 +482,6 @@ body::before {
 }
 .sys-quesen  .system-card-icon { color: #4F8CFF; background: rgba(79,140,255,0.08); border-color: rgba(79,140,255,0.20); }
 .sys-shinren .system-card-icon { color: #22D3EE; background: rgba(34,211,238,0.08); border-color: rgba(34,211,238,0.20); }
-.sys-qarsar  .system-card-icon { color: #34D399; background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.20); }
-.sys-diosen  .system-card-icon { color: #4F8CFF; background: linear-gradient(135deg, rgba(79,140,255,0.08), rgba(52,211,153,0.08)); border-color: rgba(79,140,255,0.22); }
 
 .system-card-chev {
   color: #64748B;
@@ -508,8 +504,6 @@ body::before {
   margin-top: 4px;
   font-weight: 600;
 }
-.sys-qarsar  .system-card-subtitle { color: #34D399; }
-.sys-diosen  .system-card-subtitle { color: #4F8CFF; }
 
 .system-card-desc {
   margin-top: 14px;

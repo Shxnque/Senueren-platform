@@ -4,7 +4,7 @@
     <loc>https://senueren.co.za/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://senueren.co.za/case-studies</loc>
@@ -16,7 +16,7 @@
     <loc>https://senueren.co.za/why</loc>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://senueren.co.za/quesen</loc>
@@ -61,18 +61,6 @@
     <lastmod>2026-09-26</lastmod>
   </url>
   <url>
-    <loc>https://senueren.co.za/qarsar</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <lastmod>2026-09-22</lastmod>
-  </url>
-  <url>
-    <loc>https://senueren.co.za/diosen</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <lastmod>2026-09-22</lastmod>
-  </url>
-  <url>
     <loc>https://senueren.co.za/legacy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -82,7 +70,7 @@
     <loc>https://senueren.co.za/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://senueren.co.za/faq</loc>

@@ -70,11 +70,11 @@ const SHINREN_HTML = `
 const routes = {
   "": {
     title: "Senueren — Sovereign Systems & Legacy Infrastructure",
-    description: "Senueren is a sovereign systems bureau engineering deterministic infrastructure for the autonomous economy: Quesen (AI agent authorization & governance), Shinren, Qarsar and Diosen — plus production-grade platform builds for founders and enterprises.",
+    description: "Senueren is a sovereign systems bureau engineering deterministic infrastructure for the autonomous economy: Quesen (AI agent authorization & governance) and Shinren (security research) — plus production-grade platform builds for founders and enterprises.",
     canonical: `${ORIGIN}/`,
     body: `
       <h1>Deterministic infrastructure for the autonomous economy.</h1>
-      <p>Senueren is a sovereign systems bureau. On the sovereign-systems side we engineer <a href="/quesen">Quesen</a> (deterministic risk decisions for autonomous agents), <a href="/shinren">Shinren</a>, <a href="/qarsar">Qarsar</a> and <a href="/diosen">Diosen</a>. We also build production-grade sites and platforms for founders and enterprises — same team, end to end.</p>
+      <p>Senueren is a sovereign systems bureau. On the sovereign-systems side we engineer <a href="/quesen">Quesen</a> (deterministic risk decisions for autonomous agents) and <a href="/shinren">Shinren</a> (evidence-gated security research). We also build production-grade sites and platforms for founders and enterprises — same team, end to end.</p>
       <p>Same input, same decision. Same evidence, same conclusion.</p>
       <ul>
         <li><a href="/quesen">Quesen — the deterministic decision layer</a></li>
@@ -296,30 +296,6 @@ curl -X POST ${API_BASE}/tsc/validate \\
       }
     }],
   },
-  "qarsar": {
-    title: "Qarsar — Strategic On-Chain Intelligence System | Senueren",
-    description: "Qarsar is Senueren's autonomous discovery-and-execution system for on-chain economic opportunities, built on an evidence-first hypothesis lifecycle with deterministic promotion gates.",
-    canonical: `${ORIGIN}/qarsar`,
-    body: `<h1>Qarsar — strategic intelligence system.</h1>
-      <p>Qarsar is Senueren's autonomous discovery-and-execution infrastructure for on-chain economic opportunities. Every candidate moves through an evidence-first hypothesis lifecycle — observed, back-tested, validated — with deterministic promotion gates, so nothing reaches execution on a hunch.</p>
-      <p>Qarsar shares the Senueren spine: the same reproducibility and evidence discipline that powers <a href="/quesen">Quesen</a>'s decision layer governs which strategies are allowed to act.</p>
-      <ul>
-        <li><a href="/why">Why deterministic trust matters</a></li>
-        <li><a href="/evidence">Evidence &amp; verification</a></li>
-      </ul>`,
-  },
-  "diosen": {
-    title: "Diosen — Quantitative Intelligence System | Senueren",
-    description: "Diosen is Senueren's institutional-grade quantitative intelligence system: research, simulation and decision-support flowing through a progressive validation lifecycle with pre-registered thresholds.",
-    canonical: `${ORIGIN}/diosen`,
-    body: `<h1>Diosen — quantitative intelligence system.</h1>
-      <p>Diosen is Senueren's institutional-grade quantitative intelligence system. Research, simulation and decision-support flow through a progressive validation lifecycle with pre-registered thresholds and statistical confidence — the same evidence-over-opinion culture that governs every Senueren system.</p>
-      <p>Diosen consumes market and research data and produces decision-support; it does not act without passing its promotion gates. It is a sibling to <a href="/qarsar">Qarsar</a> and shares the <a href="/quesen">Quesen</a> discipline of reproducible, auditable conclusions.</p>
-      <ul>
-        <li><a href="/why">The deterministic-trust thesis</a></li>
-        <li><a href="/about">About Senueren</a></li>
-      </ul>`,
-  },
   "legacy": {
     title: "Legacy Infrastructure — Bespoke Sites & Platforms for Founders | Senueren",
     description: "Senueren designs and builds bespoke legacy infrastructure — production websites and platforms for founders, brands and operators — architected, built and maintained end to end by the same team.",
@@ -334,10 +310,10 @@ curl -X POST ${API_BASE}/tsc/validate \\
   },
   "about": {
     title: "About Senueren — Cape Town Sovereign-Systems Studio",
-    description: "Senueren is a sovereign systems bureau in Cape Town, South Africa engineering deterministic infrastructure for the autonomous economy — Quesen, Shinren, Qarsar, Diosen — and production-grade platforms for founders and enterprises.",
+    description: "Senueren is a sovereign systems bureau in Cape Town, South Africa engineering deterministic infrastructure for the autonomous economy — Quesen and Shinren — and production-grade platforms for founders and enterprises.",
     canonical: `${ORIGIN}/about`,
     body: `<h1>About Senueren.</h1>
-      <p>Senueren is a sovereign systems bureau based in Cape Town, South Africa. We build deterministic infrastructure for the autonomous economy — <a href="/quesen">Quesen</a> (agent decision layer), <a href="/shinren">Shinren</a> (security research), <a href="/qarsar">Qarsar</a> (on-chain intelligence) and <a href="/diosen">Diosen</a> (quantitative intelligence) — and, on the legacy-infrastructure side, bespoke <a href="/legacy">sites and platforms</a> for founders and brands.</p>
+      <p>Senueren is a sovereign systems bureau based in Cape Town, South Africa. We build deterministic infrastructure for the autonomous economy — <a href="/quesen">Quesen</a> (agent decision layer) and <a href="/shinren">Shinren</a> (security research) — and, on the legacy-infrastructure side, bespoke <a href="/legacy">sites and platforms</a> for founders and brands.</p>
       <p>Our institutional culture is fixed: evidence over assumptions, data over opinions, reproducibility, honest retirement of weak ideas, and no popularity-as-evidence. Same team, end to end.</p>
       <ul>
         <li><a href="/why">Why deterministic trust matters</a></li>

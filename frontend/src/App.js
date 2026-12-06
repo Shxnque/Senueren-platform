@@ -1,15 +1,15 @@
 import { useState, useEffect, useRef } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import {
   ArrowRight, Menu, X, Mail, MapPin, MessageCircle,
   Shield, Brain, Network, Cpu, Lock,
-  Eye, Layers, ChevronRight, ChevronDown, Globe, Server,
+  Eye, Layers, ChevronRight, Globe, Server,
   Activity, Radar, Sparkles, GitBranch, Terminal, LineChart, Zap
 } from "lucide-react";
 import SenuerenLogo from "./components/SenuerenLogo";
 import { SenuerenLogoFull } from "./components/SenuerenLogo";
-import { QuesenPage, ShinrenPage, QarsarPage, DiosenPage } from "./components/SystemPages";
+import { QuesenPage, ShinrenPage } from "./components/SystemPages";
 import WhyPage from "./components/WhyPage";
 import LegacyPage from "./components/LegacyPage";
 import QuesenServersPage from "./components/QuesenServersPage";
@@ -118,7 +118,6 @@ const ScrollToTop = () => {
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [systemsOpen, setSystemsOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -126,11 +125,11 @@ const Navbar = () => {
     window.addEventListener("scroll", h);
     return () => window.removeEventListener("scroll", h);
   }, []);
-  useEffect(() => { setIsOpen(false); setSystemsOpen(false); }, [location]);
+  useEffect(() => { setIsOpen(false); }, [location]);
 
   // Primary information architecture — a developer-first journey that surfaces
-  // the highest-value Quesen path. Ancillary systems (Shinren/Qarsar/Diosen)
-  // are grouped under "Systems"; Legacy/About/Why live in the footer.
+  // the highest-value Quesen path, with Shinren alongside it.
+  // Legacy/About/Why live in the footer.
   const primary = [
     { to: "/", label: "Home" },
     { to: "/quesen", label: "Quesen" },
@@ -138,14 +137,9 @@ const Navbar = () => {
     { to: "/try", label: "Try" },
     { to: "/evidence", label: "Evidence" },
     { to: "/faq", label: "FAQ" },
-  ];
-  const systems = [
     { to: "/shinren", label: "Shinren" },
-    { to: "/qarsar", label: "Qarsar" },
-    { to: "/diosen", label: "Diosen" },
   ];
   const DOCS_URL = "https://github.com/Shxnque/quesen#readme";
-  const systemsActive = systems.some((s) => s.to === location.pathname);
   const linkCls = (active) =>
     `text-sm font-medium transition-colors duration-300 ${active ? "text-[#00FFD4]" : "text-[#E8EDF2] hover:text-[#00FFD4]"}`;
 
@@ -162,24 +156,6 @@ const Navbar = () => {
             ))}
             <a href={DOCS_URL} target="_blank" rel="noopener noreferrer" data-testid="nav-docs"
               className={linkCls(false)}>Docs</a>
-            <div className="relative"
-              onMouseEnter={() => setSystemsOpen(true)}
-              onMouseLeave={() => setSystemsOpen(false)}>
-              <button type="button" data-testid="nav-systems"
-                onClick={() => setSystemsOpen((v) => !v)}
-                aria-haspopup="true" aria-expanded={systemsOpen}
-                className={`inline-flex items-center gap-1 ${linkCls(systemsActive)}`}>
-                Systems <ChevronDown size={14} className={`transition-transform ${systemsOpen ? "rotate-180" : ""}`} />
-              </button>
-              {systemsOpen && (
-                <div className="absolute right-0 mt-3 w-44 rounded-xl border border-[#1A2332] bg-[#0A0E17] shadow-2xl py-2" data-testid="nav-systems-menu">
-                  {systems.map((s) => (
-                    <Link key={s.to} to={s.to} data-testid={`nav-systems-${s.label.toLowerCase()}`}
-                      className={`block px-4 py-2 text-sm transition-colors ${location.pathname === s.to ? "text-[#00FFD4]" : "text-[#E8EDF2] hover:text-[#00FFD4] hover:bg-[#111A29]"}`}>{s.label}</Link>
-                  ))}
-                </div>
-              )}
-            </div>
             <Link to="/contact" data-testid="nav-contact"
               className={linkCls(location.pathname === "/contact")}>Contact</Link>
           </div>
@@ -197,15 +173,6 @@ const Navbar = () => {
             ))}
             <a href={DOCS_URL} target="_blank" rel="noopener noreferrer"
               className="block text-xl font-medium text-[#E8EDF2]">Docs</a>
-            <div className="pt-1">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#8B9BB4] mb-3 font-['Outfit']">Systems</p>
-              <div className="space-y-4 pl-3">
-                {systems.map((s) => (
-                  <Link key={s.to} to={s.to}
-                    className={`block text-lg font-medium transition-colors ${location.pathname === s.to ? "text-[#00FFD4]" : "text-[#E8EDF2]"}`}>{s.label}</Link>
-                ))}
-              </div>
-            </div>
             <Link to="/contact"
               className={`block text-xl font-medium transition-colors ${location.pathname === "/contact" ? "text-[#00FFD4]" : "text-[#E8EDF2]"}`}>Contact</Link>
           </div>
@@ -225,7 +192,7 @@ const Footer = () => (
             <span className="text-2xl logo-chrome">SENUEREN</span>
           </div>
           <p className="text-[#8B9BB4] text-sm leading-relaxed max-w-md mb-4">
-            Senueren is a sovereign systems bureau. We engineer deterministic decision, authority and evidence infrastructure for the autonomous economy — Quesen, Shinren, Qarsar and Diosen — and build production-grade platforms for founders and enterprises. One team, end to end. Cape Town, global.
+            Senueren is a sovereign systems bureau. We engineer deterministic decision, authority and evidence infrastructure for the autonomous economy — Quesen and Shinren — and build production-grade platforms for founders and enterprises. One team, end to end. Cape Town, global.
           </p>
           <p className="text-[#1A2332] text-xs mt-6">Cape Town, South Africa</p>
         </div>
@@ -291,15 +258,13 @@ const Footer = () => (
 // Internal health endpoint constant. NEVER rendered in visible copy.
 const HEALTH_BASE = "https://api.senueren.co.za";
 
-/* Orbital systems diagram — SVG core + 4 orbiting nodes.
+/* Orbital systems diagram — SVG core + 2 orbiting nodes.
    Container rotates slowly; each node counter-rotates to keep labels legible.
    Respects prefers-reduced-motion via the CSS class .orbit-container. */
 const OrbitalDiagram = () => {
   const nodes = [
     { key: "quesen",  label: "Quesen",  hue: "#22D3EE", accent: "#4F8CFF", angle:   0, icon: <Cpu size={14} />,     to: "/quesen"  },
-    { key: "shinren", label: "Shinren", hue: "#22D3EE", accent: "#22D3EE", angle:  90, icon: <Eye size={14} />,     to: "/shinren" },
-    { key: "qarsar",  label: "Qarsar",  hue: "#34D399", accent: "#34D399", angle: 180, icon: <Shield size={14} />,  to: "/qarsar"  },
-    { key: "diosen",  label: "Diosen",  hue: "#4F8CFF", accent: "#34D399", angle: 270, icon: <Network size={14} />, to: "/diosen"  },
+    { key: "shinren", label: "Shinren", hue: "#22D3EE", accent: "#22D3EE", angle: 180, icon: <Eye size={14} />,     to: "/shinren" },
   ];
   return (
     <div className="orbital-panel" data-testid="home-hero-orbital-diagram">
@@ -344,7 +309,7 @@ const OrbitalDiagram = () => {
             fill="#94A3B8" fontFamily="Outfit, sans-serif">SENUEREN</text>
         </svg>
 
-        {/* Rotating layer with 4 orbiting nodes */}
+        {/* Rotating layer with 2 orbiting nodes */}
         <div className="orbit-container">
           {nodes.map((n) => (
             <Link
@@ -493,7 +458,7 @@ const LiveProof = () => {
 const HomePage = () => {
   useSEO({
     title: "Senueren — Sovereign Systems Bureau for the Autonomous Economy",
-    description: "Senueren is a sovereign systems bureau engineering deterministic infrastructure for autonomous AI agents — Quesen (agent authorization & governance), Shinren, Qarsar and Diosen. Same team, end to end, from Cape Town.",
+    description: "Senueren is a sovereign systems bureau engineering deterministic infrastructure for autonomous AI agents — Quesen (agent authorization & governance) and Shinren (security research). Same team, end to end, from Cape Town.",
     path: "/",
   });
 
@@ -515,24 +480,6 @@ const HomePage = () => {
       desc: "Discipline-first security research infrastructure for on-chain autonomous systems. Every finding evidence-gated before it reaches a customer.",
       href: "/shinren",
       signatureClass: "sys-shinren",
-    },
-    {
-      key: "qarsar",
-      icon: <Shield size={22} />,
-      title: "Qarsar",
-      subtitle: "Strategic Intelligence System",
-      desc: "Autonomous discovery and execution infrastructure for on-chain economic opportunities. Evidence-first hypothesis lifecycle with deterministic promotion gates.",
-      href: "/qarsar",
-      signatureClass: "sys-qarsar",
-    },
-    {
-      key: "diosen",
-      icon: <Network size={22} />,
-      title: "Diosen",
-      subtitle: "Quantitative Intelligence System",
-      desc: "Institutional-grade quantitative intelligence. Research, simulation, and decision-support flowing through a progressive validation lifecycle.",
-      href: "/diosen",
-      signatureClass: "sys-diosen",
     },
   ];
 
@@ -568,7 +515,7 @@ const HomePage = () => {
               </FadeIn>
               <FadeIn delay={160}>
                 <p className="mt-7 text-[15px] md:text-lg text-[#94A3B8] leading-relaxed max-w-xl">
-                  Four reinforcing systems engineered from first principles.
+                  Two reinforcing systems engineered from first principles.
                   Same input, same decision. Same evidence, same conclusion.
                   Alongside them we design and build legacy infrastructure for
                   founders, brands and operators, end to end.
@@ -623,7 +570,7 @@ const HomePage = () => {
               <FadeIn>
                 <div className="accent-bar w-12 mb-6" />
                 <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#22D3EE] mb-3">Operational Primitives</p>
-                <h2 className="text-3xl md:text-4xl font-bold text-white font-['Outfit'] tracking-tight">The four systems.</h2>
+                <h2 className="text-3xl md:text-4xl font-bold text-white font-['Outfit'] tracking-tight">The two systems.</h2>
                 <p className="text-[#94A3B8] mt-4 text-sm leading-relaxed">
                   Each system stands alone commercially.
                   Together they form the deterministic trust layer of the autonomous economy, with Quesen as the shared spine.
@@ -764,7 +711,7 @@ const HomePage = () => {
 const AboutPage = () => {
   useSEO({
     title: "About, Senueren",
-    description: "Senueren is a sovereign systems bureau in Cape Town engineering deterministic autonomous-agent infrastructure (Quesen, Shinren, Qarsar, Diosen) and production-grade platform builds. Founded by Quelum Wilson.",
+    description: "Senueren is a sovereign systems bureau in Cape Town engineering deterministic autonomous-agent infrastructure (Quesen, Shinren) and production-grade platform builds. Founded by Quelum Wilson.",
     path: "/about",
   });
   return (
@@ -790,7 +737,7 @@ const AboutPage = () => {
                 Senueren is a sovereign systems bureau engineering proprietary intelligence and security infrastructure across autonomous-agent systems and decentralized protocols, alongside production-grade platform builds for founders and enterprises. We ship considered work, maintain it after launch, and engage selectively and deliberately.
               </p>
               <p className="text-[#8B9BB4] leading-relaxed">
-                Our four operational primitives, Shinren, Quesen, Qarsar, and Diosen, form closed-loop systems for identifying, modelling, governing and structuring information across complex protocol environments. Our legacy-infrastructure work covers everything from brand sites to full-stack platforms, built with the same discipline as the sovereign stack.
+                Our two operational primitives, Quesen and Shinren, form closed-loop systems for identifying, modelling, governing and structuring information across complex protocol environments. Our legacy-infrastructure work covers everything from brand sites to full-stack platforms, built with the same discipline as the sovereign stack.
               </p>
             </div>
           </FadeIn>
@@ -858,7 +805,7 @@ const AboutPage = () => {
                   ["Founder", "Quelum Wilson"],
                   ["Headquarters", "Cape Town, South Africa"],
                   ["Core offering", "Quesen — a deterministic decision, authority & evidence layer for autonomous agents"],
-                  ["Primitives", "Quesen, Shinren, Qarsar, Diosen"],
+                  ["Primitives", "Quesen, Shinren"],
                   ["Services", "Agent Surface Review (agent/MCP boundary security); pre-audit smart-contract review; legacy-infrastructure builds"],
                   ["Category", "AI-agent authorization / runtime governance (the decision after authentication)"],
                   ["Response time", "Within one working day"],
@@ -1120,12 +1067,12 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/shinren" element={<ShinrenPage />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
-          <Route path="/qarsar" element={<QarsarPage />} />
-          <Route path="/diosen" element={<DiosenPage />} />
           <Route path="/legacy" element={<LegacyPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          {/* Unknown or retired URLs land on the home page instead of an empty shell. */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Footer />
       </div>

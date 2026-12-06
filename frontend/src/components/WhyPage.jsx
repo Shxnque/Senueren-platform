@@ -63,7 +63,7 @@ const Card = ({ icon, title, desc }) => (
 export const WhyPage = () => {
   useSEO({
     title: "Why Senueren, Engineering Autonomous Infrastructure",
-    description: "Senueren is an autonomous infrastructure company. Four reinforcing systems, Quesen, Shinren, Qarsar, Diosen, engineered to serve the autonomous economy: deterministic, auditable, and defensible under scrutiny.",
+    description: "Senueren is an autonomous infrastructure company. Two reinforcing systems, Quesen and Shinren, engineered to serve the autonomous economy: deterministic, auditable, and defensible under scrutiny.",
     path: "/why",
   });
 
@@ -93,24 +93,22 @@ export const WhyPage = () => {
           <SectionHeader eyebrow="Audiences" title="Built for three readers at once." />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card icon={<Cpu size={22} />} title="For developers" desc="A small, opinionated integration surface. Framework-neutral SDKs. Three lines to your first deterministic decision. No LLM, no vendor lock-in." />
-            <Card icon={<LineChart size={22} />} title="For investors" desc="One platform, four reinforcing products. A single deterministic engine feeds risk, security, discovery, and trading, with a public developer surface driving distribution." />
+            <Card icon={<LineChart size={22} />} title="For investors" desc="One platform, two reinforcing products. A single deterministic engine feeds risk and security, with a public developer surface driving distribution." />
             <Card icon={<Building2 size={22} />} title="For enterprise buyers" desc="Auditable, reproducible, framework-neutral. Every response is versioned. Every decision is defensible under scrutiny. Deploy where it matters." />
           </div>
         </section>
 
-        {/* The four products */}
+        {/* The two products */}
         <section>
           <SectionHeader
             eyebrow="Platform"
-            title="One platform. Four reinforcing products."
+            title="One platform. Two reinforcing products."
             subtitle="Each product stands alone commercially. Together they form a coherent trust layer for autonomous systems, with the Quesen decision engine as the shared spine."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               { icon: <Shield size={22} />, name: "Quesen", tag: "Deterministic trust infrastructure", desc: "The decision layer. Every autonomous action passes through it. Same input, same decision." },
               { icon: <Radar size={22} />, name: "Shinren", tag: "Autonomous protocol intelligence", desc: "The security research spine. Every finding is evidence-gated before it reaches a customer." },
-              { icon: <Network size={22} />, name: "Qarsar", tag: "Strategic intelligence & discovery", desc: "The opportunity engine. Continuous survey of the on-chain landscape. Deterministic promotion gates." },
-              { icon: <Binary size={22} />, name: "Diosen", tag: "Quantitative intelligence system", desc: "The research and decision spine. Evidence-driven quantitative intelligence flowing through a progressive validation lifecycle." },
             ].map((p) => (
               <Card key={p.name} icon={p.icon} title={`${p.name}, ${p.tag}`} desc={p.desc} />
             ))}
