@@ -100,7 +100,7 @@ const PillGroup = ({ items }) => (
 
 export const QuesenPage = () => {
   useSEO({
-    title: "Quesen, Deterministic Risk Infrastructure for Autonomous Agents | Senueren",
+    title: "Quesen — Deterministic AI Agent Authorization, Governance & Decision Infrastructure",
     description: "Quesen is a deterministic decision infrastructure for autonomous agents. Same input, same decision, no LLM in the scoring path, fully replayable audit trail. Trusted by autonomous systems that cannot afford probabilistic risk.",
     path: "/quesen",
   });
@@ -166,7 +166,7 @@ export const QuesenPage = () => {
             <InfoCard icon={<Shield size={22} />} title="Deterministic scoring" desc="Normalized-input decision engine combining structural, behavioural, and semantic signals via versioned rules." />
             <InfoCard icon={<GitBranch size={22} />} title="Conflict matrix" desc="An explicit, expanding set of adversarial-pattern predicates. Every trigger carries a stable ID and human-readable justification." />
             <InfoCard icon={<Network size={22} />} title="On-chain enrichment" desc="Optional, chain-agnostic enrichment across major EVM networks. Deterministic contract-state signals wired into the decision path." />
-            <InfoCard icon={<Terminal size={22} />} title="MCP-native" desc="Native stdio server. Works out of the box with Claude Desktop, Cursor, Windsurf, Zed, Cline, Continue, and Roo Code." />
+            <InfoCard icon={<Terminal size={22} />} title="MCP endpoint" desc="Hosted Model Context Protocol endpoint over Streamable HTTP at api.senueren.co.za/mcp. Five tools: validate, simulate, report, health, version. For MCP clients that support remote HTTP servers." />
             <InfoCard icon={<Code2 size={22} />} title="Framework surfaces" desc="Python · JavaScript / TypeScript · LangChain / LangGraph · CrewAI · AutoGen · raw HTTP." />
             <InfoCard icon={<Layers size={22} />} title="Multi-tenant + metered" desc="Per-key pricing, per-minute rate limiting, isolated key registries. Zero external dependencies for scale." />
           </div>
@@ -206,7 +206,7 @@ if ((await q.validate(signals)).decision === "SKIP") return;`}</CodeBlock>
               { name: "quesen-crewai", desc: "CrewAI tool integration.", url: "https://github.com/Shxnque/quesen-crewai" },
               { name: "quesen-autogen", desc: "AutoGen v0.4+ function-tool integration.", url: "https://github.com/Shxnque/quesen-autogen" },
               { name: "quesen-sdk-js", desc: "Official JavaScript / TypeScript SDK. Published on npm (npm i quesen-sdk).", url: "https://github.com/Shxnque/quesen-sdk-js" },
-              { name: "MCP · stdio", desc: "Native server for Claude Desktop, Cursor, Windsurf, Zed, Cline, Continue, Roo Code.", url: "https://github.com/Shxnque/quesen-sdk-py" },
+              { name: "MCP · Streamable HTTP", desc: "Hosted endpoint at api.senueren.co.za/mcp. Configuration guide in the public repository.", url: "https://github.com/Shxnque/quesen/blob/main/docs/mcp.md" },
             ].map((r) => (
               <a key={r.name} href={r.url} target={r.url.startsWith("http") ? "_blank" : undefined} rel={r.url.startsWith("http") ? "noreferrer" : undefined} className="group bg-[#0B1424]/70 border border-white/[0.06] rounded-xl p-5 hover:border-[#22D3EE]/40 transition-all backdrop-blur">
                 <div className="flex items-start justify-between mb-2">
@@ -267,7 +267,7 @@ if ((await q.validate(signals)).decision === "SKIP") return;`}</CodeBlock>
 
 export const ShinrenPage = () => {
   useSEO({
-    title: "Shinren, Security Research Infrastructure for On-Chain Systems | Senueren",
+    title: "Shinren — Protocol Intelligence & Security Research | Senueren",
     description: "Shinren is Senueren's security research infrastructure for autonomous on-chain systems. Evidence-first analysis, discipline-driven findings pipeline, gated on-chain triage.",
     path: "/shinren",
   });

@@ -299,15 +299,28 @@ const EngineProbe = () => {
   useEffect(() => {
     let alive = true;
     const controller = new AbortController();
+    // Bounded so a stalled connection ends as "Unreachable" instead of "Checking" forever.
+    const bounded = async (url) => {
+      const attempt = new AbortController();
+      const onUnmount = () => attempt.abort();
+      controller.signal.addEventListener("abort", onUnmount);
+      const timer = setTimeout(() => attempt.abort(), 8000);
+      try {
+        return await fetch(url, { signal: attempt.signal, cache: "no-store" });
+      } finally {
+        clearTimeout(timer);
+        controller.signal.removeEventListener("abort", onUnmount);
+      }
+    };
     (async () => {
       try {
         const t0 = performance.now();
-        const h = await fetch(`${HEALTH_BASE}/health`, { signal: controller.signal, cache: "no-store" });
+        const h = await bounded(`${HEALTH_BASE}/health`);
         const t1 = performance.now();
         if (!h.ok) throw new Error("health");
         let version = null, schema = null, thresholds = null, weights = null;
         try {
-          const v = await fetch(`${HEALTH_BASE}/version`, { signal: controller.signal, cache: "no-store" });
+          const v = await bounded(`${HEALTH_BASE}/version`);
           if (v.ok) {
             const j = await v.json();
             version = j.engine_version || null;
@@ -398,7 +411,7 @@ const XDOMAIN_FIXTURE = "https://github.com/Shxnque/quesen/blob/main/evaluation/
 
 const EvidencePage = () => {
   useSEO({
-    title: "Engineering Evidence, Verified External Work | Senueren",
+    title: "Quesen Evidence — Independently Verifiable Production Proof",
     description: "Senueren’s verified external engineering: merged upstream contributions, open PRs, and Quesen’s live deterministic decision layer. Every status audited against live GitHub state. No inflated claims.",
     path: "/evidence",
   });

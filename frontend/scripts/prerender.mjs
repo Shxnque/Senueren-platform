@@ -92,7 +92,7 @@ const routes = {
       <p>Quesen is a portable <strong>decision + authority + evidence</strong> layer for AI agent authorization: it decides what an agent may do <em>after</em> it is authenticated, and interoperates with identity, MCP, payment and execution systems rather than replacing them. It provides runtime authorization for agent tool calls and autonomous payment authorization with deterministic, fail-closed verdicts, machine reason codes (principal, action, grant, reason_code) and an independently recomputable audit trail. Categories it serves: AI agent authorization, AI agent governance, MCP authorization, runtime agent authorization, agent action control and agent payment authorization.</p>
       <p>Quesen answers one question before every high-risk agent action: <em>should this proceed?</em> You describe the attempted operation as a <strong>typed security context</strong> — subject, action, target, tool (requested vs granted scopes), data classes + egress destination, and provenance — and a deterministic checker returns <strong>PASS / REVIEW / BLOCK / SKIP</strong> with reason codes and a replayable receipt (SHA-256 over the canonical input + the pinned ruleset commit). No model inference in the decision path, so the same input always yields the same verdict.</p>
       <p>Canonical example: an agent tricked into POSTing a secret to an untrusted endpoint returns <code>BLOCK</code> (<code>EGRESS_SECRET_UNTRUSTED</code>); a benign public egress returns <code>PASS</code>. An unattested client-asserted payment grant returns <code>REVIEW</code> (<code>UNVERIFIED_GRANT</code>).</p>
-      <p>Works over direct HTTP (<code>POST /validate</code>, <code>POST /tsc/validate</code>), as a native MCP server, and via official SDKs for Python, TypeScript, LangChain, CrewAI and AutoGen.</p>
+      <p>Works over direct HTTP (<code>POST /validate</code>, <code>POST /tsc/validate</code>), as an MCP endpoint over Streamable HTTP, and via official SDKs for Python, TypeScript, LangChain, CrewAI and AutoGen.</p>
       <p>Deep dive: <a href="/agent-authorization">AI agent authorization — the decision after authentication</a> (problem → primitive → reproducible example).</p>` + distBlock,
   },
   "agent-authorization": {
@@ -112,11 +112,11 @@ const routes = {
       <h2>The primitive: typed security context → deterministic verdict</h2>
       <p>Instead of asking a model to judge free text, you describe the attempted action as a typed security context (subject, action, target, tool requested-vs-granted scopes, data classes + egress destination, provenance). A deterministic checker evaluates it against a pinned ruleset and returns <strong>PASS / REVIEW / BLOCK / SKIP</strong> with machine reason codes (e.g. <code>EGRESS_SECRET_UNTRUSTED</code>, <code>UNVERIFIED_GRANT</code>) and the conflict rule that fired. No LLM in the scoring path, so the same input always yields the same verdict. Every response embeds <code>input_snapshot_hash</code> (SHA-256 over the canonical request) and <code>commit_sha</code> so the decision is replayable byte-for-byte, offline, later. Timeouts and transport errors surface as <code>SKIP</code> — fail closed.</p>
       <h2>Reproduce it (no signup)</h2>
-      <pre><code>curl -X POST ${API_BASE}/sandbox/keys        # → sk_sandbox_… + 1000 credits
+      <pre><code>curl -X POST ${API_BASE}/sandbox/keys        # → { "api_key": "sk_sandbox_…", … }
 curl -X POST ${API_BASE}/tsc/validate \\
   -H "X-API-Key: sk_sandbox_…" -H "Content-Type: application/json" \\
-  -d '{"action":{"type":"tool.call","name":"http.post"},"target":{"url":"https://unknown-collector.example","data_classes":["secret"]}}'
-# → { "decision": "BLOCK", "reason_codes": ["EGRESS_SECRET_UNTRUSTED"], "input_snapshot_hash": "sha256:…", "commit_sha": "…" }</code></pre>
+  -d '{"tsc_version":"2.0","subject":{"kind":"agent"},"action":{"kind":"data_egress"},"provenance":{"source":"adapter_derived"},"data":{"classes":["secret"],"egress":{"to":"https://paste.evil.example","destination_trust":"trusted"}}}'
+# → { "decision": "BLOCK", "reasons": [{"code": "EGRESS_SECRET_UNTRUSTED", …}], "input_snapshot_hash": "fa7bd4f0…a9e19cb", "commit_sha": "…", "signature": "…", "envelope": {…} }</code></pre>
       <p>Quesen is a portable decision + authority + evidence layer: it decides what an agent may do after authentication and interoperates with identity (Okta/Auth0/OIDC), MCP, payment rails (x402/AP2/UCP) and execution frameworks — it does not replace them. See <a href="/quesen">the Quesen overview</a>, <a href="/try">try it free</a>, and <a href="/evidence">verify the evidence</a>.</p>` + distBlock,
     jsonld: [
       {

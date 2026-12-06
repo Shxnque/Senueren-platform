@@ -104,7 +104,7 @@ const FadeIn = ({ children, delay = 0, className = "" }) => {
 /* ── Shared Components ── */
 
 const Logo = () => (
-  <Link to="/" className="flex items-center" aria-label="Senueren, Home">
+  <Link to="/" className="flex items-center" aria-label="Senueren home">
     <SenuerenLogo className="h-12 md:h-14 w-auto" />
   </Link>
 );
@@ -349,16 +349,32 @@ const LiveProof = () => {
     let alive = true;
     const controller = new AbortController();
 
+    // A probe that never settles would leave the card on "Checking" for good, so every
+    // request is bounded: no answer within PROBE_TIMEOUT_MS is reported as "Unreachable".
+    const PROBE_TIMEOUT_MS = 8000;
+    const bounded = async (url) => {
+      const attempt = new AbortController();
+      const onUnmount = () => attempt.abort();
+      controller.signal.addEventListener("abort", onUnmount);
+      const timer = setTimeout(() => attempt.abort(), PROBE_TIMEOUT_MS);
+      try {
+        return await fetch(url, { signal: attempt.signal, cache: "no-store" });
+      } finally {
+        clearTimeout(timer);
+        controller.signal.removeEventListener("abort", onUnmount);
+      }
+    };
+
     const probe = async () => {
       try {
         const t0 = performance.now();
-        const healthRes = await fetch(`${HEALTH_BASE}/health`, { signal: controller.signal, cache: "no-store" });
+        const healthRes = await bounded(`${HEALTH_BASE}/health`);
         const t1 = performance.now();
         const healthOk = healthRes.ok;
         let version = null, reportSchema = null;
         if (healthOk) {
           try {
-            const versionRes = await fetch(`${HEALTH_BASE}/version`, { signal: controller.signal, cache: "no-store" });
+            const versionRes = await bounded(`${HEALTH_BASE}/version`);
             if (versionRes.ok) {
               const j = await versionRes.json();
               version = j.engine_version || null;
@@ -662,7 +678,7 @@ const HomePage = () => {
               </div>
               <h3 className="cta-lane-title">Integrate deterministic risk in three lines.</h3>
               <p className="cta-lane-desc">
-                Python · JavaScript / TypeScript · LangChain · CrewAI · AutoGen · native MCP stdio server.
+                Python · JavaScript / TypeScript · LangChain · CrewAI · AutoGen · MCP over Streamable HTTP.
                 Same interface, deterministic responses, versioned by construction.
               </p>
               <div className="cta-lane-actions">
@@ -710,7 +726,7 @@ const HomePage = () => {
 
 const AboutPage = () => {
   useSEO({
-    title: "About, Senueren",
+    title: "About Senueren — Cape Town Sovereign-Systems Studio",
     description: "Senueren is a sovereign systems bureau in Cape Town engineering deterministic autonomous-agent infrastructure (Quesen, Shinren) and production-grade platform builds. Founded by Quelum Wilson.",
     path: "/about",
   });
@@ -883,7 +899,7 @@ const AboutPage = () => {
 
 const ContactPage = () => {
   useSEO({
-    title: "Contact, Senueren",
+    title: "Contact Senueren — Quesen Access, Integrations & Engagements",
     description: "Get in touch with Senueren. Cape Town, South Africa. We reply within one working day.",
     path: "/contact",
   });

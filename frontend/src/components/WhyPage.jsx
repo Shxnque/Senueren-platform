@@ -62,7 +62,7 @@ const Card = ({ icon, title, desc }) => (
 
 export const WhyPage = () => {
   useSEO({
-    title: "Why Senueren, Engineering Autonomous Infrastructure",
+    title: "Why Deterministic Trust Matters — Senueren",
     description: "Senueren is an autonomous infrastructure company. Two reinforcing systems, Quesen and Shinren, engineered to serve the autonomous economy: deterministic, auditable, and defensible under scrutiny.",
     path: "/why",
   });

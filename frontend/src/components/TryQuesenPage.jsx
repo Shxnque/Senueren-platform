@@ -7,7 +7,7 @@ import { ArrowRight, KeyRound, Loader2, Check, Copy, Terminal, BookOpen, Play, S
  *
  * Real end-to-end: self-serve a sandbox key, then run an actual action against
  * the live deterministic engine (/validate) and see the real verdict, risk
- * score, reason codes and a replayable, signed receipt. No signup, no card.
+ * score, reason codes and a replayable receipt (input hash + engine commit). No signup, no card.
  */
 
 const API_BASE = "https://api.senueren.co.za";
@@ -37,7 +37,7 @@ const useSEO = () => {
       const m = document.createElement("meta"); m.setAttribute("name", "description"); return m;
     });
     desc.setAttribute("content",
-      "Try Quesen live: self-serve a free sandbox key and run a real action against the deterministic engine — PROCEED / REVIEW / SKIP with reason codes and a signed, replayable receipt.");
+      "Try Quesen live: self-serve a free sandbox key and run a real action against the deterministic engine — PROCEED / REVIEW / SKIP with reason codes and a replayable receipt (input hash + engine commit).");
     const canon = ensure('link[rel="canonical"]', () => {
       const l = document.createElement("link"); l.setAttribute("rel", "canonical"); return l;
     });
@@ -119,12 +119,12 @@ export default function TryQuesenPage() {
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold tracking-[0.12em] uppercase text-[#22D3EE] bg-[#22D3EE]/10 border border-[#22D3EE]/25">
           Live demo · developer activation
         </span>
-        <h1 className="mt-6 text-4xl md:text-5xl font-bold text-[#E8EDF2] tracking-tight">Try Quesen, live</h1>
+        <h1 className="mt-6 text-4xl md:text-5xl font-bold text-[#E8EDF2] tracking-tight">Try Quesen live</h1>
         <p className="mt-5 text-lg text-[#94A3B8] leading-relaxed">
           Quesen is a deterministic pre-decision engine for autonomous agents: before a high-impact action runs,
           it returns <span className="text-[#34D399] font-semibold">PROCEED</span>,{" "}
           <span className="text-[#FBBF24] font-semibold">REVIEW</span>, or <span className="text-[#F87171] font-semibold">SKIP</span> with
-          reason codes and a signed, replayable receipt. Run a real action against the live engine below — no signup, no card.
+          reason codes and a replayable receipt (input hash + engine commit). Ed25519-signed receipts are issued by the typed endpoint, POST /tsc/validate. Run a real action against the live engine below — no signup, no card.
         </p>
 
         {/* Step 1 — get a key */}

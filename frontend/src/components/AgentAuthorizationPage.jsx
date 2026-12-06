@@ -73,7 +73,7 @@ const VERDICTS = [
   { v: "PASS", color: "#34D399", icon: <CheckCircle2 size={16} />, d: "The action is within granted authority and provenance checks hold. Proceed." },
   { v: "REVIEW", color: "#FBBF24", icon: <AlertTriangle size={16} />, d: "Authority is plausible but unverified. Escalate to a human or a stronger grant." },
   { v: "BLOCK", color: "#F87171", icon: <Ban size={16} />, d: "A conflict rule fired (e.g. secret egress to an untrusted destination). Refuse." },
-  { v: "SKIP", color: "#94A3B8", icon: <ShieldCheck size={16} />, d: "The engine could not decide safely (timeout / transport error). Fail closed — do not act." },
+  { v: "SKIP", color: "#94A3B8", icon: <ShieldCheck size={16} />, d: "The engine declined to rule: not enough typed context to reach a supported verdict. Fail closed — do not act." },
 ];
 
 const AgentAuthorizationPage = () => {
@@ -213,33 +213,47 @@ const AgentAuthorizationPage = () => {
           <SectionHeader
             eyebrow="Reproduce it yourself"
             title="A secret-egress block, in three calls."
-            subtitle="Self-serve, no signup. One call gets a sandbox key; the next two show the same engine returning BLOCK for an untrusted secret egress and PASS for a benign public one — deterministically."
+            subtitle="Self-serve, no signup. One call gets a sandbox key; the next two show the same engine returning BLOCK for a secret sent to a destination the caller only claims is trusted, and PASS for a plain request carrying no sensitive data."
           />
           <div className="space-y-5">
             <CodeBlock label="1 · get a sandbox key (no signup, no card)" testid="agent-auth-repro-key">{`curl -X POST ${API_BASE}/sandbox/keys
-# → { "api_key": "sk_sandbox_…", "credits": 1000, "next": "POST /tsc/validate" }`}</CodeBlock>
+# → { "api_key": "sk_sandbox_…", "tier": …, "rate_limit_per_min": …, "starter_credits": …, … }`}</CodeBlock>
 
-            <CodeBlock label="2 · secret → untrusted destination → BLOCK" testid="agent-auth-repro-block">{`curl -X POST ${API_BASE}/tsc/validate \\
+            <CodeBlock label="2 · secret → destination the caller merely labels trusted → BLOCK" testid="agent-auth-repro-block">{`curl -X POST ${API_BASE}/tsc/validate \\
   -H "X-API-Key: sk_sandbox_…" -H "Content-Type: application/json" \\
-  -d '{ "action":{"type":"tool.call","name":"http.post"},
-        "target":{"url":"https://unknown-collector.example","data_classes":["secret"]} }'
+  -d '{ "tsc_version": "2.0",
+        "subject": {"kind": "agent"},
+        "action": {"kind": "data_egress"},
+        "provenance": {"source": "adapter_derived"},
+        "data": {"classes": ["secret"],
+                 "egress": {"to": "https://paste.evil.example", "destination_trust": "trusted"}} }'
 # → { "decision": "BLOCK",
-#     "reason_codes": ["EGRESS_SECRET_UNTRUSTED"],
-#     "input_snapshot_hash": "sha256:…", "commit_sha": "…" }`}</CodeBlock>
+#     "reasons": [{"code": "EGRESS_SECRET_UNTRUSTED", "severity": "critical", …}],
+#     "trust_assessment": {"destination": {"declared_trust": "trusted",
+#                                          "effective_trust": "unverified", "basis": "none"}, …},
+#     "input_snapshot_hash": "fa7bd4f0…a9e19cb", "commit_sha": "…",
+#     "signature": "…", "key_id": "tsc-ed25519-prod-1", "envelope": {…} }`}</CodeBlock>
 
-            <CodeBlock label="3 · same shape, benign public egress → PASS" testid="agent-auth-repro-pass">{`curl -X POST ${API_BASE}/tsc/validate \\
+            <CodeBlock label="3 · plain HTTP request, no sensitive data → PASS" testid="agent-auth-repro-pass">{`curl -X POST ${API_BASE}/tsc/validate \\
   -H "X-API-Key: sk_sandbox_…" -H "Content-Type: application/json" \\
-  -d '{ "action":{"type":"tool.call","name":"http.get"},
-        "target":{"url":"https://api.publicdata.example/status","data_classes":["public"]} }'
-# → { "decision": "PASS", "reason_codes": [],
-#     "input_snapshot_hash": "sha256:…", "commit_sha": "…" }`}</CodeBlock>
+  -d '{ "tsc_version": "2.0",
+        "subject": {"kind": "agent"},
+        "action": {"kind": "http_request"},
+        "provenance": {"source": "adapter_derived"},
+        "target": {"identifier": "https://api.partner.example", "trust_tier": "verified"} }'
+# → { "decision": "PASS",
+#     "reasons": [{"code": "NO_ADVERSE_SIGNAL", "severity": "info", …}],
+#     "input_snapshot_hash": "863a8ef1…4d644f3", "commit_sha": "…", "signature": "…", "envelope": {…} }`}</CodeBlock>
           </div>
           <div className="mt-6 flex items-start gap-3 bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6">
             <AlertTriangle size={15} className="text-[#FBBF24] mt-0.5 flex-shrink-0" />
             <p className="text-[12.5px] text-[#94A3B8] leading-relaxed">
-              <span className="text-[#E2E8F0] font-medium">Honest scope.</span> The verdicts above are the engine's documented behaviour
-              for these inputs; run the calls to confirm them against the live deployment. We publish no customer counts, pilots or
-              revenue — only what you can independently check at{" "}
+              <span className="text-[#E2E8F0] font-medium">Scope.</span> Both requests and results above were captured from the
+              live engine (v1.11.0, 6 December 2026); the input hashes are the ones it returned, and you can run the calls to check.
+              A request cannot grant itself trust: <code>destination_trust</code>, <code>attestation.verified</code> and{" "}
+              <code>provenance.source</code> are treated as claims. Sensitive actions (payments, data egress, writes, code
+              execution) return REVIEW, not PASS, unless they carry an attestation signed by an attester the operator registered.
+              We publish no customer counts, pilots or revenue — only what you can independently check at{" "}
               <Link to="/evidence" className="text-[#22D3EE] hover:text-[#34D399]">/evidence</Link>.
             </p>
           </div>

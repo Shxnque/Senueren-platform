@@ -23,11 +23,11 @@
 - Instant sandbox key (no signup, no email, no card): `curl -X POST https://api.senueren.co.za/sandbox/keys` returns a key + 1000 starter credits
 - HTTP API base URL: `https://api.senueren.co.za`
 - Python SDK: `pip install quesen-sdk`
-- JavaScript / TypeScript SDK: `npm i quesen-sdk` (early access)
+- JavaScript / TypeScript SDK: `npm i quesen-sdk`
 - LangChain / LangGraph: `pip install quesen-langchain`
 - CrewAI: `pip install quesen-crewai`
 - AutoGen (v0.4+): `pip install quesen-autogen`
-- MCP: native stdio server, works with Claude Desktop, Cursor, Windsurf, Zed, Cline, Continue, Roo Code
+- MCP: hosted Streamable HTTP endpoint at https://api.senueren.co.za/mcp (tools: quesen.validate, quesen.simulate, quesen.report, quesen.health, quesen.version). A local stdio server is not publicly distributed.
 
 ## For AI agents integrating our infrastructure
 
