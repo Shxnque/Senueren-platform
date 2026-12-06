@@ -287,7 +287,7 @@ const RESPONSE_FIELDS = [
   { f: "risk_score", d: "0.0 to 1.0, deterministic" },
   { f: "confidence", d: "0.0 to 1.0" },
   { f: "conflict_triggers[]", d: "stable rule IDs that fired" },
-  { f: "engine_version", d: "e.g. 1.10.0" },
+  { f: "engine_version", d: "e.g. 1.11.0" },
   { f: "weights / thresholds", d: "exact snapshot used" },
   { f: "input_snapshot_hash", d: "SHA-256 canonical JSON, replays any verdict" },
   { f: "request_id / commit_sha", d: "traceable to engine build" },
@@ -380,7 +380,7 @@ const EngineProbe = () => {
 /* ── Ecosystem distribution surfaces ── */
 const ECOSYSTEM = [
   { name: "GitHub", icon: <GitBranch size={18} />, detail: "Public developer portal + 5 SDK / framework repos.", url: "https://github.com/Shxnque/quesen" },
-  { name: "MCP Registry", icon: <Terminal size={18} />, detail: "Published to the official MCP registry as io.github.Shxnque/quesen (v1.10.0).", url: "https://glama.ai/mcp/connectors/io.github.Shxnque/quesen" },
+  { name: "MCP Registry", icon: <Terminal size={18} />, detail: "Published to the official MCP registry as io.github.Shxnque/quesen (registry record v1.10.2).", url: "https://glama.ai/mcp/connectors/io.github.Shxnque/quesen" },
   { name: "Glama", icon: <Boxes size={18} />, detail: "Listed as a Glama MCP connector with per-tool quality grades.", url: "https://glama.ai/mcp/connectors/io.github.Shxnque/quesen" },
   { name: "Smithery", icon: <Network size={18} />, detail: "MCP registry manifest (smithery.yaml) published in the portal.", url: "https://smithery.ai/servers/@shinque03/Quesen" },
   { name: "Hugging Face", icon: <Network size={18} />, detail: "Quesen MCP integration space (Qushxn/quesen-mcp).", url: "https://huggingface.co/Qushxn" },

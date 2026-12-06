@@ -644,7 +644,7 @@ const HomePage = () => {
                   <div className="plaque-hairline" aria-hidden="true" />
                   <h3 className="plaque-title">{p.title}</h3>
                   <p className="plaque-body">{p.line}</p>
-                  <p className="plaque-promise">, {p.promise}</p>
+                  <p className="plaque-promise">{p.promise}</p>
                 </div>
               </FadeIn>
             ))}
@@ -660,7 +660,7 @@ const HomePage = () => {
                 <span className="block gradient-text">We build for the problem.</span>
               </blockquote>
               <div className="manifest-underline" aria-hidden="true" />
-              <p className="manifest-signature">, Senueren · Cape Town</p>
+              <p className="manifest-signature">Senueren · Cape Town</p>
             </div>
           </FadeIn>
         </div>
