@@ -14,6 +14,7 @@ import WhyPage from "./components/WhyPage";
 import LegacyPage from "./components/LegacyPage";
 import QuesenServersPage from "./components/QuesenServersPage";
 import EvidencePage from "./components/EvidencePage";
+import TrustPage from "./components/TrustPage";
 import TryQuesenPage from "./components/TryQuesenPage";
 import ServicesPage from "./components/ServicesPage";
 import AgentAuthorizationPage from "./components/AgentAuthorizationPage";
@@ -82,6 +83,19 @@ const GENERAL_FAQ = [
   ["What is Quesen?", "Quesen is a portable, deterministic decision and authorization layer for autonomous agents. Its live risk engine returns PROCEED / REVIEW / SKIP, and its typed-security-context authorization path returns PASS / REVIEW / BLOCK / SKIP — always with machine reason codes, a pinned ruleset and a replayable receipt, so the same inputs always produce the same output. It interoperates with identity, MCP, payment rails and execution frameworks rather than replacing them."],
   ["Do you do smart-contract audits?", "Yes — evidence-first pre-audit and security review, including runnable proof-of-concept reproductions. We prefer fresh, low-duplication and niche-VM targets, and we never make a severity claim without a proof."],
   ["Where are you based and how do I reach you?", "Cape Town, South Africa. Email or WhatsApp via senueren.co.za/contact; we reply within one working day."],
+];
+const QUESEN_FAQ = [
+  ["Do I need to write a policy to use Quesen?", "No. Quesen runs a built-in, versioned ruleset, published in full at GET /tsc/ruleset with its hash, and every receipt names the ruleset it used. A policy id and version in your request are a label that is echoed back, never executed. Custom caller-defined policies are not supported today."],
+  ["What is the difference between PROCEED and PASS?", "They belong to two different endpoints. POST /validate is a counterparty risk score and returns PROCEED, REVIEW or SKIP. POST /tsc/validate evaluates a typed security context and returns PASS, REVIEW, BLOCK or SKIP with a signed receipt. In both cases act only on the positive answer: PROCEED or PASS. Everything else stops the action."],
+  ["Does Quesen enforce a decision or only advise?", "A decision on its own is advice that your code follows. Enforcement comes from execution grants: the engine issues a signed, single-use grant only when its own decision is PASS, and the executor (the tool server, payment service or file service) consumes it before acting. This protects an action only where the executor refuses to run without a successful consume."],
+  ["What is an execution grant?", "A signed permission for one exact action, for one named executor, usable once and valid for 60 seconds by default (300 at most). Change the action, the executor or try a second use and consumption is refused. Grants are requested at POST /tsc/grants and consumed at POST /tsc/grants/consume."],
+  ["Can a request give itself trust?", "No. Fields such as attestation.verified, destination_trust or permissions.granted are recorded as claims and never relied on. Authority and destination trust count only when backed by a signed token from an attester the operator has registered, or by the operator's own destination registry. On the hosted engine no attesters are registered by default, so sensitive actions such as payments, code execution and data egress do not reach PASS."],
+  ["How do I verify a Quesen receipt myself?", "Decision receipts are Ed25519-signed and the keys are published at GET /tsc/keys; the public repository has offline verifiers. Grants use a separate key at GET /tsc/grants/keys and settlement receipts another at GET /asp/keys. ASP quotes use a server-held HMAC secret and can only be checked by the server at POST /asp/quotes/verify."],
+  ["What does the confidence value mean?", "It measures how complete the supplied context is, weighted by verified provenance, using a formula published at GET /tsc/ruleset. It is not a probability that an action is safe, it is not authority, and no rule reads it, so it cannot change a decision."],
+  ["Is there an LLM in the decision path?", "No. Decisions are computed by fixed rules, so the same input always returns the same decision, and any decision can be replayed from its input hash and ruleset version."],
+  ["How do I try Quesen and what does it cost?", "Get a free sandbox key with one call to POST /sandbox/keys, or use the Try page. The plan catalogue is at /billing/plans. Online checkout is not switched on yet, so for a paid plan contact us."],
+  ["Which SDKs and frameworks are supported?", "Python and JavaScript/TypeScript SDKs, wrappers for LangChain, CrewAI and AutoGen, a hosted MCP endpoint over Streamable HTTP with six tools, and plain HTTP. The tool schemas are readable at GET /mcp/tools."],
+  ["Is on-chain enrichment available?", "Not on the hosted engine today. The code supports it for several EVM chains but it is switched off, and GET /version reports that."],
 ];
 const SHINREN_FAQ = [
   ["What is Shinren?", "Shinren is Senueren's protocol-intelligence and security-research practice. It reviews source and protocol design, reproduces issues with evidence, and reports them responsibly — one operational pillar of Senueren, not a separate agency."],
@@ -235,6 +249,7 @@ const Footer = () => (
         <Link to="/about" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-about-link">About</Link>
         <Link to="/legacy" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-legacy-link">Legacy Infrastructure</Link>
         <Link to="/services" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-services-link">Services</Link>
+        <Link to="/trust" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-trust-link">Trust &amp; Policies</Link>
         <Link to="/contact" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-contact-link">Contact</Link>
       </div>
       <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs" data-testid="footer-ecosystem">
@@ -598,7 +613,7 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 gap-5">
             {[
               { k: "triage", name: "Security Triage", price: "$450", time: "48 hours", scope: "One MCP server or one agent/tool boundary.", out: "Findings in priority order with reproductions, and a one-page remediation report." },
-              { k: "review", name: "MCP Security Review", price: "$900", time: "72 hours", scope: "An MCP server or agent, its tools, and the seam between authorization and execution.", out: "Everything in triage, plus authorization-versus-execution mapping and a 30-minute findings walkthrough." },
+              { k: "review", name: "MCP Security Review", price: "$900", time: "72 hours", scope: "An MCP server or agent, its tools, and the seam between authorization and execution.", out: "Everything in triage, plus authorization-versus-execution mapping, a 30-minute findings walkthrough and one retest of the original findings within 30 days." },
             ].map((o, i) => (
               <FadeIn key={o.k} delay={i * 80}>
                 <div className="h-full bg-[#0B1424]/70 border border-white/[0.08] rounded-2xl p-7 backdrop-blur flex flex-col" data-testid={`home-review-${o.k}`}>
@@ -1088,6 +1103,7 @@ const FaqPage = () => {
 
         <div className="space-y-6">
           <Section heading="About Senueren &amp; Quesen" items={GENERAL_FAQ} />
+          <Section eyebrow="Quesen" eyebrowColor="#22D3EE" heading="Quesen: decisions, grants, policy and verification" items={QUESEN_FAQ} />
           <Section eyebrow="Shinren" eyebrowColor="#22D3EE" heading="Security research &amp; pre-audit review" items={SHINREN_FAQ} />
         </div>
 
@@ -1153,6 +1169,7 @@ function App() {
           <Route path="/legacy" element={<LegacyPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/trust" element={<TrustPage />} />
           <Route path="/contact" element={<ContactPage />} />
           {/* Unknown or retired URLs land on the home page instead of an empty shell. */}
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -67,6 +67,20 @@ const SHINREN_HTML = `
     <li><strong>Reported — <a href="https://github.com/Resomnium/cellos/issues/1">Resomnium/cellos #1</a>:</strong> agent capability scope used an adversarially bypassable substring match and defaulted fail-open; proposed a typed, segment-exact, fail-closed matcher plus a recomputable AuditEntry.</li>
   </ul>`;
 
+const QUESEN_FAQ = [
+  ["Do I need to write a policy to use Quesen?", "No. Quesen runs a built-in, versioned ruleset, published in full at GET /tsc/ruleset with its hash, and every receipt names the ruleset it used. A policy id and version in your request are a label that is echoed back, never executed. Custom caller-defined policies are not supported today."],
+  ["What is the difference between PROCEED and PASS?", "They belong to two different endpoints. POST /validate is a counterparty risk score and returns PROCEED, REVIEW or SKIP. POST /tsc/validate evaluates a typed security context and returns PASS, REVIEW, BLOCK or SKIP with a signed receipt. In both cases act only on the positive answer: PROCEED or PASS. Everything else stops the action."],
+  ["Does Quesen enforce a decision or only advise?", "A decision on its own is advice that your code follows. Enforcement comes from execution grants: the engine issues a signed, single-use grant only when its own decision is PASS, and the executor (the tool server, payment service or file service) consumes it before acting. This protects an action only where the executor refuses to run without a successful consume."],
+  ["What is an execution grant?", "A signed permission for one exact action, for one named executor, usable once and valid for 60 seconds by default (300 at most). Change the action, the executor or try a second use and consumption is refused. Grants are requested at POST /tsc/grants and consumed at POST /tsc/grants/consume."],
+  ["Can a request give itself trust?", "No. Fields such as attestation.verified, destination_trust or permissions.granted are recorded as claims and never relied on. Authority and destination trust count only when backed by a signed token from an attester the operator has registered, or by the operator's own destination registry. On the hosted engine no attesters are registered by default, so sensitive actions such as payments, code execution and data egress do not reach PASS."],
+  ["How do I verify a Quesen receipt myself?", "Decision receipts are Ed25519-signed and the keys are published at GET /tsc/keys; the public repository has offline verifiers. Grants use a separate key at GET /tsc/grants/keys and settlement receipts another at GET /asp/keys. ASP quotes use a server-held HMAC secret and can only be checked by the server at POST /asp/quotes/verify."],
+  ["What does the confidence value mean?", "It measures how complete the supplied context is, weighted by verified provenance, using a formula published at GET /tsc/ruleset. It is not a probability that an action is safe, it is not authority, and no rule reads it, so it cannot change a decision."],
+  ["Is there an LLM in the decision path?", "No. Decisions are computed by fixed rules, so the same input always returns the same decision, and any decision can be replayed from its input hash and ruleset version."],
+  ["How do I try Quesen and what does it cost?", "Get a free sandbox key with one call to POST /sandbox/keys, or use the Try page. The plan catalogue is at /billing/plans. Online checkout is not switched on yet, so for a paid plan contact us."],
+  ["Which SDKs and frameworks are supported?", "Python and JavaScript/TypeScript SDKs, wrappers for LangChain, CrewAI and AutoGen, a hosted MCP endpoint over Streamable HTTP with six tools, and plain HTTP. The tool schemas are readable at GET /mcp/tools."],
+  ["Is on-chain enrichment available?", "Not on the hosted engine today. The code supports it for several EVM chains but it is switched off, and GET /version reports that."],
+];
+
 const routes = {
   "": {
     title: "Senueren — Sovereign Systems & Legacy Infrastructure",
@@ -78,7 +92,7 @@ const routes = {
       <h2>Security reviews</h2>
       <ul>
         <li><strong>Security Triage, $450, 48 hours.</strong> Scope: one MCP server or one agent/tool boundary. Findings in priority order with reproductions, and a one-page remediation report.</li>
-        <li><strong>MCP Security Review, $900, 72 hours.</strong> Scope: an MCP server or agent, its tools, and the seam between authorization and execution. Everything in triage, plus authorization-versus-execution mapping and a 30-minute findings walkthrough.</li>
+        <li><strong>MCP Security Review, $900, 72 hours.</strong> Scope: an MCP server or agent, its tools, and the seam between authorization and execution. Everything in triage, plus authorization-versus-execution mapping, a 30-minute findings walkthrough and one retest of the original findings within 30 days.</li>
       </ul>
       <p>Start by email at info@senueren.co.za. Paid by invoice in US dollars; work starts on payment. Authorized scope only. <a href="/services">Checklist and process</a>. Two public findings confirmed by a running proof of concept: <a href="https://github.com/Zenith-options/contracts/issues/120">vault drain</a> and <a href="https://github.com/veracindarella/votechain-contracts/issues/92">quorum bypass</a>.</p>
       <ul>
@@ -337,8 +351,24 @@ curl -X POST ${API_BASE}/tsc/validate \\
     canonical: `${ORIGIN}/faq`,
     body: `<h1>Frequently asked questions.</h1>
       <p>Answers about <a href="/">Senueren</a>, the <a href="/quesen">Quesen</a> deterministic decision layer, and <a href="/shinren">Shinren</a> evidence-first security research. Can't find your answer? <a href="/contact">Contact Senueren</a> — we reply within one working day.</p>`
-      + faqHtml(ABOUT_FAQ),
-    jsonld: [faqLd(ABOUT_FAQ)],
+      + faqHtml([...ABOUT_FAQ, ...QUESEN_FAQ]),
+    jsonld: [faqLd([...ABOUT_FAQ, ...QUESEN_FAQ])],
+  },
+  "trust": {
+    title: "Trust and Policies — Engagement Standard, Disclosure, Evidence and Privacy | Senueren",
+    description: "How Senueren works: the Shinren engagement standard and report structure, the retest policy, responsible disclosure, the evidence required behind every public claim, and what this site and the Quesen API do with your data.",
+    canonical: `${ORIGIN}/trust`,
+    body: `<h1>Trust and policies: how we work, written down before you ask.</h1>
+      <h2>Shinren engagement standard</h2>
+      <p>Every paid review needs written authorization, a named target, version and testing window, and written rules of engagement: source review and local reproduction by default, no testing against production systems, no denial of service, no social engineering. A review is a defined, independent assessment of the stated scope, not a comprehensive audit or a compliance certification. Findings are rated Critical, High, Medium, Low or Informational with the reasoning written out. Security Triage has no retest. The MCP Security Review includes one retest of the original findings, requested within 30 days of the report. Each engagement ends with a closure statement.</p>
+      <h2>What a report contains</h2>
+      <p>Summary; scope and method; attack surface; findings with evidence, impact and severity; reproduction; remediation; retest; limits and remaining risk. Confirmed vulnerabilities are kept separate from observations.</p>
+      <h2>Responsible disclosure</h2>
+      <p>What we find in your project is reported to the asset owner first; exploit detail that would put users at risk is shared privately. To report a problem in our systems, email info@senueren.co.za rather than opening a public issue.</p>
+      <h2>Evidence and claims policy</h2>
+      <p>Every public claim is traceable: a confirmed vulnerability to a running proof of concept, a merged pull request to the upstream repository, a verified fix to a retest, an operational service to a live probe, a deployed release to the commit in signed receipts. Planned features are not described as shipped. See <a href="/evidence">the evidence</a>.</p>
+      <h2>Privacy</h2>
+      <p>This website has no contact form, no analytics scripts and no advertising trackers. The Quesen API processes the request you send to return a decision and limits rates per key and per network address. Review material is confidential to the client.</p>`,
   },
   "contact": {
     title: "Contact Senueren — Quesen Access, Integrations & Engagements",

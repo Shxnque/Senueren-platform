@@ -43,6 +43,11 @@
 - **Quesen integration** — deterministic pre-action governance for agent frameworks / MCP / payment execution.
 - **Shinren security research** — authorized, public-scope security research for on-chain and agent infrastructure.
 
+## Trust and policies
+
+- Engagement standard, report structure, retest policy, responsible disclosure, evidence and claims policy, privacy: https://senueren.co.za/trust
+- FAQ, including Quesen decisions, grants, policy and verification: https://senueren.co.za/faq
+
 ## Contact
 
 - Website: https://senueren.co.za

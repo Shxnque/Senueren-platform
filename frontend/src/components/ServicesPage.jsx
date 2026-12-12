@@ -81,7 +81,7 @@ const TIERS = [
   {
     name: "MCP Security Review", turnaround: "72 hours", price: "$900",
     scope: "An MCP server or agent, its tools, and the seam between authorization and execution.",
-    includes: ["Everything in Security Triage", "Authorization-versus-execution mismatch mapping", "Quesen policy-enforcement recommendation where it fits", "30-minute findings walkthrough"],
+    includes: ["Everything in Security Triage", "Authorization-versus-execution mismatch mapping", "Quesen policy-enforcement recommendation where it fits", "30-minute findings walkthrough", "One retest of the original findings, within 30 days of the report"],
     accent: "#34D399", featured: true,
   },
   {
@@ -228,6 +228,9 @@ const ServicesPage = () => {
               Work starts when it is paid, and the turnaround is counted from that moment. Reviews are paid by invoice;
               there is no card checkout on this site.
             </p>
+            <Link to="/trust" data-testid="services-trust-link" className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[#22D3EE] hover:underline">
+              Engagement standard, report structure and retest policy <ArrowRight size={13} />
+            </Link>
           </div>
         </section>
 
