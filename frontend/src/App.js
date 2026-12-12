@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import {
-  ArrowRight, Menu, X, Mail, MapPin, MessageCircle,
+  ArrowRight, ArrowUpRight, Menu, X, Mail, MapPin, MessageCircle,
   Shield, Brain, Network, Cpu, Lock,
   Eye, Layers, ChevronRight, Globe, Server,
   Activity, Radar, Sparkles, GitBranch, Terminal, LineChart, Zap
@@ -136,7 +136,7 @@ const Navbar = () => {
     { to: "/agent-authorization", label: "Authorization" },
     { to: "/try", label: "Try" },
     { to: "/evidence", label: "Evidence" },
-    { to: "/faq", label: "FAQ" },
+    { to: "/services", label: "Reviews" },
     { to: "/shinren", label: "Shinren" },
   ];
   const DOCS_URL = "https://github.com/Shxnque/quesen#readme";
@@ -194,8 +194,7 @@ const Footer = () => (
           <p className="text-[#8B9BB4] text-sm leading-relaxed max-w-md mb-4">
             Senueren is a sovereign systems bureau. We engineer deterministic decision, authority and evidence infrastructure for the autonomous economy — Quesen and Shinren — and build production-grade platforms for founders and enterprises. One team, end to end. Cape Town, global.
           </p>
-          <p className="text-[#1A2332] text-xs mt-6">Cape Town, South Africa</p>
-        </div>
+                  </div>
         <div>
           <h4 className="text-xs font-bold mb-5 text-[#8B9BB4] tracking-[0.2em] uppercase font-['Outfit']">Contact</h4>
           <ul className="space-y-3 text-sm">
@@ -408,7 +407,7 @@ const LiveProof = () => {
   }, []);
 
   const statusMap = {
-    loading:      { label: "Checking",   dot: "#94A3B8", ring: "" },
+    loading:      { label: "Probe pending", dot: "#94A3B8", ring: "" },
     operational:  { label: "Operational", dot: "#34D399", ring: "heartbeat-ring" },
     degraded:     { label: "Degraded",   dot: "#FBBF24", ring: "" },
     offline:      { label: "Unreachable", dot: "#F87171", ring: "" },
@@ -484,7 +483,7 @@ const HomePage = () => {
       icon: <Cpu size={22} />,
       title: "Quesen",
       subtitle: "Deterministic Trust Infrastructure",
-      desc: "The decision layer for autonomous agents. Same input, same decision, no LLM in the scoring loop. Chain-neutral, framework-neutral, versioned by design.",
+      desc: "The decision and execution-grant layer for autonomous agents. Same input, same decision, no LLM in the scoring loop. Signed receipts anyone can verify, and single-use grants an executor consumes before it acts.",
       href: "/quesen",
       signatureClass: "sys-quesen",
     },
@@ -493,7 +492,7 @@ const HomePage = () => {
       icon: <Eye size={22} />,
       title: "Shinren",
       subtitle: "Protocol Intelligence System",
-      desc: "Discipline-first security research infrastructure for on-chain autonomous systems. Every finding evidence-gated before it reaches a customer.",
+      desc: "Security research on agent, MCP and on-chain systems. Every finding is labelled at the rung actually proven, from source observation to a running proof of concept.",
       href: "/shinren",
       signatureClass: "sys-shinren",
     },
@@ -519,7 +518,7 @@ const HomePage = () => {
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_10px_#22D3EE]" />
                   <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#CBD5E1]">
-                    Sovereign Systems · Legacy Infrastructure
+                    Agent security reviews · Deterministic authorization
                   </span>
                 </div>
               </FadeIn>
@@ -531,31 +530,36 @@ const HomePage = () => {
               </FadeIn>
               <FadeIn delay={160}>
                 <p className="mt-7 text-[15px] md:text-lg text-[#94A3B8] leading-relaxed max-w-xl">
-                  Two reinforcing systems engineered from first principles.
-                  Same input, same decision. Same evidence, same conclusion.
-                  Alongside them we design and build legacy infrastructure for
-                  founders, brands and operators, end to end.
+                  We review MCP servers and AI-agent tool boundaries for a fixed price,
+                  and we build Quesen, the deterministic decision and execution-grant
+                  layer that tells an agent whether an action may run. Two systems,
+                  one evidence standard: every claim on this site links to something
+                  you can check.
                 </p>
               </FadeIn>
               <FadeIn delay={240}>
                 <div className="mt-10 flex flex-wrap items-center gap-3">
-                  <a href="#systems" data-testid="home-hero-explore-systems-button"
+                  <a href="#reviews" data-testid="home-hero-reviews-button"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399] hover:shadow-[0_0_36px_rgba(34,211,238,0.35)] transition-shadow duration-500">
-                    Explore the systems <ArrowRight size={15} />
+                    Security reviews from $450 <ArrowRight size={15} />
                   </a>
+                  <Link to="/evidence" data-testid="home-hero-evidence-button"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#E2E8F0] border border-[#22D3EE]/30 hover:border-[#22D3EE]/60 hover:text-white transition-colors duration-500">
+                    Check our evidence <ChevronRight size={15} />
+                  </Link>
                   <Link to="/quesen" data-testid="home-hero-integration-surface-button"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#E2E8F0] border border-white/10 hover:border-[#22D3EE]/40 hover:text-white transition-colors duration-500">
-                    Integration surface <ChevronRight size={15} />
+                    Quesen <ChevronRight size={15} />
                   </Link>
                 </div>
               </FadeIn>
               <FadeIn delay={320}>
-                <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] tracking-[0.18em] uppercase text-[#64748B]">
-                  <span className="flex items-center gap-2"><Activity size={12} className="text-[#22D3EE]" /> Operational posture</span>
-                  <span className="text-[#1A2332]">·</span>
-                  <span className="flex items-center gap-2"><Shield size={12} className="text-[#34D399]" /> Institutional-grade</span>
-                  <span className="text-[#1A2332]">·</span>
-                  <span className="flex items-center gap-2"><Radar size={12} className="text-[#4F8CFF]" /> Built for agents</span>
+                <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] tracking-[0.18em] uppercase text-[#8A98AD]">
+                  <span className="flex items-center gap-2"><Activity size={12} className="text-[#22D3EE]" /> Live engine, probed below</span>
+                  <span className="text-[#334155]">·</span>
+                  <span className="flex items-center gap-2"><Shield size={12} className="text-[#34D399]" /> Fixed scope, fixed price</span>
+                  <span className="text-[#334155]">·</span>
+                  <span className="flex items-center gap-2"><Radar size={12} className="text-[#4F8CFF]" /> Authorized scope only</span>
                 </div>
               </FadeIn>
             </div>
@@ -577,6 +581,69 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* ══════════════════════ REVIEWS (what you can buy) ══════════════════════ */}
+      <section id="reviews" className="py-20 md:py-24 px-6 md:px-12 relative scroll-mt-24" data-testid="home-reviews">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn>
+            <div className="mb-10 max-w-2xl">
+              <div className="accent-bar w-12 mb-6" />
+              <p className="text-xs font-bold tracking-[0.24em] uppercase text-[#22D3EE] mb-3">Security reviews</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-white font-['Outfit'] tracking-tight">Two reviews. The price is on the page.</h2>
+              <p className="text-[#94A3B8] mt-4 text-base leading-relaxed">
+                For teams shipping an MCP server or an agent that can call tools. We attack the boundary between what a
+                message says and what your agent is allowed to do, and every finding comes with a reproduction.
+              </p>
+            </div>
+          </FadeIn>
+          <div className="grid md:grid-cols-2 gap-5">
+            {[
+              { k: "triage", name: "Security Triage", price: "$450", time: "48 hours", scope: "One MCP server or one agent/tool boundary.", out: "Findings in priority order with reproductions, and a one-page remediation report." },
+              { k: "review", name: "MCP Security Review", price: "$900", time: "72 hours", scope: "An MCP server or agent, its tools, and the seam between authorization and execution.", out: "Everything in triage, plus authorization-versus-execution mapping and a 30-minute findings walkthrough." },
+            ].map((o, i) => (
+              <FadeIn key={o.k} delay={i * 80}>
+                <div className="h-full bg-[#0B1424]/70 border border-white/[0.08] rounded-2xl p-7 backdrop-blur flex flex-col" data-testid={`home-review-${o.k}`}>
+                  <div className="flex items-baseline justify-between gap-4 mb-1">
+                    <h3 className="text-xl font-bold text-white font-['Outfit']">{o.name}</h3>
+                    <span className="text-3xl font-bold text-[#34D399] font-['Outfit']" data-testid={`home-review-${o.k}-price`}>{o.price}</span>
+                  </div>
+                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#8A98AD] mb-4">Fixed price · {o.time}</p>
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed mb-2"><span className="text-[#8A98AD]">Scope: </span>{o.scope}</p>
+                  <p className="text-sm text-[#CBD5E1] leading-relaxed mb-6 flex-grow"><span className="text-[#8A98AD]">You get: </span>{o.out}</p>
+                  <div className="flex flex-wrap gap-3">
+                    <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${o.name}: scope request`)}`} data-testid={`home-review-${o.k}-start`}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399]">
+                      Start by email <ArrowRight size={15} />
+                    </a>
+                    <Link to="/services" data-testid={`home-review-${o.k}-details`}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#E2E8F0] border border-white/10 hover:border-[#22D3EE]/40 transition-colors">
+                      Checklist and process <ChevronRight size={15} />
+                    </Link>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          <FadeIn delay={160}>
+            <div className="mt-5 bg-[#0B1424]/70 border border-white/[0.08] rounded-2xl p-7 backdrop-blur" data-testid="home-review-proof">
+              <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#22D3EE] mb-3">Why trust the reviewer</p>
+              <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-3xl">
+                Two of our public findings were confirmed by a proof of concept running against the project&apos;s own code:
+                a vault drain through a caller-supplied authorizer in a Soroban options vault, and vote-weight recycling
+                that defeats quorum in a governance contract. Both threads are public.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                <a href="https://github.com/Zenith-options/contracts/issues/120" target="_blank" rel="noreferrer" data-testid="home-review-proof-zenith" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline">Vault drain finding <ArrowUpRight size={13} /></a>
+                <a href="https://github.com/veracindarella/votechain-contracts/issues/92" target="_blank" rel="noreferrer" data-testid="home-review-proof-votechain" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline">Quorum finding <ArrowUpRight size={13} /></a>
+                <Link to="/evidence" data-testid="home-review-proof-evidence" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline">All evidence <ArrowRight size={13} /></Link>
+              </div>
+              <p className="text-sm text-[#8A98AD] leading-relaxed mt-4">
+                Paid by invoice in US dollars; work starts on payment. We review only what you own or what a published program puts in scope.
+              </p>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* ══════════════════════ SYSTEMS GRID ══════════════════════ */}
       <section id="systems" className="py-24 md:py-32 px-6 md:px-12 relative">
         <div className="max-w-7xl mx-auto">
@@ -588,8 +655,8 @@ const HomePage = () => {
                 <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#22D3EE] mb-3">Operational Primitives</p>
                 <h2 className="text-3xl md:text-4xl font-bold text-white font-['Outfit'] tracking-tight">The two systems.</h2>
                 <p className="text-[#94A3B8] mt-4 text-sm leading-relaxed">
-                  Each system stands alone commercially.
-                  Together they form the deterministic trust layer of the autonomous economy, with Quesen as the shared spine.
+                  Quesen decides and grants. Shinren finds what is broken.
+                  The reviews above are Shinren's method, sold at a fixed price.
                 </p>
                 <Link to="/why" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase text-[#22D3EE] hover:text-[#34D399] transition-colors" data-testid="home-systems-interlock-cta">
                   See how they interlock <ArrowRight size={13} />
@@ -676,7 +743,7 @@ const HomePage = () => {
                 <Terminal size={14} />
                 <span>Developers / Integrators</span>
               </div>
-              <h3 className="cta-lane-title">Integrate deterministic risk in three lines.</h3>
+              <h3 className="cta-lane-title">Gate an agent action on a deterministic decision.</h3>
               <p className="cta-lane-desc">
                 Python · JavaScript / TypeScript · LangChain · CrewAI · AutoGen · MCP over Streamable HTTP.
                 Same interface, deterministic responses, versioned by construction.
@@ -822,7 +889,7 @@ const AboutPage = () => {
                   ["Headquarters", "Cape Town, South Africa"],
                   ["Core offering", "Quesen — a deterministic decision, authority & evidence layer for autonomous agents"],
                   ["Primitives", "Quesen, Shinren"],
-                  ["Services", "Agent Surface Review (agent/MCP boundary security); pre-audit smart-contract review; legacy-infrastructure builds"],
+                  ["Services", "Security Triage ($450) and MCP Security Review ($900) for MCP servers and agent tool boundaries; pre-audit smart-contract review; legacy-infrastructure builds"],
                   ["Category", "AI-agent authorization / runtime governance (the decision after authentication)"],
                   ["Response time", "Within one working day"],
                   ["Website", "senueren.co.za"],

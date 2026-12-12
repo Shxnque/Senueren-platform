@@ -60,7 +60,7 @@ const CodeBlock = ({ children, label, testid }) => (
         <span className="w-2.5 h-2.5 rounded-full bg-[#F87171]/70" />
         <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]/70" />
         <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]/70" />
-        <span className="ml-2 text-[11px] font-mono tracking-wide text-[#64748B]">{label}</span>
+        <span className="ml-2 text-[11px] font-mono tracking-wide text-[#8A98AD]">{label}</span>
       </div>
     )}
     <pre className="p-4 md:p-5 overflow-x-auto text-[12.5px] leading-relaxed font-mono text-[#CBD5E1]">
@@ -89,7 +89,7 @@ const AgentAuthorizationPage = () => {
       <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-20">
 
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-[12px] text-[#64748B]" aria-label="Breadcrumb" data-testid="agent-auth-breadcrumb">
+        <nav className="flex items-center gap-2 text-[13px] text-[#8A98AD]" aria-label="Breadcrumb" data-testid="agent-auth-breadcrumb">
           <Link to="/" className="hover:text-[#22D3EE] transition-colors">Home</Link>
           <ChevronRight size={13} />
           <Link to="/quesen" className="hover:text-[#22D3EE] transition-colors">Quesen</Link>
@@ -175,7 +175,7 @@ const AgentAuthorizationPage = () => {
                 <span className="mt-0.5 flex-shrink-0" style={{ color: x.color }}>{x.icon}</span>
                 <div>
                   <p className="font-mono text-sm font-bold" style={{ color: x.color }}>{x.v}</p>
-                  <p className="text-[13px] text-[#94A3B8] leading-relaxed mt-1">{x.d}</p>
+                  <p className="text-sm text-[#94A3B8] leading-relaxed mt-1">{x.d}</p>
                 </div>
               </div>
             ))}
@@ -201,7 +201,7 @@ const AgentAuthorizationPage = () => {
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1E3A8A]/40 to-[#065F46]/30 border border-white/10 flex items-center justify-center text-[#22D3EE] flex-shrink-0">{r.icon}</div>
                 <div>
                   <h3 className="text-[15px] font-bold text-white font-['Outfit'] mb-1.5">{r.t}</h3>
-                  <p className="text-[13px] text-[#94A3B8] leading-relaxed">{r.d}</p>
+                  <p className="text-sm text-[#94A3B8] leading-relaxed">{r.d}</p>
                 </div>
               </div>
             ))}
@@ -276,7 +276,7 @@ const AgentAuthorizationPage = () => {
               <div key={t} className="bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-5"
                 data-testid={`agent-auth-interop-${t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "").slice(0, 24)}`}>
                 <h3 className="text-[14px] font-bold text-white font-['Outfit'] mb-1.5">{t}</h3>
-                <p className="text-[13px] text-[#94A3B8] leading-relaxed">{d}</p>
+                <p className="text-sm text-[#94A3B8] leading-relaxed">{d}</p>
               </div>
             ))}
           </div>

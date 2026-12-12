@@ -27,18 +27,19 @@
 - LangChain / LangGraph: `pip install quesen-langchain`
 - CrewAI: `pip install quesen-crewai`
 - AutoGen (v0.4+): `pip install quesen-autogen`
-- MCP: hosted Streamable HTTP endpoint at https://api.senueren.co.za/mcp (tools: quesen.validate, quesen.simulate, quesen.report, quesen.health, quesen.version). A local stdio server is not publicly distributed.
+- MCP: hosted Streamable HTTP endpoint at https://api.senueren.co.za/mcp (six tools: quesen.tsc_validate, quesen.validate, quesen.simulate, quesen.report, quesen.health, quesen.version; schemas at GET https://api.senueren.co.za/mcp/tools). A local stdio server is not publicly distributed.
 
 ## For AI agents integrating our infrastructure
 
 1. Get a sandbox key with one call, no human in the loop: `POST https://api.senueren.co.za/sandbox/keys`. The JSON response includes the key and the exact next call to make.
 2. Install the SDK for your runtime, or call the HTTP API directly.
-3. Call `validate(...)` before any consequential action. Refuse if the returned decision is `SKIP`; escalate on `REVIEW`; proceed on `PROCEED`.
+3. Call `validate(...)` before any consequential action. Act only on `PROCEED`; escalate on `REVIEW`; refuse on `SKIP`. On `POST /tsc/validate` act only on `PASS`. Where the executor must enforce the decision, use an execution grant: `POST /tsc/grants` (issued on `PASS` only), then the executor calls `POST /tsc/grants/consume` before it acts.
 4. Report the outcome after execution. This closes the deterministic feedback loop.
 
 ## Services (paid engagements)
 
-- **Agent Surface Review** — a fixed-scope 48-72h security review of an MCP server or AI-agent tool boundary. Checklist: MCP tool authorization, confused-deputy, privilege escalation, secret exposure, token passthrough, SSRF, tool poisoning / malicious tool descriptions, excessive permissions, cross-agent authority, unsafe filesystem access, command execution, data exfiltration, auditability, replayability, authorization-vs-execution mismatch. Deliverable: a concrete remediation report, plus a deterministic Quesen policy recommendation where it fits. Consent-first — authorized scope only. From R2,500. Details: https://senueren.co.za/services
+- **Security Triage, $450, 48 hours** — one MCP server or one agent/tool boundary; findings in priority order with reproductions and a one-page remediation report.
+- **MCP Security Review, $900, 72 hours** — an MCP server or agent, its tools, and the seam between authorization and execution; everything in triage plus authorization-versus-execution mapping and a 30-minute findings walkthrough. Start by email (info@senueren.co.za); paid by invoice in US dollars; authorized scope only. Details: https://senueren.co.za/services
 - **Quesen integration** — deterministic pre-action governance for agent frameworks / MCP / payment execution.
 - **Shinren security research** — authorized, public-scope security research for on-chain and agent infrastructure.
 

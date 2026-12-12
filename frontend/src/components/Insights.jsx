@@ -203,7 +203,7 @@ const InsightsPage = () => {
               <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#00FFD4]/5 to-transparent"></div>
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className={idx % 2 === 1 ? 'lg:order-2' : ''}>
-                  <span className="text-[10px] font-bold text-[#00FFD4] uppercase tracking-[0.2em] bg-[#00FFD4]/10 border border-[#00FFD4]/30 px-4 py-1.5 rounded-full mb-6 inline-block">
+                  <span className="text-[11px] font-bold text-[#00FFD4] uppercase tracking-[0.2em] bg-[#00FFD4]/10 border border-[#00FFD4]/30 px-4 py-1.5 rounded-full mb-6 inline-block">
                     {article.tag}
                   </span>
                   <h2 className="text-3xl md:text-4xl font-bold text-white font-['Outfit'] mb-6">{article.title}</h2>
@@ -273,7 +273,7 @@ const InsightsPage = () => {
               </div>
               
               <h3 className="text-lg font-bold text-white font-['Outfit'] mb-2">{brief.issue}</h3>
-              <p className="text-[10px] text-[#00FFD4] font-medium mb-4 uppercase tracking-wider">{brief.sector}</p>
+              <p className="text-[11px] text-[#00FFD4] font-medium mb-4 uppercase tracking-wider">{brief.sector}</p>
               
               <div className="space-y-4 flex-1">
                 <p className="text-xs text-[#8B9BB4] leading-relaxed line-clamp-3">{brief.description}</p>
@@ -298,7 +298,7 @@ const InsightsPage = () => {
             </button>
             
             <div className="mb-8">
-              <span className="text-[10px] font-bold text-[#00FFD4] uppercase tracking-[0.2em] bg-[#00FFD4]/10 border border-[#00FFD4]/30 px-4 py-1.5 rounded-full mb-6 inline-block">
+              <span className="text-[11px] font-bold text-[#00FFD4] uppercase tracking-[0.2em] bg-[#00FFD4]/10 border border-[#00FFD4]/30 px-4 py-1.5 rounded-full mb-6 inline-block">
                 Sector Insight: {selectedBrief.tag}
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-white font-['Outfit'] mb-4">{selectedBrief.issue}</h2>
@@ -335,9 +335,9 @@ const InsightsPage = () => {
                 Senueren isn't just about software—it's about the infrastructure behind modern SA business. We fix the data gaps that stop you from scaling.
               </p>
               <div className="flex flex-wrap gap-3">
-                <span className="text-[10px] font-bold text-[#E8EDF2] bg-[#1A2332] px-3 py-1 rounded-lg border border-[#2A3A54]">Scale Ready</span>
-                <span className="text-[10px] font-bold text-[#E8EDF2] bg-[#1A2332] px-3 py-1 rounded-lg border border-[#2A3A54]">Infrastructure Resilience</span>
-                <span className="text-[10px] font-bold text-[#E8EDF2] bg-[#1A2332] px-3 py-1 rounded-lg border border-[#2A3A54]">SA Market Logic</span>
+                <span className="text-[11px] font-bold text-[#E8EDF2] bg-[#1A2332] px-3 py-1 rounded-lg border border-[#2A3A54]">Scale Ready</span>
+                <span className="text-[11px] font-bold text-[#E8EDF2] bg-[#1A2332] px-3 py-1 rounded-lg border border-[#2A3A54]">Infrastructure Resilience</span>
+                <span className="text-[11px] font-bold text-[#E8EDF2] bg-[#1A2332] px-3 py-1 rounded-lg border border-[#2A3A54]">SA Market Logic</span>
               </div>
             </div>
 

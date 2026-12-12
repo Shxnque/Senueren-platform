@@ -111,8 +111,8 @@ const Row = ({ icon, label, children }) => (
   <div className="flex gap-3">
     <div className="mt-0.5 text-[#22D3EE] flex-shrink-0">{icon}</div>
     <div>
-      <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#64748B] mb-1">{label}</p>
-      <p className="text-[13px] text-[#C7D2E0] leading-relaxed">{children}</p>
+      <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8A98AD] mb-1">{label}</p>
+      <p className="text-sm text-[#C7D2E0] leading-relaxed">{children}</p>
     </div>
   </div>
 );
@@ -129,7 +129,7 @@ const CaseStudiesPage = () => {
         <div className="flex items-center gap-2 mb-5 text-[11px] font-semibold tracking-[0.18em] uppercase">
           <Link to="/shinren" className="text-[#22D3EE] hover:text-[#34D399] transition-colors">Shinren</Link>
           <ChevronRight size={12} className="text-[#334155]" />
-          <span className="text-[#64748B]">Case studies</span>
+          <span className="text-[#8A98AD]">Case studies</span>
         </div>
         <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#22D3EE] mb-3">Security case studies</p>
         <h1 className="text-4xl md:text-6xl tracking-tight font-bold text-white font-['Outfit'] leading-[1.05] max-w-3xl">

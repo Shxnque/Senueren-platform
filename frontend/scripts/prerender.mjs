@@ -74,9 +74,15 @@ const routes = {
     canonical: `${ORIGIN}/`,
     body: `
       <h1>Deterministic infrastructure for the autonomous economy.</h1>
-      <p>Senueren is a sovereign systems bureau. On the sovereign-systems side we engineer <a href="/quesen">Quesen</a> (deterministic risk decisions for autonomous agents) and <a href="/shinren">Shinren</a> (evidence-gated security research). We also build production-grade sites and platforms for founders and enterprises — same team, end to end.</p>
-      <p>Same input, same decision. Same evidence, same conclusion.</p>
+      <p>Senueren reviews MCP servers and AI-agent tool boundaries for a fixed price, and builds <a href="/quesen">Quesen</a>, the deterministic decision and execution-grant layer for autonomous agents, and <a href="/shinren">Shinren</a>, its security research system.</p>
+      <h2>Security reviews</h2>
       <ul>
+        <li><strong>Security Triage, $450, 48 hours.</strong> Scope: one MCP server or one agent/tool boundary. Findings in priority order with reproductions, and a one-page remediation report.</li>
+        <li><strong>MCP Security Review, $900, 72 hours.</strong> Scope: an MCP server or agent, its tools, and the seam between authorization and execution. Everything in triage, plus authorization-versus-execution mapping and a 30-minute findings walkthrough.</li>
+      </ul>
+      <p>Start by email at info@senueren.co.za. Paid by invoice in US dollars; work starts on payment. Authorized scope only. <a href="/services">Checklist and process</a>. Two public findings confirmed by a running proof of concept: <a href="https://github.com/Zenith-options/contracts/issues/120">vault drain</a> and <a href="https://github.com/veracindarella/votechain-contracts/issues/92">quorum bypass</a>.</p>
+      <ul>
+        <li><a href="/services">Security reviews: prices, scope and how to start</a></li>
         <li><a href="/quesen">Quesen — the deterministic decision layer</a></li>
         <li><a href="/try">Try Quesen free (sandbox key)</a></li>
         <li><a href="/evidence">Evidence & live production verification</a></li>
@@ -92,6 +98,9 @@ const routes = {
       <p>Quesen is a portable <strong>decision + authority + evidence</strong> layer for AI agent authorization: it decides what an agent may do <em>after</em> it is authenticated, and interoperates with identity, MCP, payment and execution systems rather than replacing them. It provides runtime authorization for agent tool calls and autonomous payment authorization with deterministic, fail-closed verdicts, machine reason codes (principal, action, grant, reason_code) and an independently recomputable audit trail. Categories it serves: AI agent authorization, AI agent governance, MCP authorization, runtime agent authorization, agent action control and agent payment authorization.</p>
       <p>Quesen answers one question before every high-risk agent action: <em>should this proceed?</em> You describe the attempted operation as a <strong>typed security context</strong> — subject, action, target, tool (requested vs granted scopes), data classes + egress destination, and provenance — and a deterministic checker returns <strong>PASS / REVIEW / BLOCK / SKIP</strong> with reason codes and a replayable receipt (SHA-256 over the canonical input + the pinned ruleset commit). No model inference in the decision path, so the same input always yields the same verdict.</p>
       <p>Canonical example: an agent tricked into POSTing a secret to an untrusted endpoint returns <code>BLOCK</code> (<code>EGRESS_SECRET_UNTRUSTED</code>); a benign public egress returns <code>PASS</code>. An unattested client-asserted payment grant returns <code>REVIEW</code> (<code>UNVERIFIED_GRANT</code>).</p>
+      <p><strong>Execution grants.</strong> A decision alone is advice. Where an action must not run without approval, the executor demands a grant: a signed, single-use permission for one exact action and one executor, issued only when the engine's own decision is PASS (<code>POST /tsc/grants</code>, 403 otherwise) and consumed atomically before execution (<code>POST /tsc/grants/consume</code>). A grant protects an action only where the executor refuses to run it without a successful consume.</p>
+      <p><strong>Which key verifies what.</strong> Decision receipts: Ed25519, keys at <code>GET /tsc/keys</code>. Execution grants and consumption receipts: Ed25519, a separate key, <code>GET /tsc/grants/keys</code>. Settlement receipts: Ed25519 envelope, a separate key, <code>GET /asp/keys</code>. ASP quotes: HMAC-SHA256 with a server-held secret, verifiable only by the server at <code>POST /asp/quotes/verify</code>.</p>
+      <p><strong>Guard rule.</strong> Act only on a positive decision: <code>PROCEED</code> from <code>POST /validate</code>, <code>PASS</code> from <code>POST /tsc/validate</code>. REVIEW, BLOCK and SKIP all stop the action.</p>
       <p>Works over direct HTTP (<code>POST /validate</code>, <code>POST /tsc/validate</code>), as an MCP endpoint over Streamable HTTP, and via official SDKs for Python, TypeScript, LangChain, CrewAI and AutoGen.</p>
       <p>Deep dive: <a href="/agent-authorization">AI agent authorization — the decision after authentication</a> (problem → primitive → reproducible example).</p>` + distBlock,
   },
@@ -152,31 +161,31 @@ curl -X POST ${API_BASE}/tsc/validate \\
       <p>Then send a typed security context to <code>POST ${API_BASE}/tsc/validate</code> with header <code>X-API-Key: sk_sandbox_...</code> and gate your agent on the returned PASS/REVIEW/BLOCK/SKIP decision.</p>` + distBlock,
   },
   "services": {
-    title: "Services — Agent Surface Review & Deterministic Governance | Senueren",
-    description: "Senueren's Agent Surface Review: a fixed-scope 48–72h security review of your MCP server or AI-agent tool boundary — authorization, confused-deputy, secret exposure, SSRF, tool poisoning, authorization-vs-execution mismatch — with a concrete remediation report and, where it fits, a deterministic Quesen policy recommendation. From R2,500.",
+    title: "Security Reviews for MCP Servers and AI Agents, $450 and $900 | Senueren",
+    description: "Fixed-price security reviews of MCP servers and AI-agent tool boundaries — authorization, confused-deputy, secret exposure, SSRF, tool poisoning, authorization-vs-execution mismatch — each finding with a reproduction. Security Triage $450 (48h), MCP Security Review $900 (72h).",
     canonical: `${ORIGIN}/services`,
     body: `
-      <h1>Agent Surface Review — find where your agent can be made to act wrongly.</h1>
-      <p>MCP servers, tools and autonomous agents ship faster than anyone reviews them. Senueren's Agent Surface Review is a bounded, fixed-price review of your agent's tool boundary — the gap between what a message says and what your agent is allowed to do.</p>
+      <h1>Security reviews for MCP servers and AI agents: find where your agent can be made to act wrongly.</h1>
+      <p>MCP servers, tools and autonomous agents ship faster than anyone reviews them. Senueren runs a bounded, fixed-price review of your agent's tool boundary — the gap between what a message says and what your agent is allowed to do.</p>
       <p>Fixed checklist: MCP tool authorization, confused-deputy, privilege escalation, secret exposure, token passthrough, SSRF, tool poisoning / malicious tool descriptions, excessive permissions, cross-agent authority, unsafe filesystem access, command execution, data exfiltration, missing auditability, replayability, and authorization-vs-execution mismatch.</p>
-      <p>Engagements: Focused Review (one MCP server / boundary, 48h, from R2,500); Agent Surface Review (agent + tools + auth seam, 72h, from R6,000); Extended / multi-agent (custom). Consent-first — authorized scope only. Findings are evidence-first with reproductions, and where deterministic policy enforcement fits we recommend <a href="/quesen">Quesen</a>. Proof of our engineering: <a href="/evidence">verified external work</a>.</p>` + distBlock,
+      <p>Engagements: Security Triage (one MCP server or one agent/tool boundary, 48 hours, $450); MCP Security Review (an MCP server or agent, its tools, and the authorization-to-execution seam, 72 hours, $900); Extended / multi-agent (quoted). Start by email at info@senueren.co.za; paid by invoice in US dollars, work starts on payment. Consent-first — authorized scope only. Findings are evidence-first with reproductions, and where deterministic policy enforcement fits we recommend <a href="/quesen">Quesen</a>. Proof of our engineering: <a href="/evidence">verified external work</a>.</p>` + distBlock,
     jsonld: [{
       "@context": "https://schema.org",
       "@type": "Service",
       "serviceType": "AI agent & MCP server security review",
-      "name": "Senueren Agent Surface Review",
+      "name": "Senueren MCP and AI-agent security review",
       "provider": { "@type": "Organization", "name": "Senueren", "url": `${ORIGIN}/` },
       "areaServed": "Worldwide",
       "url": `${ORIGIN}/services`,
       "description": "Fixed-scope 48-72h security review of an MCP server or AI-agent tool boundary: authorization, confused-deputy, privilege escalation, secret exposure, token passthrough, SSRF, tool poisoning, excessive permissions, cross-agent authority, command execution, data exfiltration, auditability, replayability and authorization-vs-execution mismatch, with a concrete remediation report.",
       "offers": [
-        { "@type": "Offer", "name": "Focused Review (48h)", "price": "2500", "priceCurrency": "ZAR", "description": "One MCP server / tool boundary." },
-        { "@type": "Offer", "name": "Agent Surface Review (72h)", "price": "6000", "priceCurrency": "ZAR", "description": "Agent + tools + auth seam." }
+        { "@type": "Offer", "name": "Security Triage (48h)", "price": "450", "priceCurrency": "USD", "description": "One MCP server or one agent/tool boundary." },
+        { "@type": "Offer", "name": "MCP Security Review (72h)", "price": "900", "priceCurrency": "USD", "description": "An MCP server or agent, its tools, and the authorization-to-execution seam." }
       ]
     }],
   },
   "evidence": {
-    title: "Quesen Evidence — Independently Verifiable Production Proof",
+    title: "Senueren Evidence — Shinren Findings, Quesen Proof and Open-Source Work You Can Check",
     description: "Independently verifiable evidence for Quesen: live production engine (/health, /version), deterministic BLOCK/PASS behaviour, recomputable receipts (input_snapshot_hash + commit_sha), published SDKs on PyPI and npm, native MCP endpoint, OpenAPI 3.1, and public standards engagement. No customer traction, pilots or revenue are claimed.",
     canonical: `${ORIGIN}/evidence`,
     body: `

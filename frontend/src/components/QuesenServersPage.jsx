@@ -193,13 +193,13 @@ export default function QuesenServersPage() {
                       <div className="w-11 h-11 rounded-lg bg-[#0A0E17] border border-[#1A2332] flex items-center justify-center text-[#22D3EE]">
                         {s.icon}
                       </div>
-                      <span className="text-[10px] tracking-[0.16em] uppercase text-[#64748B] mt-1">
+                      <span className="text-[11px] tracking-[0.16em] uppercase text-[#8A98AD] mt-1">
                         {s.tag}
                       </span>
                     </div>
                     <h3 className="text-lg font-bold text-white mb-2 font-['Outfit'] flex items-center gap-2">
                       {s.name}
-                      <ExternalLink size={13} className="text-[#64748B] group-hover:text-[#22D3EE] transition-colors" />
+                      <ExternalLink size={13} className="text-[#8A98AD] group-hover:text-[#22D3EE] transition-colors" />
                     </h3>
                     <p className="text-sm text-[#94A3B8] leading-relaxed">{s.detail}</p>
                     <p className="mt-4 text-[11px] font-mono text-[#22D3EE]/80 break-all">{s.url}</p>
@@ -234,7 +234,7 @@ export default function QuesenServersPage() {
               >
                 <div>
                   <span className="text-white font-semibold">{sdk.name}</span>
-                  <span className="ml-3 text-[10px] tracking-[0.14em] uppercase text-[#22D3EE]">{sdk.version}</span>
+                  <span className="ml-3 text-[11px] tracking-[0.14em] uppercase text-[#22D3EE]">{sdk.version}</span>
                 </div>
                 <code className="text-xs font-mono text-[#94A3B8] bg-[#050B1A] px-3 py-1.5 rounded">{sdk.install}</code>
                 <div className="inline-flex items-center gap-4 justify-self-start md:justify-self-end">

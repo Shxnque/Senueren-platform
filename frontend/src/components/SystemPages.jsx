@@ -101,7 +101,7 @@ const PillGroup = ({ items }) => (
 export const QuesenPage = () => {
   useSEO({
     title: "Quesen — Deterministic AI Agent Authorization, Governance & Decision Infrastructure",
-    description: "Quesen is a deterministic decision infrastructure for autonomous agents. Same input, same decision, no LLM in the scoring path, fully replayable audit trail. Trusted by autonomous systems that cannot afford probabilistic risk.",
+    description: "Quesen is a deterministic decision infrastructure for autonomous agents. Same input, same decision, no LLM in the scoring path, signed receipts anyone can verify, and single-use execution grants an executor consumes before it acts.",
     path: "/quesen",
   });
 
@@ -124,7 +124,10 @@ export const QuesenPage = () => {
           </h1>
           <p className="text-lg text-[#94A3B8] mt-8 max-w-2xl leading-relaxed">
             Quesen answers one question for every autonomous agent, <em>should this action proceed?</em>
-            No LLM in the scoring path. No randomness. Every response is fully reproducible and audit-ready.
+            The answer is a signed, reproducible decision. Where an action must not run without approval,
+            the executor demands an <a href="#grants" className="text-[#22D3EE] hover:text-[#34D399] font-medium">execution grant</a>:
+            a single-use permission for one exact action, issued only on <code className="text-[#34D399]">PASS</code> and
+            consumed right before execution. No LLM in the scoring path. No randomness.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/try" data-testid="quesen-hero-try-link" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399] hover:shadow-[0_0_40px_rgba(34,211,238,0.35)] transition-all">
@@ -165,16 +168,16 @@ export const QuesenPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <InfoCard icon={<Shield size={22} />} title="Deterministic scoring" desc="Normalized-input decision engine combining structural, behavioural, and semantic signals via versioned rules." />
             <InfoCard icon={<GitBranch size={22} />} title="Conflict matrix" desc="An explicit, expanding set of adversarial-pattern predicates. Every trigger carries a stable ID and human-readable justification." />
-            <InfoCard icon={<Network size={22} />} title="On-chain enrichment" desc="Optional, chain-agnostic enrichment across major EVM networks. Deterministic contract-state signals wired into the decision path." />
+            <InfoCard icon={<Lock size={22} />} title="Execution grants" desc="A signed, single-use grant bound to one exact action and one executor. Refused on anything but PASS, consumed atomically before execution. Live on the hosted engine." />
             <InfoCard icon={<Terminal size={22} />} title="MCP endpoint" desc="Hosted Model Context Protocol endpoint over Streamable HTTP at api.senueren.co.za/mcp. Six tools: tsc_validate (TSC v2 decision with a signed receipt, API key required), validate, simulate, report, health, version. For MCP clients that support remote HTTP servers." />
             <InfoCard icon={<Code2 size={22} />} title="Framework surfaces" desc="Python · JavaScript / TypeScript · LangChain / LangGraph · CrewAI · AutoGen · raw HTTP." />
             <InfoCard icon={<Layers size={22} />} title="Multi-tenant + metered" desc="Per-key pricing, per-minute rate limiting, isolated key registries. Zero external dependencies for scale." />
           </div>
         </section>
 
-        {/* Three-line integration */}
+        {/* Integration: decision guard */}
         <section>
-          <SectionHeader eyebrow="Integration" title="Three lines. Not more." subtitle="Identical pattern in every SDK. Stripe-style ergonomics, deterministic-agent posture." />
+          <SectionHeader eyebrow="Integration" title="Act only on a positive decision." subtitle="The guard is one comparison. Anything that is not an explicit go stops the action: REVIEW and SKIP on the risk score, REVIEW, BLOCK and SKIP on the security context." />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <p className="text-xs font-semibold text-[#22D3EE] tracking-[0.2em] uppercase mb-3">Python</p>
@@ -182,8 +185,8 @@ export const QuesenPage = () => {
 
 q = QuesenClient(api_key="…")
 
-if q.validate(**signals).decision == "SKIP":
-    return  # respect the deterministic answer`}</CodeBlock>
+if q.validate(**signals).decision != "PROCEED":
+    return  # REVIEW and SKIP both stop here`}</CodeBlock>
             </div>
             <div>
               <p className="text-xs font-semibold text-[#22D3EE] tracking-[0.2em] uppercase mb-3">JavaScript / TypeScript</p>
@@ -191,8 +194,136 @@ if q.validate(**signals).decision == "SKIP":
 
 const q = new QuesenClient({ apiKey: process.env.QUESEN_API_KEY });
 
-if ((await q.validate(signals)).decision === "SKIP") return;`}</CodeBlock>
+if ((await q.validate(signals)).decision !== "PROCEED") return;`}</CodeBlock>
             </div>
+          </div>
+          <p className="text-sm text-[#94A3B8] leading-relaxed mt-5 max-w-3xl" data-testid="quesen-two-surfaces-note">
+            Two decision surfaces, two fixed vocabularies. <code className="text-[#E2E8F0]">POST /validate</code> (counterparty
+            risk score) returns PROCEED, REVIEW or SKIP. <code className="text-[#E2E8F0]">POST /tsc/validate</code> (typed
+            security context) returns PASS, REVIEW, BLOCK or SKIP with a signed receipt. A guard like this is advice
+            followed by your own code. For enforcement, use a grant.
+          </p>
+        </section>
+
+        {/* Execution grants */}
+        <section id="grants" data-testid="quesen-grants-section">
+          <SectionHeader
+            eyebrow="Enforcement"
+            title="Execution grants: the decision the executor can demand."
+            subtitle="A decision alone is advice. A grant is a signed, single-use permission for one exact action, which the tool server, payment service or file service consumes before it acts."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <InfoCard icon={<Shield size={22} />} title="Issued on PASS only" desc="The engine evaluates the context itself. REVIEW, BLOCK and SKIP return 403 with the signed decision and no grant. A decision supplied by the caller is rejected." />
+            <InfoCard icon={<Binary size={22} />} title="Bound to one action" desc="The grant carries the hash of subject, operation, target and parameters. Change any of them and consumption is refused, without burning the grant." />
+            <InfoCard icon={<Lock size={22} />} title="One executor, one use" desc="Only the named executor account can consume it, once, in a single atomic step. A second attempt returns 409. Lifetime is 60 seconds by default, 300 at most." />
+            <InfoCard icon={<Eye size={22} />} title="Signed both ways" desc="The grant and the consumption receipt are Ed25519-signed with a key used for nothing else. Revocable before use." />
+          </div>
+          <CodeBlock>{`import requests
+API = "https://api.senueren.co.za"
+
+# Agent: ask for a grant for one exact action
+r = requests.post(f"{API}/tsc/grants", headers={"X-API-Key": AGENT_KEY}, json={
+    "context":  tsc_context,          # the typed security context
+    "action":   action,               # {subject, action, target, parameters}
+    "audience": EXECUTOR_KEY_SHA256,  # the executor account this grant is for
+})
+if r.status_code != 200:              # REVIEW / BLOCK / SKIP -> 403, no grant
+    raise PermissionError(r.json())
+grant = r.json()["grant"]
+
+# Executor: consume first, act second. Anything but 200 means do not run.
+c = requests.post(f"{API}/tsc/grants/consume", headers={"X-API-Key": EXECUTOR_KEY},
+                  json={"grant": grant, "action": action}, timeout=5)
+if c.status_code != 200:
+    raise PermissionError("no valid grant, action not executed")
+run(action)`}</CodeBlock>
+          <div className="mt-5 bg-[#0B1424]/70 border border-[#FBBF24]/25 rounded-xl p-5 backdrop-blur" data-testid="quesen-grants-boundary">
+            <p className="text-sm text-[#CBD5E1] leading-relaxed">
+              <span className="text-[#FBBF24] font-semibold">Where enforcement actually exists.</span> A grant protects an
+              action only where the executor refuses to run it without a successful consume, and fails closed on any
+              error or timeout. An executor that never asks is not protected. A valid signature checked offline shows who
+              issued a grant, not that it is unused, so executors must consume, not just verify. Grants are HTTP
+              endpoints today; SDK helpers and an MCP tool for them are in progress. With no attesters registered, which
+              is the hosted default, sensitive actions (payments, code execution, data egress, writes) do not reach PASS
+              and cannot obtain a grant.
+            </p>
+            <a href="https://github.com/Shxnque/quesen/blob/main/docs/execution-grants.md" target="_blank" rel="noreferrer" data-testid="quesen-grants-spec-link" className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[#22D3EE] hover:underline">
+              Grant specification, error codes and threat model <ExternalLink size={13} />
+            </a>
+          </div>
+        </section>
+
+        {/* Which key verifies what */}
+        <section id="keys" data-testid="quesen-keys-section">
+          <SectionHeader
+            eyebrow="Verification"
+            title="Four signatures, four keys."
+            subtitle="Each artefact has its own key, so one cannot be passed off as another. Three are public-key signatures anyone can check offline. One is a server-held secret."
+          />
+          <div className="overflow-x-auto bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl backdrop-blur">
+            <table className="w-full text-left border-collapse min-w-[720px]">
+              <thead>
+                <tr className="text-xs tracking-[0.14em] uppercase text-[#8A98AD] border-b border-white/[0.08]">
+                  <th className="py-3.5 px-5 font-semibold">Artefact</th>
+                  <th className="py-3.5 px-5 font-semibold">Signature</th>
+                  <th className="py-3.5 px-5 font-semibold">Keys published at</th>
+                  <th className="py-3.5 px-5 font-semibold">Who can verify</th>
+                </tr>
+              </thead>
+              <tbody className="text-sm">
+                {[
+                  ["Decision receipt (/tsc/validate)", "Ed25519", "GET /tsc/keys", "Anyone, offline"],
+                  ["Execution grant and consumption receipt", "Ed25519, separate key", "GET /tsc/grants/keys", "Anyone can check the issuer offline. Only a successful consume shows the grant is unused, unexpired and unrevoked"],
+                  ["Settlement receipt (/asp/redeem)", "Ed25519 envelope, separate key", "GET /asp/keys", "Anyone, offline"],
+                  ["ASP quote, and the legacy signature field on settlement receipts", "HMAC-SHA256, server-held secret", "Not published (shared-secret scheme)", "Only the server: POST /asp/quotes/verify"],
+                ].map((r) => (
+                  <tr key={r[0]} className="border-b border-white/[0.05] last:border-0 align-top">
+                    <td className="py-3.5 px-5 text-white font-medium">{r[0]}</td>
+                    <td className="py-3.5 px-5 text-[#CBD5E1]">{r[1]}</td>
+                    <td className="py-3.5 px-5"><code className="text-[#22D3EE] text-sm">{r[2]}</code></td>
+                    <td className="py-3.5 px-5 text-[#94A3B8] leading-relaxed">{r[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-[#94A3B8] leading-relaxed mt-5 max-w-3xl">
+            A signature proves who issued a record and that it was not altered. It does not prove the inputs were true
+            or that the action ran. The <code className="text-[#E2E8F0]">confidence</code> value on a decision is context
+            completeness weighted by verified provenance, by a formula published at <code className="text-[#E2E8F0]">GET /tsc/ruleset</code>.
+            It is not a probability, not authority, and no rule reads it.
+          </p>
+        </section>
+
+        {/* MCP tool schemas */}
+        <section id="mcp-tools" data-testid="quesen-mcp-tools-section">
+          <SectionHeader
+            eyebrow="MCP"
+            title="Six tools, and what each accepts."
+            subtitle="The same schemas the endpoint returns to an MCP client on tools/list, readable here and at GET /mcp/tools without a client."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {[
+              { n: "quesen.tsc_validate", k: "API key required", a: "tsc_version, subject, action, target, provenance, client_request_id", d: "Typed security context decision: PASS, REVIEW, BLOCK or SKIP with a signed receipt. Same code path as POST /tsc/validate." },
+              { n: "quesen.validate", k: "No key", a: "domain_age_days, engagement_ratio, scam_keyword_count, client_request_id", d: "Counterparty risk score: PROCEED, REVIEW or SKIP. The earlier scoring engine, not a security-context check, and no signed receipt." },
+              { n: "quesen.simulate", k: "No key", a: "domain_age_days, engagement_ratio, scam_keyword_count, weights_override, thresholds_override, client_request_id", d: "Counterfactual score under changed weights or thresholds, compared with the baseline." },
+              { n: "quesen.report", k: "API key required", a: "request_id, outcome, notes, realized_pnl, elapsed_seconds, venue, signal_hash, client_request_id", d: "Outcome feedback for an earlier decision." },
+              { n: "quesen.health", k: "No key", a: "none", d: "Liveness and engine version." },
+              { n: "quesen.version", k: "No key", a: "none", d: "Engine configuration: weights, thresholds, versions." },
+            ].map((t) => (
+              <div key={t.n} className="bg-[#0B1424]/70 border border-white/[0.06] rounded-xl p-5 backdrop-blur" data-testid={`quesen-mcp-tool-${t.n.split(".")[1]}`}>
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <code className="text-sm text-white font-medium">{t.n}</code>
+                  <span className="text-xs text-[#8A98AD] whitespace-nowrap">{t.k}</span>
+                </div>
+                <p className="text-sm text-[#94A3B8] leading-relaxed mb-2">{t.d}</p>
+                <p className="text-sm text-[#CBD5E1] leading-relaxed"><span className="text-[#8A98AD]">Arguments: </span><code>{t.a}</code></p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="https://api.senueren.co.za/mcp/tools" target="_blank" rel="noreferrer" data-testid="quesen-mcp-live-schemas-link" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline">Live JSON schemas <ExternalLink size={13} /></a>
+            <a href="https://github.com/Shxnque/quesen/blob/main/docs/mcp.md" target="_blank" rel="noreferrer" data-testid="quesen-mcp-docs-link" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline">MCP setup guide <ExternalLink size={13} /></a>
           </div>
         </section>
 
@@ -337,14 +468,14 @@ export const ShinrenPage = () => {
             ].map(([k, d, c], i, arr) => (
               <div key={k} className="flex items-center gap-2">
                 <span className="inline-flex flex-col px-3 py-2 rounded-xl bg-white/[0.03] border" style={{ borderColor: `${c}44` }}>
-                  <span className="text-[12px] font-bold font-mono" style={{ color: c }}>{k}</span>
-                  <span className="text-[10px] text-[#64748B] leading-tight max-w-[150px]">{d}</span>
+                  <span className="text-[13px] font-bold font-mono" style={{ color: c }}>{k}</span>
+                  <span className="text-[11px] text-[#8A98AD] leading-tight max-w-[150px]">{d}</span>
                 </span>
                 {i < arr.length - 1 && <ChevronRight size={13} className="text-[#334155]" />}
               </div>
             ))}
           </div>
-          <p className="mt-6 text-[12px] text-[#64748B] leading-relaxed max-w-3xl">
+          <p className="mt-6 text-[13px] text-[#8A98AD] leading-relaxed max-w-3xl">
             Active assessment of any system begins only inside a published program scope or a signed authorization; discovery records a request, it never starts an audit. Sensitive exploit detail is disclosed privately to the asset owner.
           </p>
         </section>
@@ -366,7 +497,7 @@ export const ShinrenPage = () => {
                   <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-[0.06em] uppercase whitespace-nowrap" style={{ color: f.rc, backgroundColor: `${f.rc}18`, border: `1px solid ${f.rc}44` }}>{f.rung}</span>
                 </div>
                 <h3 className="text-[15px] font-bold text-white font-['Outfit'] mb-2 leading-snug">{f.t}</h3>
-                <p className="text-[13px] text-[#94A3B8] leading-relaxed mb-4 flex-grow">{f.d}</p>
+                <p className="text-sm text-[#94A3B8] leading-relaxed mb-4 flex-grow">{f.d}</p>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] group-hover:gap-2.5 transition-all">View on GitHub <ExternalLink size={12} /></span>
               </a>
             ))}

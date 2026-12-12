@@ -85,6 +85,34 @@ const SectionHeader = ({ eyebrow, title, subtitle }) => (
 /* ── VERIFIED external contributions (live GitHub state @ 2026-10-08) ── */
 const CONTRIBUTIONS = [
   {
+    repo: "instavm/open-skills", ref: "#12", bureau: "Shinren", status: "MERGED",
+    title: "Reject path traversal and absolute paths in get_skill_file (arbitrary file read)",
+    detail: "_read_skill_file joined caller-controlled skill_name and filename onto the skills directories with no containment. An absolute filename discarded the base path, and .. escaped it, giving arbitrary file read through an MCP-exposed tool, reachable by indirect prompt injection. The fix rejects empty values, path separators, .. and absolute components before the path is built. Fixes #11. Merged upstream on 2026-11-28.",
+    metrics: ["arbitrary file read", "MCP-exposed tool", "merged 2026-11-28"],
+    url: "https://github.com/instavm/open-skills/pull/12",
+  },
+  {
+    repo: "rohitgollarahalli/mcpx", ref: "#208", bureau: "Shinren", status: "MERGED",
+    title: "Release workflows no longer persist the checkout token",
+    detail: "Two release workflows left the job's GITHUB_TOKEN in .git/config, where every later step could read it; in one of them that token carried contents, packages, id-token and attestations write. Added persist-credentials: false to both checkouts. Fixes #111. Merged upstream on 2026-12-07.",
+    metrics: ["CI token exposure", "fixes #111", "merged 2026-12-07"],
+    url: "https://github.com/rohitgollarahalli/mcpx/pull/208",
+  },
+  {
+    repo: "0xddneto/AI-Proof-of-Us", ref: "#13", bureau: "Quesen", status: "MERGED",
+    title: "Pre-action authority and work-receipt temporal boundary (protocol-neutral docs)",
+    detail: "A focused documentation PR, invited from the MCP #2498 discussion, that states the direction from pre-action authority to work receipt as an explicit invariant instead of explanatory prose. Merged upstream on 2026-09-05.",
+    metrics: ["invited from MCP #2498", "docs, 150 lines", "merged 2026-09-05"],
+    url: "https://github.com/0xddneto/AI-Proof-of-Us/pull/13",
+  },
+  {
+    repo: "vllm-project/semantic-router", ref: "#3894", bureau: "Senueren", status: "MERGED",
+    title: "Lock declared-but-unsupported capability eligibility with a regression test (#3116)",
+    detail: "While investigating #3116, confirmed the deterministic eligibility gate was already implemented and added one pure-Go regression test, TestCandidateCapabilityEligibilityMatrix, to keep it that way. No production code change. Merged upstream on 2026-09-18.",
+    metrics: ["regression test", "no production change", "merged 2026-09-18"],
+    url: "https://github.com/vllm-project/semantic-router/pull/3894",
+  },
+  {
     repo: "ossf/scorecard", ref: "#5250", bureau: "Shinren", status: "PR_OPEN",
     title: "dangerous_workflow: detect committer.{name,email} as untrusted input",
     detail: "OpenSSF Scorecard's dangerous-workflow check did not flag github.event.commits[].author / committer name and email as attacker-controllable inputs inside run: steps, although GitHub treats them as untrusted. Added the detection plus table-driven negative tests in checks/raw/dangerous_workflow.go. Rebased onto upstream main (go test ./checks/raw/ green against the new base); the PR is mergeable and pending maintainer review.",
@@ -92,10 +120,10 @@ const CONTRIBUTIONS = [
     url: "https://github.com/ossf/scorecard/pull/5250",
   },
   {
-    repo: "tenstorrent/tt-lang", ref: "#1184", bureau: "Senueren", status: "PR_OPEN",
+    repo: "tenstorrent/tt-lang", ref: "#1184", bureau: "Senueren", status: "MERGED",
     title: "Verifier negative tests for BindCB / AttachCB / ComputeOp (#354)",
-    detail: "Added the missing --verify-diagnostics negative coverage for several tt-lang MLIR verifier error paths called out in #354 (cb_ops_invalid.mlir + compute_invalid.mlir; test-only, matching the current error strings at HEAD). Applied the maintainer's three review suggestions; the branch is rebased on main and green.",
-    metrics: ["#354 verifier gaps covered", "test-only", "review suggestions applied"],
+    detail: "Added the missing --verify-diagnostics negative coverage for several tt-lang MLIR verifier error paths called out in #354 (cb_ops_invalid.mlir + compute_invalid.mlir; test-only, matching the current error strings at HEAD). Applied the maintainer's three review suggestions. Merged upstream on 2026-10-08.",
+    metrics: ["#354 verifier gaps covered", "test-only", "merged 2026-10-08"],
     url: "https://github.com/tenstorrent/tt-lang/pull/1184",
   },
   {
@@ -152,14 +180,14 @@ const CONTRIBUTIONS = [
     title: "Crosswalk: map Quesen onto the canonical governance vocabulary",
     detail: "crosswalk/quesen.yaml — Quesen's deterministic decision receipt mapped onto the canonical agent-governance vocabulary, now living upstream alongside 30+ peer entries (a2a, agentid, payment_rail, signet…). Five maintainer review items resolved against the public repo + live engine (evidence re-grounded in the shipped API and real receipt fields commit_sha / input_snapshot_hash; match downgraded to non_equivalent_similar_label; role scoped to /tsc/validate); DCO linearised. Merged 2026-09-11 — our first contribution to reach an agent-governance standards vocabulary.",
     metrics: ["crosswalk/quesen.yaml live upstream", "5 review items resolved", "merged 2026-09-11"],
-    url: "https://github.com/aeoess/agent-governance-vocabulary/pull/151",
+    url: "https://github.com/NOSAI-Federation/agent-governance-vocabulary/pull/151",
   },
   {
     repo: "aeoess/agent-governance-vocabulary", ref: "#152", bureau: "Quesen", status: "DISCUSSION",
     title: "Proposal: provenance_tier as a context dimension",
     detail: "Filed the trust-tier-of-the-authority dimension as a proper vocabulary proposal (not smuggled through a crosswalk). Closes the permission-through-derivation-chain gap that MCP #2498 and UCP #724 independently converged on.",
     metrics: ["dimension proposal", "cross-refs #2498 / #724"],
-    url: "https://github.com/aeoess/agent-governance-vocabulary/issues/152",
+    url: "https://github.com/NOSAI-Federation/agent-governance-vocabulary/issues/152",
   },
   {
     repo: "Universal-Commerce-Protocol/ucp", ref: "#724", bureau: "Quesen", status: "DISCUSSION",
@@ -176,7 +204,7 @@ const CONTRIBUTIONS = [
     url: "https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/2498",
   },
   {
-    repo: "dheerajjha/mcp-migrate", ref: "#246", bureau: "Quesen", status: "MERGED",
+    repo: "dheerajjha/mcp-migrate", ref: "#246", bureau: "Senueren", status: "MERGED",
     title: "Warn on unrecognised top-level config keys (closes #235)",
     detail: "A linter whose proposition is a trustworthy grade silently dropped misspelled/mis-nested config keys. Reproduced three real failure shapes, converted silent drops into targeted warnings with difflib “did you mean” hints, and fixed a pre-existing Rich-markup escaping bug.",
     metrics: ["+123 / 3 files", "8 new tests", "698-test suite green"],
@@ -190,28 +218,14 @@ const CONTRIBUTIONS = [
     url: "https://github.com/agentguard-ai/tealtiger/pull/453",
   },
   {
-    repo: "codexbt/cortex", ref: "#27", bureau: "Quesen", status: "MERGED",
-    title: "MCP TransportInterface + Stdio / SSE / StreamableHTTP",
-    detail: "Introduced a clean transport abstraction for the MCP client stack, the foundation for closing the upstream transport tracking issue.",
-    metrics: ["+1,141 / 9 files", "merged from draft"],
-    url: "https://github.com/codexbt/cortex/pull/27",
+    repo: "thingctx/thingctx", ref: "#138", bureau: "Senueren", status: "MERGED",
+    title: "Cover the untested retry paths in reliability.py (#98)",
+    detail: "Closed the coverage gap flagged in #98: send_with_retry's own transport-error retry and raise arms, and retry_after's non-response and non-numeric branches, were never executed directly by the suite. Test-only, 93 lines, merged upstream on 2026-09-20.",
+    metrics: ["closes #98", "test-only", "merged 2026-09-20"],
+    url: "https://github.com/thingctx/thingctx/pull/138",
   },
   {
-    repo: "codexbt/cortex", ref: "#28", bureau: "Quesen", status: "MERGED",
-    title: "MCPClientManager refactor + spec conformance",
-    detail: "Refactored MCPClientManager onto the TransportInterface and fixed MCP-spec notifications/initialized conformance. Closed upstream issue #3 via the merge.",
-    metrics: ["+522 / -135", "closed issue #3"],
-    url: "https://github.com/codexbt/cortex/pull/28",
-  },
-  {
-    repo: "thingctx/thingctx", ref: "#98", bureau: "Quesen", status: "CLAIMED",
-    title: "Cover untested retry paths in reliability.py",
-    detail: "Reliability path coverage claimed with the maintainer. Held at claim per protocol. No PR is published until the maintainer confirms, so the public status stays exactly “Claimed.”",
-    metrics: ["issue open", "PR intentionally held"],
-    url: "https://github.com/thingctx/thingctx/issues/98",
-  },
-  {
-    repo: "omnigent-ai/omnigent", ref: "#4191", bureau: "Quesen", status: "ASSIST",
+    repo: "omnigent-ai/omnigent", ref: "#4191", bureau: "Senueren", status: "ASSIST",
     title: "MCP initialize.instructions → system prompt",
     detail: "Our design (#4038) was implemented upstream by the maintainer, crediting Senueren; we delivered the invited code review. Filed as an assist, not claimed as our commit.",
     metrics: ["design credited", "review delivered"],
@@ -285,7 +299,7 @@ const VERDICTS = [
 const RESPONSE_FIELDS = [
   { f: "decision", d: "PROCEED · REVIEW · SKIP" },
   { f: "risk_score", d: "0.0 to 1.0, deterministic" },
-  { f: "confidence", d: "0.0 to 1.0" },
+  { f: "confidence", d: "signals provided / signals expected; input completeness, not a probability" },
   { f: "conflict_triggers[]", d: "stable rule IDs that fired" },
   { f: "engine_version", d: "e.g. 1.11.0" },
   { f: "weights / thresholds", d: "exact snapshot used" },
@@ -340,7 +354,7 @@ const EngineProbe = () => {
   }, []);
 
   const dot = state.status === "live" ? "#34D399" : state.status === "unreachable" ? "#F87171" : "#94A3B8";
-  const label = state.status === "live" ? "Live" : state.status === "unreachable" ? "Unreachable" : "Checking";
+  const label = state.status === "live" ? "Live" : state.status === "unreachable" ? "Unreachable" : "Probe pending";
 
   return (
     <div className="bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 md:p-7 backdrop-blur" data-testid="evidence-engine-probe">
@@ -351,26 +365,26 @@ const EngineProbe = () => {
             {state.status === "live" && <span className="absolute inset-0 w-2.5 h-2.5 rounded-full animate-ping" style={{ backgroundColor: dot, opacity: 0.5 }} />}
           </span>
           <div>
-            <p className="text-[10px] tracking-[0.2em] uppercase text-[#64748B]">Canonical engine</p>
+            <p className="text-[11px] tracking-[0.2em] uppercase text-[#8A98AD]">Canonical engine</p>
             <p className="text-white font-semibold text-sm" data-testid="evidence-engine-status">{label}{state.version ? ` · v${state.version}` : ""}</p>
           </div>
         </div>
         <div className="flex items-center gap-6 text-right">
-          <div><p className="text-[10px] tracking-[0.2em] uppercase text-[#64748B]">Schema</p><p className="text-[#E2E8F0] text-sm font-medium">{state.schema ? `v${state.schema}` : "…"}</p></div>
-          <div><p className="text-[10px] tracking-[0.2em] uppercase text-[#64748B]">Latency</p><p className="text-[#E2E8F0] text-sm font-medium">{state.latency ? `${state.latency} ms` : "…"}</p></div>
+          <div><p className="text-[11px] tracking-[0.2em] uppercase text-[#8A98AD]">Schema</p><p className="text-[#E2E8F0] text-sm font-medium">{state.schema ? `v${state.schema}` : "…"}</p></div>
+          <div><p className="text-[11px] tracking-[0.2em] uppercase text-[#8A98AD]">Latency</p><p className="text-[#E2E8F0] text-sm font-medium">{state.latency ? `${state.latency} ms` : "…"}</p></div>
         </div>
       </div>
       {(state.thresholds || state.weights) && (
         <div className="mt-5 pt-5 border-t border-white/[0.06] grid grid-cols-2 md:grid-cols-3 gap-4 text-xs">
           {state.thresholds && (
-            <div><p className="text-[10px] tracking-[0.18em] uppercase text-[#64748B] mb-1">Thresholds</p><p className="text-[#CBD5E1] font-mono">skip {state.thresholds.skip} · review {state.thresholds.review}</p></div>
+            <div><p className="text-[11px] tracking-[0.18em] uppercase text-[#8A98AD] mb-1">Thresholds</p><p className="text-[#CBD5E1] font-mono">skip {state.thresholds.skip} · review {state.thresholds.review}</p></div>
           )}
           {state.weights && Object.entries(state.weights).map(([k, v]) => (
-            <div key={k}><p className="text-[10px] tracking-[0.18em] uppercase text-[#64748B] mb-1">{k.replace(/_/g, " ")}</p><p className="text-[#CBD5E1] font-mono">{v}</p></div>
+            <div key={k}><p className="text-[11px] tracking-[0.18em] uppercase text-[#8A98AD] mb-1">{k.replace(/_/g, " ")}</p><p className="text-[#CBD5E1] font-mono">{v}</p></div>
           ))}
         </div>
       )}
-      <p className="mt-4 text-[11px] text-[#64748B] leading-relaxed">
+      <p className="mt-4 text-[11px] text-[#8A98AD] leading-relaxed">
         Fetched live from the canonical Quesen deployment in your browser. Same inputs return the same decision. These weights and thresholds are the exact snapshot the engine reports.
       </p>
     </div>
@@ -409,9 +423,54 @@ const XDOMAIN_COMMIT = "0095b6183a796ce678086a77e17de6eef9c6a263";
 const XDOMAIN_DOC = "https://github.com/Shxnque/quesen/blob/main/evaluation/UCP724-LIFECYCLE-VECTORS.md";
 const XDOMAIN_FIXTURE = "https://github.com/Shxnque/quesen/blob/main/evaluation/fixtures/ucp724_lifecycle_vectors.json";
 
+const BUREAU_ICON = { Quesen: <Cpu size={11} className="text-[#22D3EE]" />, Shinren: <ShieldCheck size={11} className="text-[#22D3EE]" />, Senueren: <GitBranch size={11} className="text-[#22D3EE]" /> };
+
+const ContributionGrid = ({ items }) => (
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    {items.map((c) => (
+      <a
+        key={`${c.repo}${c.ref}`}
+        href={c.url}
+        target="_blank"
+        rel="noreferrer"
+        className="group bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 hover:border-[#22D3EE]/40 transition-colors backdrop-blur flex flex-col"
+        data-testid={`evidence-contribution-${c.repo.split("/")[1]}-${c.ref.replace("#", "")}`}
+      >
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="min-w-0">
+            <code className="text-sm text-white font-semibold break-all">{c.repo}<span className="text-[#22D3EE]">{c.ref}</span></code>
+            <span className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#8A98AD]">
+              {BUREAU_ICON[c.bureau]} {c.bureau} · upstream
+            </span>
+          </div>
+          <StatusChip s={c.status} />
+        </div>
+        <h3 className="text-base font-bold text-white font-['Outfit'] mb-2 leading-snug">{c.title}</h3>
+        <p className="text-sm text-[#94A3B8] leading-relaxed mb-4 flex-grow">{c.detail}</p>
+        <div className="flex flex-wrap gap-2 mb-3">
+          {c.metrics.map((m) => (
+            <span key={m} className="px-2 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-xs text-[#CBD5E1] font-mono">{m}</span>
+          ))}
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] group-hover:gap-2.5 transition-all">
+          View on GitHub <ExternalLink size={12} />
+        </span>
+      </a>
+    ))}
+  </div>
+);
+
+const byBureau = (b) => CONTRIBUTIONS.filter((c) => c.bureau === b);
+
+const TRACKS = [
+  { href: "#shinren", k: "Shinren", t: "Security research", d: "Findings on other people's code, each labelled at the rung actually proven, plus security fixes merged upstream." },
+  { href: "#quesen", k: "Quesen", t: "Agent authorization", d: "The live engine, execution grants, verifiable receipts, and standards work on agent authority and payments." },
+  { href: "#senueren", k: "Senueren", t: "General open source", d: "Engineering contributions to other projects that are not tied to either system." },
+];
+
 const EvidencePage = () => {
   useSEO({
-    title: "Quesen Evidence — Independently Verifiable Production Proof",
+    title: "Senueren Evidence — Shinren Findings, Quesen Proof and Open-Source Work You Can Check",
     description: "Senueren’s verified external engineering: merged upstream contributions, open PRs, and Quesen’s live deterministic decision layer. Every status audited against live GitHub state. No inflated claims.",
     path: "/evidence",
   });
@@ -425,11 +484,11 @@ const EvidencePage = () => {
 
         {/* Hero */}
         <section>
-          {/* Breadcrumb ties this page to the Quesen system */}
+          {/* Breadcrumb */}
           <div className="flex items-center gap-2 mb-5 text-[11px] font-semibold tracking-[0.18em] uppercase" data-testid="evidence-breadcrumb">
-            <Link to="/quesen" className="text-[#22D3EE] hover:text-[#34D399] transition-colors">Quesen</Link>
+            <Link to="/" className="text-[#22D3EE] hover:text-[#34D399] transition-colors">Senueren</Link>
             <ChevronRight size={12} className="text-[#334155]" />
-            <span className="text-[#64748B]">Evidence</span>
+            <span className="text-[#8A98AD]">Evidence</span>
           </div>
           <div className="flex items-center gap-4 mb-6">
             <div className="h-px w-14 bg-gradient-to-r from-[#22D3EE] to-[#10B981]" />
@@ -439,72 +498,37 @@ const EvidencePage = () => {
           </div>
           <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#22D3EE] mb-3">Engineering Evidence</p>
           <h1 className="text-4xl md:text-6xl tracking-tight font-bold text-white font-['Outfit'] leading-[1.05] max-w-4xl">
-            We don’t just ship internal systems.
+            Everything here can be checked
             <span className="block bg-gradient-to-r from-[#4F8CFF] via-[#22D3EE] to-[#34D399] bg-clip-text text-transparent">
-              We contribute, audit, and prove it in the open.
+              without trusting us.
             </span>
           </h1>
           <p className="text-lg text-[#94A3B8] mt-8 max-w-2xl leading-relaxed">
-            This is the public record behind{" "}
-            <Link to="/quesen" className="text-[#22D3EE] hover:text-[#34D399] transition-colors font-medium">Quesen</Link>{" "}
-            and{" "}
-            <Link to="/shinren" className="text-[#22D3EE] hover:text-[#34D399] transition-colors font-medium">Shinren</Link>,
-            the deterministic decision and security research systems built by Senueren. We harden them against real
-            world failure modes by fixing upstream agent infrastructure, reviewing implementations, and testing
-            governance in public. Every entry below is verified against live GitHub state, with a controlled status
-            that is never inflated.
+            The public record of Senueren&apos;s work, in three tracks. Every entry links to the thread, pull request or
+            endpoint it describes, and every status is the one GitHub shows. Statuses were last checked against GitHub
+            on 12 December 2026.
           </p>
           <div className="mt-8 flex flex-wrap gap-3" data-testid="evidence-summary-chips">
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs text-[#34D399] bg-[#34D399]/10 border border-[#34D399]/25"><GitMerge size={13} /> {merged} merged upstream</span>
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs text-[#22D3EE] bg-[#22D3EE]/10 border border-[#22D3EE]/25"><GitPullRequest size={13} /> {open} open PRs</span>
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs text-[#22D3EE] bg-[#22D3EE]/10 border border-[#22D3EE]/25"><GitPullRequest size={13} /> {open} open {open === 1 ? "PR" : "PRs"}</span>
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs text-[#22D3EE] bg-[#22D3EE]/10 border border-[#22D3EE]/25"><ShieldCheck size={13} /> 2 findings confirmed by a running proof of concept</span>
           </div>
-        </section>
-
-        {/* Layer 1: External contributions */}
-        <section>
-          <SectionHeader
-            eyebrow="External contributions"
-            title="Upstream engineering, verified."
-            subtitle="Merged work, open PRs, and honestly held claims across the autonomous agent ecosystem. Statuses mirror live GitHub, so audit any link yourself."
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {CONTRIBUTIONS.map((c) => (
-              <a
-                key={`${c.repo}${c.ref}`}
-                href={c.url}
-                target="_blank"
-                rel="noreferrer"
-                className="group bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 hover:border-[#22D3EE]/40 transition-all backdrop-blur flex flex-col"
-                data-testid={`evidence-contribution-${c.repo.split("/")[1]}-${c.ref.replace("#", "")}`}
-              >
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="min-w-0">
-                    <code className="text-sm text-white font-semibold break-all">{c.repo}<span className="text-[#22D3EE]">{c.ref}</span></code>
-                    <span className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#64748B]">
-                      <Cpu size={11} className="text-[#22D3EE]" /> {c.bureau} contribution
-                    </span>
-                  </div>
-                  <StatusChip s={c.status} />
-                </div>
-                <h3 className="text-[15px] font-bold text-white font-['Outfit'] mb-2 leading-snug">{c.title}</h3>
-                <p className="text-[13px] text-[#94A3B8] leading-relaxed mb-4 flex-grow">{c.detail}</p>
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {c.metrics.map((m) => (
-                    <span key={m} className="px-2 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-[11px] text-[#CBD5E1] font-mono">{m}</span>
-                  ))}
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] group-hover:gap-2.5 transition-all">
-                  View on GitHub <ExternalLink size={12} />
-                </span>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4" data-testid="evidence-tracks">
+            {TRACKS.map((t) => (
+              <a key={t.k} href={t.href} data-testid={`evidence-track-${t.k.toLowerCase()}`}
+                className="group bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 hover:border-[#22D3EE]/40 transition-colors backdrop-blur">
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#22D3EE] mb-2">{t.k}</p>
+                <h3 className="text-lg font-bold text-white font-['Outfit'] mb-2">{t.t}</h3>
+                <p className="text-sm text-[#94A3B8] leading-relaxed">{t.d}</p>
               </a>
             ))}
           </div>
         </section>
 
         {/* Layer 1b: Shinren security research */}
-        <section data-testid="evidence-shinren">
+        <section id="shinren" className="scroll-mt-28" data-testid="evidence-shinren">
           <SectionHeader
-            eyebrow="Shinren security research"
+            eyebrow="Track 1 · Shinren security research"
             title="Pre-audit review, proven at the rung we actually reached."
             subtitle="Evidence-first smart-contract & protocol security research — including niche VMs (Soroban/Rust), not only EVM. Every finding is filed responsibly and labelled at the rung actually proven: a source-level observation is never presented as a runtime vulnerability unless a proof-of-concept executes it."
           />
@@ -519,8 +543,8 @@ const EvidencePage = () => {
               {LADDER.map((l, i) => (
                 <div key={l.k} className="flex items-center gap-2">
                   <span className="inline-flex flex-col px-3 py-2 rounded-xl bg-white/[0.03] border" style={{ borderColor: `${l.c}44` }}>
-                    <span className="text-[12px] font-bold font-mono" style={{ color: l.c }}>{l.k}</span>
-                    <span className="text-[10px] text-[#64748B] leading-tight max-w-[150px]">{l.d}</span>
+                    <span className="text-[13px] font-bold font-mono" style={{ color: l.c }}>{l.k}</span>
+                    <span className="text-[11px] text-[#8A98AD] leading-tight max-w-[150px]">{l.d}</span>
                   </span>
                   {i < LADDER.length - 1 && <ChevronRight size={13} className="text-[#334155]" />}
                 </div>
@@ -541,7 +565,7 @@ const EvidencePage = () => {
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="min-w-0">
                     <code className="text-sm text-white font-semibold break-all">{f.repo}<span className="text-[#22D3EE]"> {f.ref}</span></code>
-                    <span className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#64748B]">
+                    <span className="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#8A98AD]">
                       <ShieldCheck size={11} className="text-[#22D3EE]" /> Shinren finding
                     </span>
                   </div>
@@ -553,7 +577,7 @@ const EvidencePage = () => {
                   </span>
                 </div>
                 <h3 className="text-[15px] font-bold text-white font-['Outfit'] mb-2 leading-snug">{f.title}</h3>
-                <p className="text-[13px] text-[#94A3B8] leading-relaxed mb-4 flex-grow">{f.detail}</p>
+                <p className="text-sm text-[#94A3B8] leading-relaxed mb-4 flex-grow">{f.detail}</p>
                 <div className="flex flex-wrap gap-2 mb-3">
                   {f.tags.map((t) => (
                     <span key={t} className="px-2 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-[11px] text-[#CBD5E1] font-mono">{t}</span>
@@ -565,15 +589,26 @@ const EvidencePage = () => {
               </a>
             ))}
           </div>
-          <p className="mt-6 text-[12px] text-[#64748B] leading-relaxed max-w-3xl">
+          <h3 className="text-xl font-bold text-white font-['Outfit'] mt-12 mb-2" data-testid="evidence-shinren-upstream-heading">Security fixes sent upstream</h3>
+          <p className="text-sm text-[#94A3B8] leading-relaxed mb-5 max-w-2xl">Where the fix was small enough to write, we wrote it and the maintainers reviewed it.</p>
+          <ContributionGrid items={byBureau("Shinren")} />
+          <div className="mt-8 flex flex-wrap items-center gap-4 bg-[#0B1424]/70 border border-[#34D399]/25 rounded-2xl p-6 backdrop-blur" data-testid="evidence-shinren-services-cta">
+            <p className="text-sm text-[#CBD5E1] leading-relaxed flex-1 min-w-[260px]">
+              The same method is available as a fixed-price review of your MCP server or agent tool boundary: security triage at $450, full MCP security review at $900.
+            </p>
+            <Link to="/services" className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399]" data-testid="evidence-shinren-services-link">
+              See the reviews <ArrowRight size={15} />
+            </Link>
+          </div>
+          <p className="mt-6 text-[13px] text-[#8A98AD] leading-relaxed max-w-3xl">
             Active assessment of any system begins only inside a published program scope or a signed authorization; discovery records a request, it never starts an audit. Sensitive exploit detail is disclosed privately to the asset owner, not published to look impressive.
           </p>
         </section>
 
         {/* Layer 2: Quesen evidence */}
-        <section>
+        <section id="quesen" className="scroll-mt-28" data-testid="evidence-quesen">
           <SectionHeader
-            eyebrow="Quesen evidence"
+            eyebrow="Track 2 · Quesen evidence"
             title="A live, deterministic decision layer."
             subtitle="Quesen answers one question before an agent executes a consequential action: should it proceed? The answer is reproducible and evidence bound, not a probability."
           />
@@ -584,7 +619,7 @@ const EvidencePage = () => {
                 {VERDICTS.map((v) => (
                   <div key={v.k} className="flex items-start gap-4 bg-[#0B1424]/70 border border-white/[0.06] rounded-xl p-4 backdrop-blur">
                     <span className="mt-0.5 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide font-mono" style={{ color: v.color, backgroundColor: `${v.color}18`, border: `1px solid ${v.color}44` }}>{v.k}</span>
-                    <p className="text-[13px] text-[#94A3B8] leading-relaxed">{v.desc}</p>
+                    <p className="text-sm text-[#94A3B8] leading-relaxed">{v.desc}</p>
                   </div>
                 ))}
               </div>
@@ -595,15 +630,15 @@ const EvidencePage = () => {
                 <Hash size={16} className="text-[#22D3EE]" />
                 <h3 className="text-sm font-bold text-white font-['Outfit'] tracking-wide">Every decision returns a receipt</h3>
               </div>
-              <p className="text-[13px] text-[#94A3B8] leading-relaxed mb-5">
+              <p className="text-sm text-[#94A3B8] leading-relaxed mb-5">
                 The production contract embeds the evidence to reconstruct any verdict in isolation. This is the
                 shape of every <code className="text-[#22D3EE] px-1">/validate</code> response:
               </p>
               <div className="space-y-2.5">
                 {RESPONSE_FIELDS.map((r) => (
                   <div key={r.f} className="flex items-baseline justify-between gap-4 border-b border-white/[0.05] pb-2.5 last:border-0">
-                    <code className="text-[12px] text-[#E2E8F0] font-medium">{r.f}</code>
-                    <span className="text-[11px] text-[#64748B] text-right">{r.d}</span>
+                    <code className="text-[13px] text-[#E2E8F0] font-medium">{r.f}</code>
+                    <span className="text-[11px] text-[#8A98AD] text-right">{r.d}</span>
                   </div>
                 ))}
               </div>
@@ -613,6 +648,51 @@ const EvidencePage = () => {
                 <Link to="/quesen" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#94A3B8] hover:text-white"><Cpu size={12} /> Read Quesen</Link>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Execution grants */}
+        <section data-testid="evidence-grants">
+          <SectionHeader
+            eyebrow="Quesen · enforcement"
+            title="Execution grants you can test against the live engine."
+            subtitle="A grant is a signed, single-use permission for one exact action and one executor. These are the behaviours a reviewer can reproduce with two sandbox keys."
+          />
+          <div className="overflow-x-auto bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl backdrop-blur">
+            <table className="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr className="text-xs tracking-[0.14em] uppercase text-[#8A98AD] border-b border-white/[0.08]">
+                  <th className="py-3.5 px-5 font-semibold">What you try</th>
+                  <th className="py-3.5 px-5 font-semibold">What the engine returns</th>
+                </tr>
+              </thead>
+              <tbody className="text-sm">
+                {[
+                  ["Request a grant for a context the engine decides REVIEW, BLOCK or SKIP", "403 grant_refused, with the signed decision and no grant"],
+                  ["Send your own decision: PASS in the request", "422, unknown field. The engine decides, not the caller"],
+                  ["Supply permissions.granted in the context and expect it to count", "Recorded as claimed, never as verified. Only a registered attester's signed token establishes authority"],
+                  ["Get a grant for action A, then consume it for action B", "403 action_mismatch. The grant is not burned"],
+                  ["Consume with a different account than the one named", "403 audience_mismatch"],
+                  ["Consume the same grant twice", "409 grant_already_consumed"],
+                  ["Present a genuine PASS decision receipt as a grant", "Refused: different key, different type"],
+                ].map((r) => (
+                  <tr key={r[0]} className="border-b border-white/[0.05] last:border-0 align-top">
+                    <td className="py-3.5 px-5 text-[#E2E8F0] leading-relaxed">{r[0]}</td>
+                    <td className="py-3.5 px-5 text-[#94A3B8] leading-relaxed">{r[1]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-[#94A3B8] leading-relaxed mt-5 max-w-3xl">
+            The boundary, stated plainly: a grant protects an action only where the executor refuses to run it without a
+            successful consume. Grant keys are published at <code className="text-[#E2E8F0]">GET /tsc/grants/keys</code>, separate
+            from the decision and settlement keys.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+            <Link to="/quesen#grants" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline" data-testid="evidence-grants-quesen-link">How grants work <ArrowRight size={13} /></Link>
+            <Link to="/quesen#keys" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline" data-testid="evidence-grants-keys-link">Which key verifies what <ArrowRight size={13} /></Link>
+            <a href="https://github.com/Shxnque/quesen/blob/main/docs/execution-grants.md" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline" data-testid="evidence-grants-spec-link">Specification and threat model <ExternalLink size={13} /></a>
           </div>
         </section>
 
@@ -631,7 +711,7 @@ const EvidencePage = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[640px]">
                 <thead>
-                  <tr className="text-[10px] tracking-[0.16em] uppercase text-[#64748B] border-b border-white/[0.08]">
+                  <tr className="text-[11px] tracking-[0.16em] uppercase text-[#8A98AD] border-b border-white/[0.08]">
                     <th className="py-2.5 pr-4 font-semibold">Lifecycle outcome</th>
                     <th className="py-2.5 pr-4 font-semibold">Modelled authority state</th>
                     <th className="py-2.5 pr-4 font-semibold">Decision</th>
@@ -641,8 +721,8 @@ const EvidencePage = () => {
                 <tbody>
                   {XDOMAIN_VECTORS.map((v) => (
                     <tr key={v.outcome} className="border-b border-white/[0.05] last:border-0" data-testid={`evidence-vector-${v.outcome.toLowerCase()}`}>
-                      <td className="py-3 pr-4"><span className="text-[13px] font-bold text-white font-mono">{v.outcome}</span></td>
-                      <td className="py-3 pr-4 text-[12px] text-[#94A3B8] leading-snug">{v.state}</td>
+                      <td className="py-3 pr-4"><span className="text-sm font-bold text-white font-mono">{v.outcome}</span></td>
+                      <td className="py-3 pr-4 text-[13px] text-[#94A3B8] leading-snug">{v.state}</td>
                       <td className="py-3 pr-4"><span className="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono" style={{ color: v.color, backgroundColor: `${v.color}18`, border: `1px solid ${v.color}44` }}>{v.decision}</span></td>
                       <td className="py-3"><code className="text-[11px] text-[#CBD5E1]">{v.reason}</code></td>
                     </tr>
@@ -652,7 +732,7 @@ const EvidencePage = () => {
             </div>
             <div className="mt-6 pt-5 border-t border-white/[0.06] flex items-start gap-3">
               <ShieldCheck size={15} className="text-[#34D399] mt-0.5 flex-shrink-0" />
-              <p className="text-[12px] text-[#94A3B8] leading-relaxed">
+              <p className="text-[13px] text-[#94A3B8] leading-relaxed">
                 <span className="text-[#E2E8F0] font-medium">Integrity binding:</span> mutating a single field flips the receipt&apos;s
                 <code className="text-[#22D3EE] px-1">input_snapshot_hash</code>
                 (<code className="text-[#CBD5E1] font-mono">2ae328…</code> → <code className="text-[#CBD5E1] font-mono">eaa8f6…</code>),
@@ -665,6 +745,26 @@ const EvidencePage = () => {
               <a href={XDOMAIN_FIXTURE} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] hover:underline" data-testid="evidence-vector-fixture"><ExternalLink size={12} /> Machine-readable fixture</a>
             </div>
           </div>
+        </section>
+
+        {/* Quesen upstream work */}
+        <section data-testid="evidence-quesen-upstream">
+          <SectionHeader
+            eyebrow="Quesen · standards and upstream work"
+            title="The authorization model, argued in other people's repositories."
+            subtitle="Merged contributions and design discussions on agent authority, payments and governance. A discussion is labelled a discussion."
+          />
+          <ContributionGrid items={byBureau("Quesen")} />
+        </section>
+
+        {/* Senueren general open source */}
+        <section id="senueren" className="scroll-mt-28" data-testid="evidence-senueren">
+          <SectionHeader
+            eyebrow="Track 3 · Senueren general open source"
+            title="Engineering contributions outside our own systems."
+            subtitle="Tests, fixes and design help for projects we use or read. Not Quesen, not security research, just work that was worth doing."
+          />
+          <ContributionGrid items={byBureau("Senueren")} />
         </section>
 
         {/* Layer 3: Ecosystem distribution */}
@@ -682,9 +782,9 @@ const EvidencePage = () => {
                 <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1E3A8A]/40 to-[#065F46]/30 border border-white/10 flex items-center justify-center text-[#22D3EE] mb-4">{e.icon}</div>
                 <div className="flex items-center gap-1.5 mb-2">
                   <h3 className="text-base font-bold text-white font-['Outfit']">{e.name}</h3>
-                  <ExternalLink size={12} className="text-[#64748B] group-hover:text-[#22D3EE] transition-colors" />
+                  <ExternalLink size={12} className="text-[#8A98AD] group-hover:text-[#22D3EE] transition-colors" />
                 </div>
-                <p className="text-[13px] text-[#94A3B8] leading-relaxed">{e.detail}</p>
+                <p className="text-sm text-[#94A3B8] leading-relaxed">{e.detail}</p>
               </a>
             ))}
           </div>
@@ -706,7 +806,7 @@ const EvidencePage = () => {
                 </div>
               ))}
             </div>
-            <p className="mt-8 pt-6 border-t border-white/[0.06] text-[13px] text-[#94A3B8] leading-relaxed">
+            <p className="mt-8 pt-6 border-t border-white/[0.06] text-sm text-[#94A3B8] leading-relaxed">
               These are research directions grounded in real engineering, not marketing claims. Where a public
               discussion exists, it is filed in Senueren’s Bureau of External Affairs as auditable evidence.
             </p>

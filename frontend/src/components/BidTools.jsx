@@ -222,7 +222,7 @@ const BOQEstimator = ({ state, setState }) => {
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">{def.label}</span>
-                  <p className="text-[10px] text-[#8B9BB4] mt-0.5">
+                  <p className="text-[11px] text-[#8B9BB4] mt-0.5">
                     R{r.low}–R{r.high} per {def.unit}
                     {isOverridden && <span className="text-[#4A9FD8]"> (custom)</span>}
                   </p>
@@ -239,7 +239,7 @@ const BOQEstimator = ({ state, setState }) => {
                 <span className="text-xs text-[#8B9BB4] w-14">{def.unit}</span>
               </div>
               <details className="mt-2">
-                <summary className="text-[10px] text-[#8B9BB4] cursor-pointer hover:text-[#00FFD4]">
+                <summary className="text-[11px] text-[#8B9BB4] cursor-pointer hover:text-[#00FFD4]">
                   {isOverridden ? "Adjust rate (overridden)" : "Override rate"}
                 </summary>
                 <div className="flex items-center gap-2 mt-2">
@@ -255,7 +255,7 @@ const BOQEstimator = ({ state, setState }) => {
                     data-testid={`boq-rate-high-${key}`} />
                   {isOverridden && (
                     <button onClick={() => resetRate(key)} title="Reset to default"
-                      className="text-[10px] text-[#8B9BB4] hover:text-red-400"
+                      className="text-[11px] text-[#8B9BB4] hover:text-red-400"
                       data-testid={`boq-rate-reset-${key}`}>reset</button>
                   )}
                 </div>
@@ -266,7 +266,7 @@ const BOQEstimator = ({ state, setState }) => {
 
         <div className="bg-[#0A0E17] border border-[#1A2332] rounded-lg p-4 md:col-span-2">
           <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">General Labour</span>
-          <p className="text-[10px] text-[#8B9BB4] mt-0.5">R{LABOUR_DAY.low}–R{LABOUR_DAY.high} per labourer per day</p>
+          <p className="text-[11px] text-[#8B9BB4] mt-0.5">R{LABOUR_DAY.low}–R{LABOUR_DAY.high} per labourer per day</p>
           <div className="grid grid-cols-2 gap-3 mt-2">
             <input type="number" min="0" value={b.labourers || ""}
               onChange={(e) => setB({ labourers: Number(e.target.value) || 0 })}
@@ -293,7 +293,7 @@ const BOQEstimator = ({ state, setState }) => {
               data-testid="boq-pgs" />
             <span className="text-xs text-[#8B9BB4]">%</span>
           </div>
-          <p className="text-[10px] text-[#8B9BB4] mt-1">Site setup, supervision, plant hire. 8–15% typical.</p>
+          <p className="text-[11px] text-[#8B9BB4] mt-1">Site setup, supervision, plant hire. 8–15% typical.</p>
         </label>
         <label className="bg-[#0A0E17] border border-[#1A2332] rounded-lg p-4 block">
           <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">Contingency</span>
@@ -304,7 +304,7 @@ const BOQEstimator = ({ state, setState }) => {
               data-testid="boq-contingency" />
             <span className="text-xs text-[#8B9BB4]">%</span>
           </div>
-          <p className="text-[10px] text-[#8B9BB4] mt-1">Unknowns, variations. 5–15% typical.</p>
+          <p className="text-[11px] text-[#8B9BB4] mt-1">Unknowns, variations. 5–15% typical.</p>
         </label>
         <label className="bg-[#0A0E17] border border-[#1A2332] rounded-lg p-4 block">
           <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">VAT (15%)</span>
@@ -316,7 +316,7 @@ const BOQEstimator = ({ state, setState }) => {
             data-testid="boq-vat-toggle">
             {b.includeVat ? "Including VAT" : "Excluding VAT"}
           </button>
-          <p className="text-[10px] text-[#8B9BB4] mt-1">SA standard rate 15%. Required for VAT-registered bidders.</p>
+          <p className="text-[11px] text-[#8B9BB4] mt-1">SA standard rate 15%. Required for VAT-registered bidders.</p>
         </label>
       </div>
 
@@ -324,7 +324,7 @@ const BOQEstimator = ({ state, setState }) => {
       <div className="bg-gradient-to-br from-[#0F1419] to-[#0A0E17] border border-[#00FFD4]/30 rounded-xl p-6" data-testid="boq-output">
         <div className="flex items-start justify-between gap-3 flex-wrap mb-2">
           <div>
-            <span className="text-[10px] text-[#00FFD4] uppercase tracking-wider font-bold">
+            <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">
               Quote Range {b.includeVat ? "(incl. VAT)" : "(ex VAT)"}
             </span>
             <div className="flex items-baseline gap-3 mt-1 flex-wrap">
@@ -347,18 +347,18 @@ const BOQEstimator = ({ state, setState }) => {
 
         {/* Labour / Material / Plant split */}
         <div className="mt-5 pt-4 border-t border-[#1A2332]">
-          <p className="text-[10px] text-[#8B9BB4] uppercase tracking-wider font-bold mb-2">Cost split</p>
+          <p className="text-[11px] text-[#8B9BB4] uppercase tracking-wider font-bold mb-2">Cost split</p>
           <div className="flex h-2 w-full rounded-full overflow-hidden bg-[#0A0E17]">
             <div className="h-full bg-[#00FFD4]" style={{ width: `${labPct}%` }} title={`Labour ${Math.round(labPct)}%`} />
             <div className="h-full bg-[#4A9FD8]" style={{ width: `${matPct}%` }} title={`Materials ${Math.round(matPct)}%`} />
           </div>
-          <div className="flex gap-4 mt-2 text-[10px] text-[#8B9BB4]">
+          <div className="flex gap-4 mt-2 text-[11px] text-[#8B9BB4]">
             <span><span className="inline-block w-2 h-2 bg-[#00FFD4] rounded-full mr-1"></span>Labour {pct(labPct)}</span>
             <span><span className="inline-block w-2 h-2 bg-[#4A9FD8] rounded-full mr-1"></span>Materials {pct(matPct)}</span>
           </div>
         </div>
 
-        <p className="text-[10px] text-[#8B9BB4] mt-4 leading-relaxed">
+        <p className="text-[11px] text-[#8B9BB4] mt-4 leading-relaxed">
           Excludes: site establishment fees, bonds, insurance premiums, specialist
           subcontractors, escalation. Always verify against a real priced BOQ.
         </p>
@@ -418,7 +418,7 @@ const MarginCalc = ({ state, setState }) => {
             onChange={(e) => setM({ overheadPct: Number(e.target.value) || 0 })}
             className="mt-2 w-full bg-[#0F1419] border border-[#1A2332] rounded-md px-3 py-2 text-sm text-white focus:border-[#00FFD4] focus:outline-none"
             data-testid="margin-overhead" />
-          <p className="text-[10px] text-[#8B9BB4] mt-1">15% typical.</p>
+          <p className="text-[11px] text-[#8B9BB4] mt-1">15% typical.</p>
         </label>
         <label className="bg-[#0A0E17] border border-[#1A2332] rounded-lg p-4 block">
           <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">Target Margin %</span>
@@ -426,7 +426,7 @@ const MarginCalc = ({ state, setState }) => {
             onChange={(e) => setM({ marginPct: Number(e.target.value) || 0 })}
             className="mt-2 w-full bg-[#0F1419] border border-[#1A2332] rounded-md px-3 py-2 text-sm text-white focus:border-[#00FFD4] focus:outline-none"
             data-testid="margin-pct" />
-          <p className="text-[10px] text-[#8B9BB4] mt-1">On sell price. 15–25% civils.</p>
+          <p className="text-[11px] text-[#8B9BB4] mt-1">On sell price. 15–25% civils.</p>
         </label>
         <label className="bg-[#0A0E17] border border-[#1A2332] rounded-lg p-4 block">
           <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">Retention %</span>
@@ -434,7 +434,7 @@ const MarginCalc = ({ state, setState }) => {
             onChange={(e) => setM({ retentionPct: Number(e.target.value) || 0 })}
             className="mt-2 w-full bg-[#0F1419] border border-[#1A2332] rounded-md px-3 py-2 text-sm text-white focus:border-[#00FFD4] focus:outline-none"
             data-testid="margin-retention" />
-          <p className="text-[10px] text-[#8B9BB4] mt-1">5–10% typical (held 6–12 months).</p>
+          <p className="text-[11px] text-[#8B9BB4] mt-1">5–10% typical (held 6–12 months).</p>
         </label>
       </div>
 
@@ -451,7 +451,7 @@ const MarginCalc = ({ state, setState }) => {
 
       {/* Target scenario, the big number */}
       <div className="bg-gradient-to-br from-[#0F1419] to-[#0A0E17] border border-[#00FFD4]/30 rounded-xl p-6 mb-5" data-testid="margin-output">
-        <span className="text-[10px] text-[#00FFD4] uppercase tracking-wider font-bold">Your quote price (at {m.marginPct}% margin)</span>
+        <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">Your quote price (at {m.marginPct}% margin)</span>
         <div className="text-3xl font-bold text-white font-['Outfit'] mt-2" data-testid="margin-quote">
           {fmtZAR(m.includeVat ? target.quoteVat : target.quote)}
         </div>
@@ -467,7 +467,7 @@ const MarginCalc = ({ state, setState }) => {
             <p className="text-[#8B9BB4]">Cash you actually see at completion:
               <span className="text-white font-bold ml-2" data-testid="margin-cash">{fmtZAR(target.cashOnDelivery)}</span>
             </p>
-            <p className="text-[10px] text-yellow-400 mt-1 flex items-center gap-1">
+            <p className="text-[11px] text-yellow-400 mt-1 flex items-center gap-1">
               <AlertTriangle size={11}/>
               {fmtZAR(target.retention)} held for typically 6–12 months, factor this into cashflow.
             </p>
@@ -479,7 +479,7 @@ const MarginCalc = ({ state, setState }) => {
       <div className="bg-[#0F1419] border border-[#1A2332] rounded-xl p-5 mb-5">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <span className="text-[10px] text-[#00FFD4] uppercase tracking-wider font-bold">Break-even discount</span>
+            <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">Break-even discount</span>
             <p className="text-[11px] text-[#8B9BB4] mt-0.5">Max % you can discount your quote before profit hits zero</p>
           </div>
           <span className="text-2xl font-bold text-yellow-400 font-['Outfit']" data-testid="margin-break-even">
@@ -490,7 +490,7 @@ const MarginCalc = ({ state, setState }) => {
 
       {/* Scenario comparison */}
       <div className="bg-[#0F1419] border border-[#1A2332] rounded-xl p-5">
-        <span className="text-[10px] text-[#00FFD4] uppercase tracking-wider font-bold">Scenario comparison</span>
+        <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">Scenario comparison</span>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-xs" data-testid="margin-scenarios">
             <thead>
@@ -592,11 +592,11 @@ const ViabilityScore = ({ state, setState }) => {
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="flex-1 min-w-0">
                   <span className="text-[11px] text-white font-bold uppercase tracking-wider">{f.label}</span>
-                  <p className="text-[10px] text-[#8B9BB4] mt-0.5 leading-relaxed">{f.help}</p>
+                  <p className="text-[11px] text-[#8B9BB4] mt-0.5 leading-relaxed">{f.help}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => toggleWeight(f.key)}
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-bold border transition-all ${
+                    className={`text-[11px] px-2 py-0.5 rounded-full font-bold border transition-all ${
                       w === 2 ? "text-[#00FFD4] border-[#00FFD4]/50 bg-[#00FFD4]/10" : "text-[#8B9BB4] border-[#1A2332]"
                     }`}
                     title="Toggle 2× weight"
@@ -639,7 +639,7 @@ const ViabilityScore = ({ state, setState }) => {
       <div className="bg-gradient-to-br from-[#0F1419] to-[#0A0E17] border border-[#00FFD4]/30 rounded-xl p-6" data-testid="viability-output">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <span className="text-[10px] text-[#00FFD4] uppercase tracking-wider font-bold">Viability Score (weighted)</span>
+            <span className="text-[11px] text-[#00FFD4] uppercase tracking-wider font-bold">Viability Score (weighted)</span>
             <div className="flex items-baseline gap-2 mt-2">
               <span className="text-4xl font-bold text-white font-['Outfit']" data-testid="viability-score">{pctScore}</span>
               <span className="text-lg text-[#8B9BB4]">/ 100</span>
@@ -658,7 +658,7 @@ const ViabilityScore = ({ state, setState }) => {
         {/* Risk flags */}
         {risks.length > 0 && (
           <div className="mt-5 space-y-2" data-testid="viability-risks">
-            <p className="text-[10px] text-yellow-400 uppercase tracking-wider font-bold">Risk flags</p>
+            <p className="text-[11px] text-yellow-400 uppercase tracking-wider font-bold">Risk flags</p>
             {risks.map((r, i) => (
               <div key={i} className="flex items-start gap-2 text-xs text-[#E8EDF2] bg-yellow-500/5 border border-yellow-500/20 rounded-md p-2.5">
                 <AlertTriangle size={13} className="text-yellow-400 mt-0.5 flex-shrink-0"/>
@@ -728,7 +728,7 @@ const PastDecisions = ({ state, setState }) => {
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${vColor(e.verdict)}`}>{e.verdict}</span>
+                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${vColor(e.verdict)}`}>{e.verdict}</span>
                       <span className="text-sm text-white font-bold font-['Outfit']">{e.score}/100</span>
                       <span className="text-xs text-[#8B9BB4]">{e.tenderRef}</span>
                     </div>
@@ -738,7 +738,7 @@ const PastDecisions = ({ state, setState }) => {
                         {e.risks.map((r, i) => <li key={i} className="text-[11px] text-yellow-400/90 flex items-start gap-1"><AlertTriangle size={10} className="mt-0.5 flex-shrink-0"/>{r}</li>)}
                       </ul>
                     )}
-                    <p className="text-[10px] text-[#8B9BB4]/70 mt-2">{new Date(e.savedAt).toLocaleString("en-ZA")}</p>
+                    <p className="text-[11px] text-[#8B9BB4]/70 mt-2">{new Date(e.savedAt).toLocaleString("en-ZA")}</p>
                   </div>
                   <button onClick={() => remove(e.id)} className="text-[#8B9BB4] hover:text-red-400 flex-shrink-0" title="Delete" data-testid={`history-delete-${e.id}`}>
                     <Minus size={14}/>

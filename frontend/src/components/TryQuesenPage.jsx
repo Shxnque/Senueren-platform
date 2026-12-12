@@ -141,7 +141,7 @@ export default function TryQuesenPage() {
                 </button>
               </div>
               {meta && (
-                <p className="mt-2 text-[12px] text-[#64748B]">
+                <p className="mt-2 text-[13px] text-[#8A98AD]">
                   Free sandbox tier · {meta.rate}/min · {meta.credits} starter credits · engine {meta.engine}
                 </p>
               )}
@@ -152,10 +152,10 @@ export default function TryQuesenPage() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-[#0A0E17] bg-[#22D3EE] hover:bg-[#34D399] transition-colors disabled:opacity-60">
                 {state === "issuing" ? <><Loader2 size={16} className="animate-spin" /> Issuing…</> : <>Get sandbox key <ArrowRight size={16} /></>}
               </button>
-              {error && <p className="mt-3 text-[13px] text-[#F87171]" data-testid="try-key-error">{error}</p>}
-              <p className="mt-3 text-[12px] text-[#64748B]">Or run it yourself:</p>
+              {error && <p className="mt-3 text-sm text-[#F87171]" data-testid="try-key-error">{error}</p>}
+              <p className="mt-3 text-[13px] text-[#8A98AD]">Or run it yourself:</p>
               <div className="mt-1 flex items-center gap-2 rounded-lg border border-[#1E2A3D] bg-[#0A0E17] px-4 py-2.5">
-                <code className="text-[#CBD5E1] text-[12px] flex-1 overflow-x-auto">{curlIssue}</code>
+                <code className="text-[#CBD5E1] text-[13px] flex-1 overflow-x-auto">{curlIssue}</code>
                 <button onClick={() => copy(curlIssue, "c1")} className="text-[#22D3EE] hover:text-[#34D399] shrink-0">
                   {copied === "c1" ? <Check size={15} /> : <Copy size={15} />}
                 </button>
@@ -173,7 +173,7 @@ export default function TryQuesenPage() {
           <div className="mt-4 flex flex-wrap gap-2">
             {PRESETS.map((p) => (
               <button key={p.k} data-testid={`try-preset-${p.k}`} onClick={() => setForm(p.v)}
-                className="px-3 py-1.5 rounded-full text-[12px] font-semibold border border-[#1E2A3D] text-[#94A3B8] hover:border-[#22D3EE]/50 hover:text-[#E8EDF2] transition-colors">
+                className="px-3 py-1.5 rounded-full text-[13px] font-semibold border border-[#1E2A3D] text-[#94A3B8] hover:border-[#22D3EE]/50 hover:text-[#E8EDF2] transition-colors">
                 {p.label}
               </button>
             ))}
@@ -186,7 +186,7 @@ export default function TryQuesenPage() {
               { k: "scam_keyword_count", label: "Scam keywords", step: 1 },
             ].map((f) => (
               <label key={f.k} className="block">
-                <span className="text-[11px] uppercase tracking-[0.1em] text-[#64748B]">{f.label}</span>
+                <span className="text-[11px] uppercase tracking-[0.1em] text-[#8A98AD]">{f.label}</span>
                 <input type="number" step={f.step} value={form[f.k]} data-testid={`try-input-${f.k}`}
                   onChange={(e) => setForm({ ...form, [f.k]: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-[#1E2A3D] bg-[#0A0E17] px-3 py-2 text-sm text-[#E8EDF2] focus:border-[#22D3EE] outline-none" />
@@ -198,7 +198,7 @@ export default function TryQuesenPage() {
             className="mt-4 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-[#0A0E17] bg-[#34D399] hover:bg-[#22D3EE] transition-colors disabled:opacity-60">
             {runState === "running" ? <><Loader2 size={16} className="animate-spin" /> Asking the live engine…</> : <><Play size={15} /> Ask Quesen</>}
           </button>
-          {runError && <p className="mt-3 text-[13px] text-[#F87171]" data-testid="try-run-error">{runError}</p>}
+          {runError && <p className="mt-3 text-sm text-[#F87171]" data-testid="try-run-error">{runError}</p>}
 
           {result && v && (
             <div className="mt-5 rounded-xl border p-5" data-testid="try-result"
@@ -208,7 +208,7 @@ export default function TryQuesenPage() {
                   <ShieldCheck size={20} style={{ color: v.c }} />
                   <span className="text-2xl font-bold tracking-tight" data-testid="try-verdict" style={{ color: v.c }}>{v.label}</span>
                 </div>
-                <div className="text-right text-[12px] text-[#94A3B8]">
+                <div className="text-right text-[13px] text-[#94A3B8]">
                   <div>risk_score <span className="text-[#E8EDF2] font-semibold">{result.risk_score ?? "—"}</span></div>
                   {result.confidence != null && <div>confidence <span className="text-[#E8EDF2] font-semibold">{result.confidence}</span></div>}
                 </div>
@@ -217,7 +217,7 @@ export default function TryQuesenPage() {
               {reasons.length > 0 && (
                 <ul className="mt-4 space-y-1.5">
                   {reasons.map((rc, i) => (
-                    <li key={i} className="text-[13px] text-[#CBD5E1] flex gap-2">
+                    <li key={i} className="text-sm text-[#CBD5E1] flex gap-2">
                       <span style={{ color: v.c }}>•</span>
                       <span><code className="text-[#E8EDF2]">{typeof rc === "string" ? rc : rc.code}</code>{typeof rc === "object" && rc.message ? ` — ${rc.message}` : ""}</span>
                     </li>
@@ -225,7 +225,7 @@ export default function TryQuesenPage() {
                 </ul>
               )}
 
-              <div className="mt-4 pt-4 border-t border-white/5 text-[11px] text-[#64748B] space-y-1 break-all">
+              <div className="mt-4 pt-4 border-t border-white/5 text-[11px] text-[#8A98AD] space-y-1 break-all">
                 {result.input_snapshot_hash && <div>input_snapshot_hash: <span className="text-[#94A3B8]">{result.input_snapshot_hash}</span></div>}
                 {result.commit_sha && <div>commit_sha: <span className="text-[#94A3B8]">{result.commit_sha}</span></div>}
                 <div>engine {result.engine_version} · deterministic · same inputs → same verdict, replayable offline</div>
@@ -234,9 +234,9 @@ export default function TryQuesenPage() {
           )}
 
           <details className="mt-4">
-            <summary className="text-[12px] text-[#64748B] cursor-pointer hover:text-[#94A3B8]">Or run the same call yourself (curl)</summary>
+            <summary className="text-[13px] text-[#8A98AD] cursor-pointer hover:text-[#94A3B8]">Or run the same call yourself (curl)</summary>
             <div className="mt-2 relative">
-              <pre className="overflow-x-auto rounded-lg border border-[#1E2A3D] bg-[#0A0E17] p-4 text-[12px] leading-relaxed text-[#CBD5E1]"><code>{curlValidate}</code></pre>
+              <pre className="overflow-x-auto rounded-lg border border-[#1E2A3D] bg-[#0A0E17] p-4 text-[13px] leading-relaxed text-[#CBD5E1]"><code>{curlValidate}</code></pre>
               <button onClick={() => copy(curlValidate, "c2")} className="absolute top-3 right-3 text-[#22D3EE] hover:text-[#34D399]">
                 {copied === "c2" ? <Check size={15} /> : <Copy size={15} />}
               </button>

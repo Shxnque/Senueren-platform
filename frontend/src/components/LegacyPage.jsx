@@ -19,7 +19,7 @@ const Eyebrow = ({ children }) => (
 const Stat = ({ v, label }) => (
   <div>
     <div className="text-2xl md:text-3xl font-bold text-white font-['Outfit']">{v}</div>
-    <div className="text-[11px] tracking-[0.18em] uppercase text-[#64748B] mt-1">{label}</div>
+    <div className="text-[11px] tracking-[0.18em] uppercase text-[#8A98AD] mt-1">{label}</div>
   </div>
 );
 
@@ -101,7 +101,7 @@ export default function LegacyPage() {
               See recent work
             </a>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] tracking-[0.18em] uppercase text-[#64748B]">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] tracking-[0.18em] uppercase text-[#8A98AD]">
             <span className="flex items-center gap-2"><Rocket size={12} className="text-[#22D3EE]" /> Ground-up builds</span>
             <span className="text-[#1A2332]">·</span>
             <span className="flex items-center gap-2"><Sparkles size={12} className="text-[#34D399]" /> Design + engineering under one roof</span>
@@ -183,7 +183,7 @@ export default function LegacyPage() {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#F87171]/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]/70" />
-                <span className="ml-3 text-[11px] font-mono text-[#64748B]">mlni-holdings.co.za</span>
+                <span className="ml-3 text-[11px] font-mono text-[#8A98AD]">mlni-holdings.co.za</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -253,7 +253,7 @@ export default function LegacyPage() {
 
           {/* Tech chips */}
           <div className="mt-14">
-            <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#64748B] mb-3">Stack</p>
+            <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#8A98AD] mb-3">Stack</p>
             <div className="flex flex-wrap gap-2">
               {['React', 'React Router', 'Tailwind CSS', 'shadcn/ui', 'Framer Motion', 'react-helmet-async',
                 'PHP (form endpoints)', 'Apache / xneelo', 'GitHub Actions', 'Sonner (toasts)', 'Lucide icons'].map((t) => (
