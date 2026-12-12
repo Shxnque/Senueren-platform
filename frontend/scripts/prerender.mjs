@@ -83,8 +83,8 @@ const QUESEN_FAQ = [
 
 const routes = {
   "": {
-    title: "Senueren — Sovereign Systems & Legacy Infrastructure",
-    description: "Senueren is a sovereign systems bureau engineering deterministic infrastructure for the autonomous economy: Quesen (AI agent authorization & governance) and Shinren (security research) — plus production-grade platform builds for founders and enterprises.",
+    title: "Senueren — MCP and AI Agent Security Reviews, and Quesen Deterministic Agent Authorization",
+    description: "Fixed-price security reviews for MCP servers and AI agents ($450 triage, $900 review), and Quesen, the deterministic authorization and execution-grant layer for autonomous agents. Every claim links to evidence you can check. Cape Town.",
     canonical: `${ORIGIN}/`,
     body: `
       <h1>Deterministic infrastructure for the autonomous economy.</h1>

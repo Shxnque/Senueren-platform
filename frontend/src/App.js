@@ -487,8 +487,8 @@ const LiveProof = () => {
 
 const HomePage = () => {
   useSEO({
-    title: "Senueren — Sovereign Systems Bureau for the Autonomous Economy",
-    description: "Senueren is a sovereign systems bureau engineering deterministic infrastructure for autonomous AI agents — Quesen (agent authorization & governance) and Shinren (security research). Same team, end to end, from Cape Town.",
+    title: "Senueren — MCP and AI Agent Security Reviews, and Quesen Deterministic Agent Authorization",
+    description: "Fixed-price security reviews for MCP servers and AI agents ($450 triage, $900 review), and Quesen, the deterministic authorization and execution-grant layer for autonomous agents. Every claim links to evidence you can check. Cape Town.",
     path: "/",
   });
 
