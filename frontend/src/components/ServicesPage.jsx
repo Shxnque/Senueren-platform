@@ -21,10 +21,11 @@ const CONTACT_EMAIL = "info@senueren.co.za";
 const WA = `https://wa.me/${CONTACT_WHATSAPP_INTL}?text=${encodeURIComponent(
   "Hi Senueren, I'd like to book a security review."
 )}`;
-const startMail = (offer) =>
+const startMail = (offer, body) =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${offer}: scope request`)}&body=${encodeURIComponent(
-    "Repository or endpoint in scope:\nI own it or it is inside a published program (yes/no):\nAnything you want looked at first:\n"
+    body || "Repository or endpoint in scope:\nI own it or it is inside a published program (yes/no):\nAnything you want looked at first:\n"
   )}`;
+const waFor = (offer) => `https://wa.me/${CONTACT_WHATSAPP_INTL}?text=${encodeURIComponent(`Hi Senueren, I have a question about the ${offer}.`)}`;
 
 const useSEO = ({ title, description, path = "/services" }) => {
   useEffect(() => {
@@ -75,7 +76,7 @@ const TIERS = [
   {
     name: "Security Triage", turnaround: "48 hours", price: "$450",
     scope: "One MCP server or one agent/tool boundary.",
-    includes: ["The full checklist against that one surface", "Findings in priority order, each with a reproduction", "One-page remediation report"],
+    includes: ["The full checklist against that one surface", "Findings in priority order, each with a reproduction", "One-page remediation report", "The $450 is credited in full against an MCP Security Review of the same system, if you commission it within 30 days of the triage report"],
     accent: "#22D3EE",
   },
   {
@@ -83,6 +84,13 @@ const TIERS = [
     scope: "An MCP server or agent, its tools, and the seam between authorization and execution.",
     includes: ["Everything in Security Triage", "Authorization-versus-execution mismatch mapping", "Quesen policy-enforcement recommendation where it fits", "30-minute findings walkthrough", "One retest of the original findings, within 30 days of the report"],
     accent: "#34D399", featured: true,
+  },
+  {
+    name: "Targeted Protocol Security Assessment", turnaround: "Agreed per scope", price: "Quoted", id: "protocol-assessment", tag: "Shinren · Web3",
+    scope: "One agreed smart-contract component or security boundary: an access-control path, a vault, a session-key scheme, a governance module. EVM (Solidity) or Soroban (Rust), at a frozen commit.",
+    includes: ["Authorization and invariant review of that one component", "A proof of concept that runs for every confirmed finding", "Each finding labelled at the level actually proven", "Written report in the published structure", "Quoted individually before any work starts"],
+    accent: "#FBBF24",
+    mailBody: "Protocol and repository:\nFrozen commit:\nThe one component or boundary in scope:\nChain / VM (EVM, Soroban, other):\nApproximate lines of code in scope:\nI own it or it is inside a published program (yes/no):\nDeadline, if any:\n",
   },
   {
     name: "Extended / Multi-Agent", turnaround: "Scoped", price: "Quoted",
@@ -107,9 +115,9 @@ const OTHER = [
 
 const ServicesPage = () => {
   useSEO({
-    title: "Security Reviews for MCP Servers and AI Agents, $450 and $900 | Senueren",
+    title: "MCP Security Review, AI-Agent Permission Security and Smart-Contract Authorization Review | Senueren",
     description:
-      "Fixed-price security reviews of MCP servers and AI-agent tool boundaries: Security Triage at $450 in 48 hours, MCP Security Review at $900 in 72 hours. Authorization, confused-deputy, secret exposure and authorization-versus-execution mismatch, each finding with a reproduction.",
+      "MCP security review and AI-agent permission security at a fixed price ($450 triage in 48 hours, $900 review in 72 hours), plus an individually quoted smart-contract authorization review of one protocol component. Every finding ships with a reproduction.",
     path: "/services",
   });
 
@@ -186,14 +194,15 @@ const ServicesPage = () => {
             title="Fixed scope. Fixed price. Fast."
             subtitle="The price is the price for the stated scope. If your system is larger than the scope line, we say so and quote before any work starts. Priced so a solo builder can afford a real review before their agent becomes production infrastructure."
           />
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {TIERS.map((t) => (
-              <div key={t.name}
-                className={`relative bg-[#0B1424]/70 rounded-2xl p-6 backdrop-blur flex flex-col ${t.featured ? "border-2 border-[#34D399]/40" : "border border-white/[0.06]"}`}
+              <div key={t.name} id={t.id}
+                className={`relative scroll-mt-28 bg-[#0B1424]/70 rounded-2xl p-6 backdrop-blur flex flex-col ${t.featured ? "border-2 border-[#34D399]/40" : "border border-white/[0.06]"}`}
                 data-testid={`services-tier-${t.name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")}`}>
                 {t.featured && (
                   <span className="absolute -top-3 left-6 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-[0.14em] uppercase text-[#050B1A] bg-[#34D399]">Full review</span>
                 )}
+                {t.tag && <p className="text-[11px] font-semibold tracking-[0.14em] uppercase mb-1" style={{ color: t.accent }}>{t.tag}</p>}
                 <div className="flex items-center gap-2 mb-1">
                   <h3 className="text-lg font-bold text-white font-['Outfit']">{t.name}</h3>
                 </div>
@@ -211,11 +220,18 @@ const ServicesPage = () => {
                     </li>
                   ))}
                 </ul>
-                <a href={startMail(t.name)}
-                  className={`mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold transition-colors ${t.featured ? "text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399]" : "border border-white/15 text-white hover:border-[#22D3EE]/50"}`}
+                <div className="mt-6 flex flex-wrap gap-3">
+                <a href={startMail(t.name, t.mailBody)}
+                  className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold transition-colors ${t.featured ? "text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399]" : "border border-white/15 text-white hover:border-[#22D3EE]/50"}`}
                   data-testid={`services-tier-cta-${t.name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")}`}>
-                  {t.price === "Quoted" ? "Ask for a quote" : "Start by email"} <ArrowRight size={14} />
+                  {t.price === "Quoted" ? "Send scope for a quote" : "Start by email"} <ArrowRight size={14} />
                 </a>
+                <a href={waFor(t.name)} target="_blank" rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border border-[#34D399]/40 text-[#E2E8F0] hover:border-[#34D399] transition-colors"
+                  data-testid={`services-tier-wa-${t.name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")}`}>
+                  <MessageCircle size={14} /> WhatsApp
+                </a>
+                </div>
               </div>
             ))}
           </div>
@@ -226,10 +242,21 @@ const ServicesPage = () => {
               <a href={WA} target="_blank" rel="noreferrer" className="text-[#22D3EE] hover:underline" data-testid="services-pay-whatsapp">WhatsApp</a>.
               We reply within one working day to confirm scope and authorization, then send an invoice in US dollars.
               Work starts when it is paid, and the turnaround is counted from that moment. Reviews are paid by invoice;
-              there is no card checkout on this site.
+              there is no card checkout on this site. WhatsApp is for questions; scope, authorization and invoices go
+              by email so there is a written record. <span className="text-[#E2E8F0]">Triage credit:</span> the $450 is
+              credited in full against an MCP Security Review of the same system commissioned within 30 days of the
+              triage report. It is not a refund and does not transfer to a different system.
             </p>
             <Link to="/trust" data-testid="services-trust-link" className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[#22D3EE] hover:underline">
               Engagement standard, report structure and retest policy <ArrowRight size={13} />
+            </Link>
+            <span className="mx-3 text-[#334155]">·</span>
+            <Link to="/sample-report" data-testid="services-sample-report-link" className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[#22D3EE] hover:underline">
+              Sample report <ArrowRight size={13} />
+            </Link>
+            <span className="mx-3 text-[#334155]">·</span>
+            <Link to="/capability-statement" data-testid="services-capability-link" className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[#22D3EE] hover:underline">
+              Capability statement <ArrowRight size={13} />
             </Link>
           </div>
         </section>
@@ -275,9 +302,13 @@ const ServicesPage = () => {
               Get your agent&apos;s tool boundary reviewed before someone else finds the gap.
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-              <a href={WA} target="_blank" rel="noreferrer" data-testid="services-cta-whatsapp"
+              <a href={startMail("Security review")} data-testid="services-cta-email"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399] hover:shadow-[0_0_40px_rgba(34,211,238,0.4)] transition-all">
-                <MessageCircle size={16} /> Book on WhatsApp
+                Send scope by email <ArrowRight size={16} />
+              </a>
+              <a href={WA} target="_blank" rel="noreferrer" data-testid="services-cta-whatsapp"
+                className="inline-flex items-center gap-2 px-6 py-4 rounded-full font-semibold text-white border border-[#34D399]/40 hover:border-[#34D399] transition-all">
+                <MessageCircle size={16} /> Ask on WhatsApp
               </a>
               <Link to="/contact" data-testid="services-cta-contact"
                 className="inline-flex items-center gap-2 px-6 py-4 rounded-full font-semibold text-white border border-white/15 hover:border-[#22D3EE]/50 transition-all">

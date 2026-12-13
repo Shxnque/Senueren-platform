@@ -35,6 +35,24 @@ const ENGAGEMENT = [
   ["Closure", "The engagement ends with a short closure statement: what was fixed, what was verified, and what risk remains."],
 ];
 
+const CAPACITY = [
+  ["Payment before work", "Fixed-price reviews are invoiced and paid in full before work starts. Quoted assessments are paid as written in the quote, with the first payment before work starts."],
+  ["Written scope", "Work is done against a written scope: target, commit, what is in and what is out. If it is not written in the scope, it is not included."],
+  ["Change requests", "Added components, a new commit or a new question are a change request. It is quoted and agreed in writing before it is worked on. It does not ride on the original price."],
+  ["Deadlines and capacity", "Turnaround is counted from payment and confirmed scope. This is a small, founder-run practice: engagements are scheduled one after another, and the start date is confirmed in writing before you pay."],
+  ["Retests", "Retests are limited to what the engagement names: none for Security Triage, one for the MCP Security Review, as quoted for a protocol assessment. A retest covers the original findings only."],
+  ["Availability", "We reply within one working day. There is no on-call or always-on availability unless a written agreement says so."],
+  ["Pause or decline", "We may decline an engagement, or pause one, if authorization is unclear, the scope changes without agreement, payment is outstanding, or the work would require testing we consider unsafe or unlawful. Paid work not yet performed is refunded if we decline to continue."],
+  ["No guarantee", "A review reports what was found in the stated scope in the stated time. It is not a guarantee that the system is secure or free of vulnerabilities, and it is not a certification."],
+];
+
+const BOUNDARIES = [
+  ["Security Triage, $450, 48 hours", "In: one MCP server or one agent/tool boundary, at one commit, against the fixed checklist; findings in priority order with reproductions; a one-page remediation report. Out: a second server or repository, multi-agent flows, the authorization-versus-execution mapping, a walkthrough call, any retest, fixes written for you."],
+  ["MCP Security Review, $900, 72 hours", "In: one MCP server or agent with its tools, at one commit; everything in triage; the authorization-versus-execution mapping; a 30-minute findings walkthrough; one retest of the original findings within 30 days of the report. Out: additional servers, infrastructure and cloud configuration, third-party dependencies beyond how the handlers use them, production testing, new scope at retest."],
+  ["If the system is larger than the scope line", "We say so before invoicing and either narrow the scope with you or quote the difference. We do not start and then ask for more."],
+  ["Triage credit", "The $450 is credited in full against an MCP Security Review of the same system commissioned within 30 days of the triage report. It is not a refund and does not transfer to another system."],
+];
+
 const REPORT = [
   ["Summary", "What you need to know, in one page."],
   ["Scope and method", "What was assessed, at which commit, and how."],
@@ -98,6 +116,8 @@ const TrustPage = () => {
           </p>
           <nav className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold" data-testid="trust-jump-nav">
             <a href="#engagement" className="text-[#22D3EE] hover:underline">Engagement standard</a>
+            <a href="#capacity" className="text-[#22D3EE] hover:underline">Capacity and commercial terms</a>
+            <a href="#boundaries" className="text-[#22D3EE] hover:underline">Scope boundaries</a>
             <a href="#report" className="text-[#22D3EE] hover:underline">Report structure</a>
             <a href="#disclosure" className="text-[#22D3EE] hover:underline">Disclosure</a>
             <a href="#claims" className="text-[#22D3EE] hover:underline">Evidence and claims</a>
@@ -109,6 +129,23 @@ const TrustPage = () => {
           <p className="text-sm text-[#94A3B8] leading-relaxed mb-3">Every paid review follows the same steps, so you know what you are buying and we know what we are allowed to do.</p>
           <Rows rows={ENGAGEMENT} />
           <Link to="/services" data-testid="trust-services-link" className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-[#22D3EE] hover:underline">Reviews and prices <ArrowRight size={13} /></Link>
+        </Card>
+
+        <Card id="capacity" icon={<Scale size={18} />} title="Capacity and commercial terms" testid="trust-capacity">
+          <p className="text-sm text-[#94A3B8] leading-relaxed mb-3">The terms that keep an engagement small, clear and finishable, for you and for us.</p>
+          <Rows rows={CAPACITY} />
+          <p className="text-[13px] text-[#8A98AD] leading-relaxed mt-4" data-testid="trust-capacity-legal-note">
+            This is a plain-language summary of how we work, not a contract. Liability and warranty wording for a
+            specific engagement is set out in that engagement&apos;s written agreement.
+          </p>
+        </Card>
+
+        <Card id="boundaries" icon={<FileCheck2 size={18} />} title="Scope boundaries for the fixed-price reviews" testid="trust-boundaries">
+          <Rows rows={BOUNDARIES} />
+          <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5">
+            <Link to="/sample-report" data-testid="trust-sample-report-link" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline">Sample report <ArrowRight size={13} /></Link>
+            <Link to="/capability-statement" data-testid="trust-capability-link" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:underline">Capability statement <ArrowRight size={13} /></Link>
+          </div>
         </Card>
 
         <Card id="report" icon={<ScrollText size={18} />} title="What a report contains" testid="trust-report">

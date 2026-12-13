@@ -27,7 +27,7 @@
 - LangChain / LangGraph: `pip install quesen-langchain`
 - CrewAI: `pip install quesen-crewai`
 - AutoGen (v0.4+): `pip install quesen-autogen`
-- MCP: hosted Streamable HTTP endpoint at https://api.senueren.co.za/mcp (six tools: quesen.tsc_validate, quesen.validate, quesen.simulate, quesen.report, quesen.health, quesen.version; schemas at GET https://api.senueren.co.za/mcp/tools). A local stdio server is not publicly distributed.
+- MCP: hosted Streamable HTTP endpoint at https://api.senueren.co.za/mcp (eight tools: quesen.tsc_validate, quesen.grant_request, quesen.grant_consume, quesen.validate, quesen.simulate, quesen.report, quesen.health, quesen.version; schemas at GET https://api.senueren.co.za/mcp/tools). A local stdio server is not publicly distributed.
 
 ## For AI agents integrating our infrastructure
 
@@ -40,6 +40,9 @@
 
 - **Security Triage, $450, 48 hours** — one MCP server or one agent/tool boundary; findings in priority order with reproductions and a one-page remediation report.
 - **MCP Security Review, $900, 72 hours** — an MCP server or agent, its tools, and the seam between authorization and execution; everything in triage plus authorization-versus-execution mapping and a 30-minute findings walkthrough. Start by email (info@senueren.co.za); paid by invoice in US dollars; authorized scope only. Details: https://senueren.co.za/services
+- **Shinren Targeted Protocol Security Assessment, individually quoted** — a smart-contract authorization review of one agreed component or security boundary (EVM or Soroban) at a frozen commit; a proof of concept for every confirmed finding. Details: https://senueren.co.za/services#protocol-assessment
+- The $450 triage fee is credited in full against an MCP Security Review of the same system commissioned within 30 days of the triage report.
+- Engagement terms and scope boundaries: https://senueren.co.za/trust · Sample report (fictional format sample): https://senueren.co.za/sample-report · Capability statement: https://senueren.co.za/capability-statement
 - **Quesen integration** — deterministic pre-action governance for agent frameworks / MCP / payment execution.
 - **Shinren security research** — authorized, public-scope security research for on-chain and agent infrastructure.
 

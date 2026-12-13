@@ -354,7 +354,7 @@ const EngineProbe = () => {
   }, []);
 
   const dot = state.status === "live" ? "#34D399" : state.status === "unreachable" ? "#F87171" : "#94A3B8";
-  const label = state.status === "live" ? "Live" : state.status === "unreachable" ? "Unreachable" : "Probe pending";
+  const label = state.status === "live" ? "Live" : state.status === "unreachable" ? "Unreachable" : "Checking live";
 
   return (
     <div className="bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 md:p-7 backdrop-blur" data-testid="evidence-engine-probe">
@@ -532,6 +532,17 @@ const EvidencePage = () => {
             title="Pre-audit review, proven at the rung we actually reached."
             subtitle="Evidence-first smart-contract & protocol security research — including niche VMs (Soroban/Rust), not only EVM. Every finding is filed responsibly and labelled at the rung actually proven: a source-level observation is never presented as a runtime vulnerability unless a proof-of-concept executes it."
           />
+
+          <div className="bg-[#0B1424]/70 border border-[#FBBF24]/25 rounded-2xl p-6 backdrop-blur mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4" data-testid="evidence-protocol-assessment-cta">
+            <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-2xl">
+              <span className="text-white font-semibold">Want this done on your protocol?</span> The Targeted Protocol
+              Security Assessment covers one agreed component or security boundary at a frozen commit, quoted
+              individually. The findings below are public research, not paid engagements.
+            </p>
+            <Link to="/services#protocol-assessment" data-testid="evidence-protocol-assessment-link" className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399] whitespace-nowrap">
+              Scope an assessment <ArrowRight size={14} />
+            </Link>
+          </div>
 
           {/* Evidence ladder — the differentiator */}
           <div className="bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 md:p-7 backdrop-blur mb-5" data-testid="evidence-ladder">
