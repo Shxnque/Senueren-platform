@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, Shield, Eye, Compass, Sparkles, Layers, Cpu, Network, Server,
-  Boxes, Zap, Radar, Binary, Building2, Users, LineChart, Lock
+  Boxes, Zap, Radar, Binary, Building2, Users, Lock
 } from "lucide-react";
 
 /**
@@ -10,7 +10,6 @@ import {
  *
  * NOT a company history. Answers three audiences in one page:
  *   Developers: "Can I integrate this today?"
- *   Investors:  "Is there a scalable business here?"
  *   Enterprise: "Can we trust this in production?"
  *
  * Every claim is measurable or refuses to be made.
@@ -90,10 +89,9 @@ export const WhyPage = () => {
 
         {/* Three audiences */}
         <section>
-          <SectionHeader eyebrow="Audiences" title="Built for three readers at once." />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <SectionHeader eyebrow="Audiences" title="Built for two readers at once." />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Card icon={<Cpu size={22} />} title="For developers" desc="A small, opinionated integration surface. Framework-neutral SDKs. Three lines to your first deterministic decision. No LLM, no vendor lock-in." />
-            <Card icon={<LineChart size={22} />} title="For investors" desc="One platform, two reinforcing products. A single deterministic engine feeds risk and security, with a public developer surface driving distribution." />
             <Card icon={<Building2 size={22} />} title="For enterprise buyers" desc="Auditable, reproducible, framework-neutral. Every response is versioned. Every decision is defensible under scrutiny. Deploy where it matters." />
           </div>
         </section>
