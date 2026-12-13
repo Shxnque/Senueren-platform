@@ -169,9 +169,9 @@ export const QuesenPage = () => {
             <InfoCard icon={<Shield size={22} />} title="Deterministic scoring" desc="Normalized-input decision engine combining structural, behavioural, and semantic signals via versioned rules." />
             <InfoCard icon={<GitBranch size={22} />} title="Conflict matrix" desc="An explicit, expanding set of adversarial-pattern predicates. Every trigger carries a stable ID and human-readable justification." />
             <InfoCard icon={<Lock size={22} />} title="Execution grants" desc="A signed, single-use grant bound to one exact action and one executor. Refused on anything but PASS, consumed atomically before execution. Live on the hosted engine." />
-            <InfoCard icon={<Terminal size={22} />} title="MCP endpoint" desc="Hosted Model Context Protocol endpoint over Streamable HTTP at api.senueren.co.za/mcp. Six tools: tsc_validate (TSC v2 decision with a signed receipt, API key required), validate, simulate, report, health, version. For MCP clients that support remote HTTP servers." />
+            <InfoCard icon={<Terminal size={22} />} title="MCP endpoint" desc="Hosted Model Context Protocol endpoint over Streamable HTTP at api.senueren.co.za/mcp. Eight tools: tsc_validate (TSC v2 decision with a signed receipt), grant_request and grant_consume (execution grants), which need an API key, plus validate, simulate, report, health, version. For MCP clients that support remote HTTP servers." />
             <InfoCard icon={<Code2 size={22} />} title="Framework surfaces" desc="Python · JavaScript / TypeScript · LangChain / LangGraph · CrewAI · AutoGen · raw HTTP." />
-            <InfoCard icon={<Layers size={22} />} title="Multi-tenant + metered" desc="Per-key pricing, per-minute rate limiting, isolated key registries. Zero external dependencies for scale." />
+            <InfoCard icon={<Layers size={22} />} title="Multi-tenant + metered" desc="Per-key accounting, per-minute rate limiting, isolated key registries. Zero external dependencies for scale." />
           </div>
         </section>
 
@@ -242,14 +242,77 @@ run(action)`}</CodeBlock>
               <span className="text-[#FBBF24] font-semibold">Where enforcement actually exists.</span> A grant protects an
               action only where the executor refuses to run it without a successful consume, and fails closed on any
               error or timeout. An executor that never asks is not protected. A valid signature checked offline shows who
-              issued a grant, not that it is unused, so executors must consume, not just verify. Grants are HTTP
-              endpoints today; SDK helpers and an MCP tool for them are in progress. With no attesters registered, which
-              is the hosted default, sensitive actions (payments, code execution, data egress, writes) do not reach PASS
-              and cannot obtain a grant.
+              issued a grant, not that it is unused, so executors must consume, not just verify. Grants are
+              available over HTTP and over MCP (<code className="text-[#E2E8F0]">quesen.grant_request</code>,{" "}
+              <code className="text-[#E2E8F0]">quesen.grant_consume</code>); the SDK helpers and executor guards are in
+              the public SDK repositories and not yet in the published packages. Sensitive actions (payments, code
+              execution, data egress, writes) reach PASS only when an attester vouches for the authority. The hosted
+              default registers none, so they stop at REVIEW or BLOCK until you onboard one, as described below.
             </p>
             <a href="https://github.com/Shxnque/quesen/blob/main/docs/execution-grants.md" target="_blank" rel="noreferrer" data-testid="quesen-grants-spec-link" className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[#22D3EE] hover:underline">
               Grant specification, error codes and threat model <ExternalLink size={13} />
             </a>
+          </div>
+        </section>
+
+        {/* Attester onboarding */}
+        <section id="attesters" className="scroll-mt-28" data-testid="quesen-attesters-section">
+          <SectionHeader
+            eyebrow="Onboarding"
+            title="How a sensitive action reaches PASS."
+            subtitle="The caller asking for a decision cannot vouch for itself. Authority for a payment, a write or an egress has to come from an attester: a key registered with the engine that signs a short-lived token for the scopes and destinations it is allowed to vouch for."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 backdrop-blur" data-testid="quesen-attester-sandbox">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#22D3EE] mb-2">Evaluating · free sandbox</p>
+              <h3 className="text-lg font-bold text-white font-['Outfit'] mb-2">Self-attest in the sandbox</h3>
+              <p className="text-sm text-[#94A3B8] leading-relaxed">
+                A sandbox key registers one attester for itself with <code className="text-[#E2E8F0]">POST /sandbox/attesters</code>,
+                signs a token, and can then take a sensitive action to PASS and receive a grant. It works only for the
+                key that registered it, and every receipt and grant that relied on it is labelled{" "}
+                <code className="text-[#E2E8F0]">sandbox_self_attested</code> inside the signed payload. It shows you
+                the engine; it is not independent trust.
+              </p>
+              <Link to="/try" data-testid="quesen-attester-try-link" className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-[#22D3EE] hover:underline">Run it in the browser <ArrowRight size={13} /></Link>
+            </div>
+            <div className="bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 backdrop-blur" data-testid="quesen-attester-byo">
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#34D399] mb-2">Pilots · by conversation</p>
+              <h3 className="text-lg font-bold text-white font-['Outfit'] mb-2">Bring your own attester</h3>
+              <p className="text-sm text-[#94A3B8] leading-relaxed">
+                You run the attester (your identity provider, policy service or approval step) and keep its private key.
+                You send us the public key and the scopes and hosts it may vouch for, in writing. We register it, and it
+                appears at <code className="text-[#E2E8F0]">GET /tsc/version</code>. Decisions it supports carry no sandbox label.
+              </p>
+              <a href="https://github.com/Shxnque/quesen/blob/main/docs/attester-onboarding.md" target="_blank" rel="noreferrer" data-testid="quesen-attester-doc-link" className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-[#22D3EE] hover:underline">Attester onboarding guide <ExternalLink size={13} /></a>
+            </div>
+          </div>
+        </section>
+
+        {/* Plans, without prices */}
+        <section id="plans" className="scroll-mt-28" data-testid="quesen-plans-section">
+          <SectionHeader
+            eyebrow="Plans"
+            title="What each plan includes."
+            subtitle="There is no online checkout yet, so we do not print plan prices. The sandbox is free and immediate. Anything above it is arranged by conversation and paid by invoice."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { n: "Sandbox", r: "Free, self-serve", f: ["Key in one call, no sign-up", "Risk score, typed security decisions, signed receipts", "Execution grants and sandbox self-attest", "Rate limited"], cta: { to: "/try", l: "Get a key" } },
+              { n: "Starter", r: "By conversation", f: ["One production agent", "Higher rate limit and monthly call allowance", "Counterfactual simulate endpoint", "Email support"] },
+              { n: "Professional", r: "By conversation", f: ["Agent fleets", "Your own attester registered for a pilot", "Larger call allowance", "Priority engineering support"] },
+              { n: "Enterprise", r: "By conversation", f: ["Custom limits and written service terms", "Procurement and security paperwork", "Rules designed with your risk team", "Dedicated contact"] },
+            ].map((p) => (
+              <div key={p.n} className="bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 backdrop-blur flex flex-col" data-testid={`quesen-plan-${p.n.toLowerCase()}`}>
+                <h3 className="text-lg font-bold text-white font-['Outfit']">{p.n}</h3>
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#34D399] mt-1 mb-4">{p.r}</p>
+                <ul className="space-y-2 flex-grow">
+                  {p.f.map((x) => <li key={x} className="text-sm text-[#CBD5E1] leading-relaxed flex gap-2"><span className="text-[#22D3EE]">·</span>{x}</li>)}
+                </ul>
+                <Link to={p.cta ? p.cta.to : "/contact"} data-testid={`quesen-plan-${p.n.toLowerCase()}-cta`} className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-[#22D3EE] hover:underline">
+                  {p.cta ? p.cta.l : "Talk to us"} <ArrowRight size={13} />
+                </Link>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -299,12 +362,14 @@ run(action)`}</CodeBlock>
         <section id="mcp-tools" data-testid="quesen-mcp-tools-section">
           <SectionHeader
             eyebrow="MCP"
-            title="Six tools, and what each accepts."
+            title="Eight tools, and what each accepts."
             subtitle="The same schemas the endpoint returns to an MCP client on tools/list, readable here and at GET /mcp/tools without a client."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[
               { n: "quesen.tsc_validate", k: "API key required", a: "tsc_version, subject, action, target, provenance, client_request_id", d: "Typed security context decision: PASS, REVIEW, BLOCK or SKIP with a signed receipt. Same code path as POST /tsc/validate." },
+              { n: "quesen.grant_request", k: "API key required", a: "context, action, audience, ttl_seconds", d: "Evaluates the context and, on PASS only, issues a signed single-use grant bound to one action and one executor. Same code path as POST /tsc/grants." },
+              { n: "quesen.grant_consume", k: "API key required", a: "grant, action", d: "Called by the executor right before it acts. Consumes the grant atomically or refuses. Same code path as POST /tsc/grants/consume." },
               { n: "quesen.validate", k: "No key", a: "domain_age_days, engagement_ratio, scam_keyword_count, client_request_id", d: "Counterparty risk score: PROCEED, REVIEW or SKIP. The earlier scoring engine, not a security-context check, and no signed receipt." },
               { n: "quesen.simulate", k: "No key", a: "domain_age_days, engagement_ratio, scam_keyword_count, weights_override, thresholds_override, client_request_id", d: "Counterfactual score under changed weights or thresholds, compared with the baseline." },
               { n: "quesen.report", k: "API key required", a: "request_id, outcome, notes, realized_pnl, elapsed_seconds, venue, signal_hash, client_request_id", d: "Outcome feedback for an earlier decision." },

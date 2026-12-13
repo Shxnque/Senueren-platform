@@ -54,7 +54,7 @@ const SERVERS = [
     name: 'Quesen MCP server',
     url: 'https://api.senueren.co.za/mcp',
     tag: 'MCP · streamable-HTTP',
-    detail: 'Six tools exposed: tsc_validate (the TSC v2 decision with a signed receipt, API key required) plus validate, simulate, report, health, version. Speaks the Model Context Protocol natively, works with any MCP-compatible agent runtime.',
+    detail: 'Eight tools exposed: tsc_validate (the TSC v2 decision with a signed receipt), grant_request and grant_consume (execution grants), all three requiring an API key, plus validate, simulate, report, health, version. Speaks the Model Context Protocol natively, works with any MCP-compatible agent runtime.',
     icon: <Terminal size={18} />,
     testId: 'servers-card-live-mcp',
   },
