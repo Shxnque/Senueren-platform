@@ -76,9 +76,9 @@ const QUESEN_FAQ = [
   ["How do I verify a Quesen receipt myself?", "Decision receipts are Ed25519-signed and the keys are published at GET /tsc/keys; the public repository has offline verifiers. Grants use a separate key at GET /tsc/grants/keys and settlement receipts another at GET /asp/keys. ASP quotes use a server-held HMAC secret and can only be checked by the server at POST /asp/quotes/verify."],
   ["What does the confidence value mean?", "It measures how complete the supplied context is, weighted by verified provenance, using a formula published at GET /tsc/ruleset. It is not a probability that an action is safe, it is not authority, and no rule reads it, so it cannot change a decision."],
   ["Is there an LLM in the decision path?", "No. Decisions are computed by fixed rules, so the same input always returns the same decision, and any decision can be replayed from its input hash and ruleset version."],
-  ["How do I try Quesen and what does it cost?", "Get a free sandbox key with one call to POST /sandbox/keys, or use the Try page. The plan catalogue is at /billing/plans. Online checkout is not switched on yet, so for a paid plan contact us."],
-  ["Which SDKs and frameworks are supported?", "Python and JavaScript/TypeScript SDKs, wrappers for LangChain, CrewAI and AutoGen, a hosted MCP endpoint over Streamable HTTP with six tools, and plain HTTP. The tool schemas are readable at GET /mcp/tools."],
-  ["Is on-chain enrichment available?", "Not on the hosted engine today. The code supports it for several EVM chains but it is switched off, and GET /version reports that."],
+  ["How do I try Quesen and what does it cost?", "The sandbox is free: get a key with one call to POST /sandbox/keys, or use the Try page. A sandbox key can also register its own attester so you can take a sensitive action to PASS and receive an execution grant while evaluating. Paid plans are arranged by conversation and invoice; we do not publish plan prices while there is no online checkout."],
+  ["Which SDKs and frameworks are supported?", "Python and JavaScript/TypeScript SDKs, wrappers for LangChain, CrewAI and AutoGen, a hosted MCP endpoint over Streamable HTTP with eight tools, including execution grants, and plain HTTP. The tool schemas are readable at GET /mcp/tools."],
+  ["Is on-chain enrichment available?", "Not on the hosted engine today, and no plan includes it. The chain probes exist for seven EVM chains but the rules that would use them are not finished, so it stays switched off and GET /version reports that."],
 ];
 
 const routes = {
@@ -165,24 +165,36 @@ curl -X POST ${API_BASE}/tsc/validate \\
     ],
   },
   "try": {
-    title: "Try Quesen — Free Sandbox Key, No Signup",
-    description: "Get a free Quesen sandbox key with one HTTP call — no signup, email or card. 1000 starter credits. Run the deterministic agent firewall in under a minute.",
+    title: "Try Quesen Live: Agent Authorization Decisions and Execution Grants | Senueren",
+    description: "Run the live Quesen engine in your browser: a typed security decision for an agent payment, a refused execution grant (403), a rejected caller-supplied PASS (422), an action mismatch that does not burn the grant, and a second consume refused with 409. Free sandbox, no signup.",
     canonical: `${ORIGIN}/try`,
     body: `
-      <h1>Try Quesen free.</h1>
-      <p>Self-serve, instant, no signup. One call returns a sandbox key with 1000 starter credits:</p>
-      <pre><code>curl -X POST ${API_BASE}/sandbox/keys</code></pre>
-      <p>Then send a typed security context to <code>POST ${API_BASE}/tsc/validate</code> with header <code>X-API-Key: sk_sandbox_...</code> and gate your agent on the returned PASS/REVIEW/BLOCK/SKIP decision.</p>` + distBlock,
+      <h1>Watch Quesen refuse, then allow, one agent action.</h1>
+      <p>The page runs this sequence against the hosted engine from your browser and shows the HTTP status of every step. You can run the same calls yourself:</p>
+      <ol>
+        <li><code>POST ${API_BASE}/sandbox/keys</code>: a free sandbox key, no signup.</li>
+        <li><code>POST ${API_BASE}/tsc/validate</code> with a payment context and no attestation: REVIEW or BLOCK.</li>
+        <li><code>POST ${API_BASE}/tsc/grants</code> for that payment: HTTP 403, no grant.</li>
+        <li>The same request with a caller-supplied <code>decision: PASS</code>: HTTP 422, rejected.</li>
+        <li><code>POST ${API_BASE}/sandbox/attesters</code>: the sandbox key registers its own attester. Receipts that rely on it are labelled <code>sandbox_self_attested</code>.</li>
+        <li><code>POST ${API_BASE}/tsc/validate</code> with a token from that attester: PASS, then <code>POST /tsc/grants</code>: HTTP 200 with a signed single-use grant.</li>
+        <li><code>POST ${API_BASE}/tsc/grants/consume</code> with a different action: HTTP 403, the grant is not burned. With the exact action: HTTP 200. A second time: HTTP 409.</li>
+      </ol>
+      <p>For a pilot you bring your own attester and we register it: <a href="https://github.com/Shxnque/quesen/blob/main/docs/attester-onboarding.md">attester onboarding guide</a>.</p>` + distBlock,
   },
   "services": {
-    title: "Security Reviews for MCP Servers and AI Agents, $450 and $900 | Senueren",
+    title: "MCP Security Review, AI-Agent Permission Security and Smart-Contract Authorization Review | Senueren",
     description: "Fixed-price security reviews of MCP servers and AI-agent tool boundaries — authorization, confused-deputy, secret exposure, SSRF, tool poisoning, authorization-vs-execution mismatch — each finding with a reproduction. Security Triage $450 (48h), MCP Security Review $900 (72h).",
     canonical: `${ORIGIN}/services`,
     body: `
       <h1>Security reviews for MCP servers and AI agents: find where your agent can be made to act wrongly.</h1>
       <p>MCP servers, tools and autonomous agents ship faster than anyone reviews them. Senueren runs a bounded, fixed-price review of your agent's tool boundary — the gap between what a message says and what your agent is allowed to do.</p>
       <p>Fixed checklist: MCP tool authorization, confused-deputy, privilege escalation, secret exposure, token passthrough, SSRF, tool poisoning / malicious tool descriptions, excessive permissions, cross-agent authority, unsafe filesystem access, command execution, data exfiltration, missing auditability, replayability, and authorization-vs-execution mismatch.</p>
-      <p>Engagements: Security Triage (one MCP server or one agent/tool boundary, 48 hours, $450); MCP Security Review (an MCP server or agent, its tools, and the authorization-to-execution seam, 72 hours, $900); Extended / multi-agent (quoted). Start by email at info@senueren.co.za; paid by invoice in US dollars, work starts on payment. Consent-first — authorized scope only. Findings are evidence-first with reproductions, and where deterministic policy enforcement fits we recommend <a href="/quesen">Quesen</a>. Proof of our engineering: <a href="/evidence">verified external work</a>.</p>` + distBlock,
+      <p>Engagements: Security Triage (one MCP server or one agent/tool boundary, 48 hours, $450); MCP Security Review (an MCP server or agent, its tools, and the authorization-to-execution seam, 72 hours, $900); Extended / multi-agent (quoted). Start by email at info@senueren.co.za; paid by invoice in US dollars, work starts on payment. Consent-first — authorized scope only. Findings are evidence-first with reproductions, and where deterministic policy enforcement fits we recommend <a href="/quesen">Quesen</a>. Proof of our engineering: <a href="/evidence">verified external work</a>.</p>
+      <p>The $450 triage fee is credited in full against an MCP Security Review of the same system commissioned within 30 days of the triage report.</p>
+      <h2 id="protocol-assessment">Shinren Targeted Protocol Security Assessment</h2>
+      <p>A smart-contract authorization review of one agreed component or security boundary (an access-control path, a vault, a session-key scheme, a governance module) on EVM or Soroban, at a frozen commit. Every confirmed finding has a proof of concept that runs, and each finding is labelled at the level actually proven. Quoted individually before any work starts. Send the scope by email; WhatsApp +27 67 326 7417 for questions.</p>
+      <p><a href="/sample-report">Sample report</a> · <a href="/capability-statement">Capability statement</a> · <a href="/trust">Engagement standard and scope boundaries</a></p>` + distBlock,
     jsonld: [{
       "@context": "https://schema.org",
       "@type": "Service",
@@ -196,6 +208,15 @@ curl -X POST ${API_BASE}/tsc/validate \\
         { "@type": "Offer", "name": "Security Triage (48h)", "price": "450", "priceCurrency": "USD", "description": "One MCP server or one agent/tool boundary." },
         { "@type": "Offer", "name": "MCP Security Review (72h)", "price": "900", "priceCurrency": "USD", "description": "An MCP server or agent, its tools, and the authorization-to-execution seam." }
       ]
+    }, {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Smart-contract authorization review",
+      "name": "Shinren Targeted Protocol Security Assessment",
+      "provider": { "@type": "Organization", "name": "Senueren", "url": `${ORIGIN}/` },
+      "areaServed": "Worldwide",
+      "url": `${ORIGIN}/services#protocol-assessment`,
+      "description": "Security assessment of one agreed smart-contract component or security boundary on EVM or Soroban at a frozen commit. Proof of concept for every confirmed finding. Individually quoted."
     }],
   },
   "evidence": {
@@ -361,6 +382,11 @@ curl -X POST ${API_BASE}/tsc/validate \\
     body: `<h1>Trust and policies: how we work, written down before you ask.</h1>
       <h2>Shinren engagement standard</h2>
       <p>Every paid review needs written authorization, a named target, version and testing window, and written rules of engagement: source review and local reproduction by default, no testing against production systems, no denial of service, no social engineering. A review is a defined, independent assessment of the stated scope, not a comprehensive audit or a compliance certification. Findings are rated Critical, High, Medium, Low or Informational with the reasoning written out. Security Triage has no retest. The MCP Security Review includes one retest of the original findings, requested within 30 days of the report. Each engagement ends with a closure statement.</p>
+      <h2>Capacity and commercial terms</h2>
+      <p>Payment before work. Work is done against a written scope; added work is a change request, quoted and agreed in writing first. Turnaround is counted from payment and confirmed scope, and the start date is confirmed in writing before you pay. Retests are limited to what the engagement names. We reply within one working day; there is no always-on availability unless agreed in writing. We may decline or pause an engagement if authorization is unclear, scope changes without agreement or payment is outstanding. A review is not a guarantee that a system is secure.</p>
+      <h2>Scope boundaries for the fixed-price reviews</h2>
+      <p>Security Triage ($450, 48 hours): one MCP server or one agent/tool boundary at one commit, checklist findings with reproductions and a one-page report; no second repository, no walkthrough, no retest. MCP Security Review ($900, 72 hours): one server or agent with its tools, the authorization-versus-execution mapping, a 30-minute walkthrough and one retest within 30 days; no infrastructure review, no production testing, no new scope at retest. The $450 is credited against an MCP Security Review of the same system commissioned within 30 days.</p>
+      <p><a href="/sample-report">Sample report</a> · <a href="/capability-statement">Capability statement</a></p>
       <h2>What a report contains</h2>
       <p>Summary; scope and method; attack surface; findings with evidence, impact and severity; reproduction; remediation; retest; limits and remaining risk. Confirmed vulnerabilities are kept separate from observations.</p>
       <h2>Responsible disclosure</h2>
@@ -369,6 +395,32 @@ curl -X POST ${API_BASE}/tsc/validate \\
       <p>Every public claim is traceable: a confirmed vulnerability to a running proof of concept, a merged pull request to the upstream repository, a verified fix to a retest, an operational service to a live probe, a deployed release to the commit in signed receipts. Planned features are not described as shipped. See <a href="/evidence">the evidence</a>.</p>
       <h2>Privacy</h2>
       <p>This website has no contact form, no analytics scripts and no advertising trackers. The Quesen API processes the request you send to return a decision and limits rates per key and per network address. Review material is confidential to the client.</p>`,
+  },
+  "sample-report": {
+    title: "Sample Security Assessment Report (Redacted Format Sample) | Senueren Shinren",
+    description: "What a Shinren security assessment report looks like: scope, method, findings with evidence and reproduction, severity reasoning, remediation, retest and stated limits. An illustrative, redacted format sample, not a client report.",
+    canonical: `${ORIGIN}/sample-report`,
+    body: `<h1>Sample security assessment report: what you receive at the end of a review.</h1>
+      <p>Illustrative format sample. The target is fictional; it is not a client report and implies no client. Real public findings are on the <a href="/evidence">evidence page</a>.</p>
+      <p>Sections: summary; scope and method; findings, each with evidence and reproduction, impact, remediation and retest result, labelled at the evidence level actually reached (observed, reproduced, runtime-confirmed); severity reasoning; limits and remaining risk; closure statement.</p>
+      <p>Example finding: a tool handler authorizes on a caller-supplied tenant identifier (High, runtime-confirmed by a cross-tenant test; fixed and verified at retest). Example of an open finding: approval checked when the plan is made, not when the tool runs (Medium, reproduced; remains open).</p>
+      <p><a href="/services">Reviews, scope and prices</a> · <a href="/trust">Engagement standard</a></p>`,
+  },
+  "capability-statement": {
+    title: "Security Capability Statement: MCP, AI-Agent and Smart-Contract Authorization Review | Senueren",
+    description: "One page on what Senueren's Shinren practice reviews (MCP servers, AI-agent permission boundaries, smart-contract authorization), how it works, the public evidence behind it, and what it does not claim.",
+    canonical: `${ORIGIN}/capability-statement`,
+    body: `<h1>Security capability statement.</h1>
+      <p>Senueren is an independent, founder-run security practice in Cape Town, South Africa. Shinren is the review method.</p>
+      <h2>What we review</h2>
+      <ul><li>MCP server security review: tool authorization, confused-deputy conditions, token passthrough, secret exposure, SSRF, tool poisoning.</li>
+      <li>AI-agent permission security: what an agent is allowed to do against what it can be made to do, and the gap between approval and execution.</li>
+      <li>Smart-contract authorization review: access control, caller-supplied authority, session-key scope and governance weight on EVM (Solidity) and Soroban (Rust).</li></ul>
+      <h2>Public evidence</h2>
+      <p>Public research and open-source contribution, none of it a paid client engagement: <a href="https://github.com/Zenith-options/contracts/issues/120">vault drain through a caller-supplied authorizer</a> (runtime-confirmed), <a href="https://github.com/veracindarella/votechain-contracts/issues/92">governance vote-weight recycling</a> (runtime-confirmed), <a href="https://github.com/instavm/open-skills/pull/12">arbitrary file read through an MCP tool</a> (fix merged), <a href="https://github.com/rohitgollarahalli/mcpx/pull/208">checkout token persisted in release workflows</a> (fix merged).</p>
+      <h2>What we do not claim</h2>
+      <p>No clients are named because none are claimed. We do not issue compliance certifications. Contest and bounty results are never described as commissioned audits. A review is an assessment of a stated scope, not a guarantee of security.</p>
+      <p><a href="/services">Reviews, scope and prices</a> · <a href="/sample-report">Sample report</a></p>`,
   },
   "contact": {
     title: "Contact Senueren — Quesen Access, Integrations & Engagements",
@@ -448,7 +500,32 @@ function writeRoute(route, html) {
   writeFileSync(join(dir, "index.html"), html);
 }
 
-const template = readFileSync(join(BUILD, "index.html"), "utf8");
+// Live status at build time: the same /health and /version probe the home page runs in
+// the browser. Seeds the status card (window.__QUESEN_STATUS__) and the crawlable text, so
+// a client without JavaScript sees a real, dated state instead of a placeholder.
+async function liveStatus() {
+  const get = async (path) => {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), 8000);
+    try { return await fetch(`${API_BASE}${path}`, { signal: c.signal }); } finally { clearTimeout(t); }
+  };
+  const checked_at = new Date().toISOString();
+  try {
+    const h = await get("/health");
+    let version = null;
+    try { version = (await (await get("/version")).json()).engine_version || null; } catch { /* optional */ }
+    return { status: h.ok ? "operational" : "degraded", version, checked_at };
+  } catch {
+    return { status: "offline", version: null, checked_at };
+  }
+}
+const STATUS = await liveStatus();
+const STATUS_LABEL = { operational: "Operational", degraded: "Degraded", offline: "Unreachable" }[STATUS.status];
+console.log(`prerender: live status ${STATUS.status} ${STATUS.version || ""} at ${STATUS.checked_at}`);
+routes[""].body += `\n      <p data-status="quesen-api">Quesen API status when this page was built (${STATUS.checked_at}): <strong>${STATUS_LABEL}</strong>${STATUS.version ? `, engine ${STATUS.version}` : ""}. Live: <a href="${API_BASE}/health">${API_BASE}/health</a>.</p>`;
+
+const template = readFileSync(join(BUILD, "index.html"), "utf8").replace(
+  "</head>", `  <script>window.__QUESEN_STATUS__=${JSON.stringify(STATUS)};</script>\n</head>`);
 let n = 0;
 for (const [route, cfg] of Object.entries(routes)) { writeRoute(route, apply(template, cfg, route)); n++; }
 console.log(`prerender: wrote ${n} routes into ${BUILD}`);

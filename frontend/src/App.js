@@ -15,6 +15,7 @@ import LegacyPage from "./components/LegacyPage";
 import QuesenServersPage from "./components/QuesenServersPage";
 import EvidencePage from "./components/EvidencePage";
 import TrustPage from "./components/TrustPage";
+import { SampleReportPage, CapabilityPage } from "./components/ShinrenDocsPages";
 import TryQuesenPage from "./components/TryQuesenPage";
 import ServicesPage from "./components/ServicesPage";
 import AgentAuthorizationPage from "./components/AgentAuthorizationPage";
@@ -93,9 +94,9 @@ const QUESEN_FAQ = [
   ["How do I verify a Quesen receipt myself?", "Decision receipts are Ed25519-signed and the keys are published at GET /tsc/keys; the public repository has offline verifiers. Grants use a separate key at GET /tsc/grants/keys and settlement receipts another at GET /asp/keys. ASP quotes use a server-held HMAC secret and can only be checked by the server at POST /asp/quotes/verify."],
   ["What does the confidence value mean?", "It measures how complete the supplied context is, weighted by verified provenance, using a formula published at GET /tsc/ruleset. It is not a probability that an action is safe, it is not authority, and no rule reads it, so it cannot change a decision."],
   ["Is there an LLM in the decision path?", "No. Decisions are computed by fixed rules, so the same input always returns the same decision, and any decision can be replayed from its input hash and ruleset version."],
-  ["How do I try Quesen and what does it cost?", "Get a free sandbox key with one call to POST /sandbox/keys, or use the Try page. The plan catalogue is at /billing/plans. Online checkout is not switched on yet, so for a paid plan contact us."],
-  ["Which SDKs and frameworks are supported?", "Python and JavaScript/TypeScript SDKs, wrappers for LangChain, CrewAI and AutoGen, a hosted MCP endpoint over Streamable HTTP with six tools, and plain HTTP. The tool schemas are readable at GET /mcp/tools."],
-  ["Is on-chain enrichment available?", "Not on the hosted engine today. The code supports it for several EVM chains but it is switched off, and GET /version reports that."],
+  ["How do I try Quesen and what does it cost?", "The sandbox is free: get a key with one call to POST /sandbox/keys, or use the Try page. A sandbox key can also register its own attester so you can take a sensitive action to PASS and receive an execution grant while evaluating. Paid plans are arranged by conversation and invoice; we do not publish plan prices while there is no online checkout."],
+  ["Which SDKs and frameworks are supported?", "Python and JavaScript/TypeScript SDKs, wrappers for LangChain, CrewAI and AutoGen, a hosted MCP endpoint over Streamable HTTP with eight tools, including execution grants, and plain HTTP. The tool schemas are readable at GET /mcp/tools."],
+  ["Is on-chain enrichment available?", "Not on the hosted engine today, and no plan includes it. The chain probes exist for seven EVM chains but the rules that would use them are not finished, so it stays switched off and GET /version reports that."],
 ];
 const SHINREN_FAQ = [
   ["What is Shinren?", "Shinren is Senueren's protocol-intelligence and security-research practice. It reviews source and protocol design, reproduces issues with evidence, and reports them responsibly — one operational pillar of Senueren, not a separate agency."],
@@ -124,8 +125,15 @@ const Logo = () => (
 );
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const t = setTimeout(() => { const el = document.getElementById(hash.slice(1)); if (el) el.scrollIntoView(); }, 60);
+      return () => clearTimeout(t);
+    }
+    window.scrollTo(0, 0);
+    return undefined;
+  }, [pathname, hash]);
   return null;
 };
 
@@ -250,6 +258,8 @@ const Footer = () => (
         <Link to="/legacy" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-legacy-link">Legacy Infrastructure</Link>
         <Link to="/services" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-services-link">Services</Link>
         <Link to="/trust" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-trust-link">Trust &amp; Policies</Link>
+        <Link to="/sample-report" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-sample-report-link">Sample report</Link>
+        <Link to="/capability-statement" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-capability-link">Capability statement</Link>
         <Link to="/contact" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-contact-link">Contact</Link>
       </div>
       <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs" data-testid="footer-ecosystem">
@@ -350,13 +360,18 @@ const OrbitalDiagram = () => {
 
 /* Live proof strip — real /health + /version fetch with client-measured latency.
    Never renders the production URL. Respects Page Visibility API. */
+const BUILD_STATUS = (typeof window !== "undefined" && window.__QUESEN_STATUS__ && window.__QUESEN_STATUS__.checked_at)
+  ? window.__QUESEN_STATUS__ : null;
+
 const LiveProof = () => {
   const [state, setState] = useState({
-    status: "loading",           // loading | operational | degraded | offline
-    lastCheck: null,             // Date
-    latencyMs: null,             // number
-    version: null,               // string
-    reportSchema: null,          // string
+    // Seeded with the result of the same probe run when this page was built (injected by
+    // scripts/prerender.mjs), then replaced by a live probe from the visitor's browser.
+    status: BUILD_STATUS ? BUILD_STATUS.status : "loading",   // loading | operational | degraded | offline
+    lastCheck: BUILD_STATUS ? new Date(BUILD_STATUS.checked_at) : null,
+    latencyMs: null,
+    version: BUILD_STATUS ? BUILD_STATUS.version : null,
+    reportSchema: null,
   });
 
   useEffect(() => {
@@ -422,7 +437,7 @@ const LiveProof = () => {
   }, []);
 
   const statusMap = {
-    loading:      { label: "Probe pending", dot: "#94A3B8", ring: "" },
+    loading:      { label: "Checking live", dot: "#94A3B8", ring: "" },
     operational:  { label: "Operational", dot: "#34D399", ring: "heartbeat-ring" },
     degraded:     { label: "Degraded",   dot: "#FBBF24", ring: "" },
     offline:      { label: "Unreachable", dot: "#F87171", ring: "" },
@@ -434,7 +449,8 @@ const LiveProof = () => {
     const diff = Math.round((Date.now() - d.getTime()) / 1000);
     if (diff < 5) return "just now";
     if (diff < 60) return `${diff}s ago`;
-    return `${Math.round(diff / 60)}m ago`;
+    if (diff < 3600) return `${Math.round(diff / 60)}m ago`;
+    return `${d.toISOString().slice(0, 16).replace("T", " ")} UTC`;
   };
 
   const frameworks = [
@@ -612,7 +628,7 @@ const HomePage = () => {
           </FadeIn>
           <div className="grid md:grid-cols-2 gap-5">
             {[
-              { k: "triage", name: "Security Triage", price: "$450", time: "48 hours", scope: "One MCP server or one agent/tool boundary.", out: "Findings in priority order with reproductions, and a one-page remediation report." },
+              { k: "triage", name: "Security Triage", price: "$450", time: "48 hours", scope: "One MCP server or one agent/tool boundary.", out: "Findings in priority order with reproductions, and a one-page remediation report. The $450 is credited in full against an MCP Security Review of the same system commissioned within 30 days of the triage report." },
               { k: "review", name: "MCP Security Review", price: "$900", time: "72 hours", scope: "An MCP server or agent, its tools, and the seam between authorization and execution.", out: "Everything in triage, plus authorization-versus-execution mapping, a 30-minute findings walkthrough and one retest of the original findings within 30 days." },
             ].map((o, i) => (
               <FadeIn key={o.k} delay={i * 80}>
@@ -628,6 +644,10 @@ const HomePage = () => {
                     <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${o.name}: scope request`)}`} data-testid={`home-review-${o.k}-start`}
                       className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#050B1A] bg-gradient-to-r from-[#22D3EE] to-[#34D399]">
                       Start by email <ArrowRight size={15} />
+                    </a>
+                    <a href={`https://wa.me/${CONTACT_WHATSAPP_INTL}?text=${encodeURIComponent(`Hi Senueren, I have a question about the ${o.name}.`)}`} target="_blank" rel="noreferrer" data-testid={`home-review-${o.k}-whatsapp`}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#E2E8F0] border border-[#34D399]/40 hover:border-[#34D399] transition-colors">
+                      <MessageCircle size={15} /> WhatsApp
                     </a>
                     <Link to="/services" data-testid={`home-review-${o.k}-details`}
                       className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#E2E8F0] border border-white/10 hover:border-[#22D3EE]/40 transition-colors">
@@ -1170,6 +1190,8 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/trust" element={<TrustPage />} />
+          <Route path="/sample-report" element={<SampleReportPage />} />
+          <Route path="/capability-statement" element={<CapabilityPage />} />
           <Route path="/contact" element={<ContactPage />} />
           {/* Unknown or retired URLs land on the home page instead of an empty shell. */}
           <Route path="*" element={<Navigate to="/" replace />} />
