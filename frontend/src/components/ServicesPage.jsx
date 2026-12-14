@@ -87,8 +87,8 @@ const TIERS = [
   },
   {
     name: "Targeted Protocol Security Assessment", turnaround: "Agreed per scope", price: "Quoted", id: "protocol-assessment", tag: "Shinren · Web3",
-    scope: "One agreed smart-contract component or security boundary: an access-control path, a vault, a session-key scheme, a governance module. EVM (Solidity) or Soroban (Rust), at a frozen commit.",
-    includes: ["Authorization and invariant review of that one component", "A proof of concept that runs for every confirmed finding", "Each finding labelled at the level actually proven", "Written report in the published structure", "Quoted individually before any work starts"],
+    scope: "One agreed component or security boundary at a frozen commit: an access-control path, a vault, a multisig, a session-key scheme, a governance module. Any review type is considered; Solidity (EVM) and Soroban (Rust) authorization reviews are the ones we have public work in. The smallest engagement is one component of up to about 500 lines, about one week. Larger scopes are quoted in steps of that size, never as an open-ended audit.",
+    includes: ["Authorization and invariant review of that one component", "A proof of concept that runs for every confirmed finding", "Each finding labelled at the level actually proven", "Written report in the published structure", "Quoted individually before any work starts; no list price, because scope decides it", "Boundary: written authorization and scope first, first payment before work, source review and local reproduction only, one retest of the original findings"],
     accent: "#FBBF24",
     mailBody: "Protocol and repository:\nFrozen commit:\nThe one component or boundary in scope:\nChain / VM (EVM, Soroban, other):\nApproximate lines of code in scope:\nI own it or it is inside a published program (yes/no):\nDeadline, if any:\n",
   },

@@ -94,9 +94,9 @@ const QUESEN_FAQ = [
   ["How do I verify a Quesen receipt myself?", "Decision receipts are Ed25519-signed and the keys are published at GET /tsc/keys; the public repository has offline verifiers. Grants use a separate key at GET /tsc/grants/keys and settlement receipts another at GET /asp/keys. ASP quotes use a server-held HMAC secret and can only be checked by the server at POST /asp/quotes/verify."],
   ["What does the confidence value mean?", "It measures how complete the supplied context is, weighted by verified provenance, using a formula published at GET /tsc/ruleset. It is not a probability that an action is safe, it is not authority, and no rule reads it, so it cannot change a decision."],
   ["Is there an LLM in the decision path?", "No. Decisions are computed by fixed rules, so the same input always returns the same decision, and any decision can be replayed from its input hash and ruleset version."],
-  ["How do I try Quesen and what does it cost?", "The sandbox is free: get a key with one call to POST /sandbox/keys, or use the Try page. A sandbox key can also register its own attester so you can take a sensitive action to PASS and receive an execution grant while evaluating. Paid plans are arranged by conversation and invoice; we do not publish plan prices while there is no online checkout."],
+  ["How do I try Quesen and what does it cost?", "The sandbox is free: get a key with one call to POST /sandbox/keys, or use the Try page. A sandbox key can also register its own attester so you can take a sensitive action to PASS and receive an execution grant while evaluating. Paid plans are $49, $249 and $1,499 a month and are bought by invoice: request one from the Quesen page, and the production key is issued within two working days of payment. There is no card checkout."],
   ["Which SDKs and frameworks are supported?", "Python and JavaScript/TypeScript SDKs, wrappers for LangChain, CrewAI and AutoGen, a hosted MCP endpoint over Streamable HTTP with eight tools, including execution grants, and plain HTTP. The tool schemas are readable at GET /mcp/tools."],
-  ["Is on-chain enrichment available?", "Not on the hosted engine today, and no plan includes it. The chain probes exist for seven EVM chains but the rules that would use them are not finished, so it stays switched off and GET /version reports that."],
+    ["Is on-chain enrichment available?", "Only on the chains listed live at GET /version under onchain_configured_chains. On each deploy the engine tests every chain from the production host (contract age, source verification, holder shares against total supply) and configures only the ones that pass. On 14 December 2026 that was Optimism. A request for any other chain is answered with status no_config, not a guess."],
 ];
 const SHINREN_FAQ = [
   ["What is Shinren?", "Shinren is Senueren's protocol-intelligence and security-research practice. It reviews source and protocol design, reproduces issues with evidence, and reports them responsibly — one operational pillar of Senueren, not a separate agency."],
@@ -367,7 +367,7 @@ const LiveProof = () => {
   const [state, setState] = useState({
     // Seeded with the result of the same probe run when this page was built (injected by
     // scripts/prerender.mjs), then replaced by a live probe from the visitor's browser.
-    status: BUILD_STATUS ? BUILD_STATUS.status : "loading",   // loading | operational | degraded | offline
+    status: BUILD_STATUS ? BUILD_STATUS.status : "loading",   // loading | operational | degraded | unavailable | undetermined
     lastCheck: BUILD_STATUS ? new Date(BUILD_STATUS.checked_at) : null,
     latencyMs: null,
     version: BUILD_STATUS ? BUILD_STATUS.version : null,
@@ -399,8 +399,17 @@ const LiveProof = () => {
         const t0 = performance.now();
         const healthRes = await bounded(`${HEALTH_BASE}/health`);
         const t1 = performance.now();
-        const healthOk = healthRes.ok;
-        let version = null, reportSchema = null;
+        // Four outcomes, never a placeholder:
+        //   operational  /health answered 200 with status ok, and /version answered
+        //   degraded     /health is ok but /version failed, or the answer took over 3 s
+        //   unavailable  the API answered /health with an error
+        //   undetermined no answer reached this browser (timeout or network): the fault
+        //                may be on the visitor's side, so we do not call the API down
+        let healthOk = false;
+        if (healthRes.ok) {
+          try { healthOk = (await healthRes.json()).status === "ok"; } catch { healthOk = false; }
+        }
+        let version = null, reportSchema = null, versionOk = false;
         if (healthOk) {
           try {
             const versionRes = await bounded(`${HEALTH_BASE}/version`);
@@ -408,20 +417,22 @@ const LiveProof = () => {
               const j = await versionRes.json();
               version = j.engine_version || null;
               reportSchema = j.report_schema_version || null;
+              versionOk = Boolean(version);
             }
-          } catch { /* silent, /version is decorative */ }
+          } catch { /* reported as degraded below */ }
         }
         if (!alive) return;
+        const latencyMs = Math.max(1, Math.round(t1 - t0));
         setState({
-          status: healthOk ? "operational" : "degraded",
+          status: !healthOk ? "unavailable" : (versionOk && latencyMs <= 3000 ? "operational" : "degraded"),
           lastCheck: new Date(),
-          latencyMs: Math.max(1, Math.round(t1 - t0)),
+          latencyMs,
           version,
           reportSchema,
         });
       } catch {
         if (!alive) return;
-        setState({ status: "offline", lastCheck: new Date(), latencyMs: null, version: null, reportSchema: null });
+        setState({ status: "undetermined", lastCheck: new Date(), latencyMs: null, version: null, reportSchema: null });
       }
     };
 
@@ -437,12 +448,13 @@ const LiveProof = () => {
   }, []);
 
   const statusMap = {
-    loading:      { label: "Checking live", dot: "#94A3B8", ring: "" },
+    loading:      { label: "Probing now", dot: "#94A3B8", ring: "" },
     operational:  { label: "Operational", dot: "#34D399", ring: "heartbeat-ring" },
     degraded:     { label: "Degraded",   dot: "#FBBF24", ring: "" },
-    offline:      { label: "Unreachable", dot: "#F87171", ring: "" },
+    unavailable:  { label: "Unavailable", dot: "#F87171", ring: "" },
+    undetermined: { label: "Not determined", dot: "#94A3B8", ring: "" },
   };
-  const s = statusMap[state.status];
+  const s = statusMap[state.status] || statusMap.undetermined;
 
   const relative = (d) => {
     if (!d) return "…";

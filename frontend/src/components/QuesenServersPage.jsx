@@ -64,7 +64,7 @@ const SERVERS = [
     name: 'Smithery',
     url: 'https://smithery.ai/servers/@shinque03/Quesen',
     tag: 'One-liner install',
-    detail: 'Listed as @shinque03/Quesen with all 5 tools indexed and iconUrl set. Install in any MCP client with npx -y @smithery/cli mcp add shinque03/Quesen.',
+    detail: 'Listed as @shinque03/Quesen. The listing indexed the five tools that existed when it was published; the live endpoint now serves eight (see GET /mcp/tools). Install in any MCP client with npx -y @smithery/cli mcp add shinque03/Quesen.',
     icon: <Package size={18} />,
     testId: 'servers-card-smithery',
   },

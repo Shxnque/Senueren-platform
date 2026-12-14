@@ -288,19 +288,19 @@ run(action)`}</CodeBlock>
           </div>
         </section>
 
-        {/* Plans, without prices */}
+        {/* Plans: priced, bought by invoice */}
         <section id="plans" className="scroll-mt-28" data-testid="quesen-plans-section">
           <SectionHeader
             eyebrow="Plans"
-            title="What each plan includes."
-            subtitle="There is no online checkout yet, so we do not print plan prices. The sandbox is free and immediate. Anything above it is arranged by conversation and paid by invoice."
+            title="What each plan includes, and how to buy one."
+            subtitle="The sandbox is free and immediate. Paid plans are bought by invoice: you ask, we send an invoice in US dollars, and your production key is issued when it is paid. There is no card checkout."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { n: "Sandbox", r: "Free, self-serve", f: ["Key in one call, no sign-up", "Risk score, typed security decisions, signed receipts", "Execution grants and sandbox self-attest", "Rate limited"], cta: { to: "/try", l: "Get a key" } },
-              { n: "Starter", r: "By conversation", f: ["One production agent", "Higher rate limit and monthly call allowance", "Counterfactual simulate endpoint", "Email support"] },
-              { n: "Professional", r: "By conversation", f: ["Agent fleets", "Your own attester registered for a pilot", "Larger call allowance", "Priority engineering support"] },
-              { n: "Enterprise", r: "By conversation", f: ["Custom limits and written service terms", "Procurement and security paperwork", "Rules designed with your risk team", "Dedicated contact"] },
+              { n: "Sandbox", r: "Free, self-serve", f: ["Key in one call, no sign-up", "Risk score, typed security decisions, signed receipts", "Execution grants and sandbox self-attest", "30 requests a minute"], cta: { to: "/try", l: "Get a key" } },
+              { n: "Starter", r: "$49 a month", f: ["One production key", "120 requests a minute", "25,000 calls a month", "Email support"] },
+              { n: "Professional", r: "$249 a month", f: ["Agent fleets", "600 requests a minute", "250,000 calls a month", "Your own attester registered for a pilot"] },
+              { n: "Enterprise", r: "$1,499 a month", f: ["3,000 requests a minute", "2,000,000 calls a month", "Written service terms and procurement paperwork", "Dedicated contact"] },
             ].map((p) => (
               <div key={p.n} className="bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 backdrop-blur flex flex-col" data-testid={`quesen-plan-${p.n.toLowerCase()}`}>
                 <h3 className="text-lg font-bold text-white font-['Outfit']">{p.n}</h3>
@@ -308,11 +308,33 @@ run(action)`}</CodeBlock>
                 <ul className="space-y-2 flex-grow">
                   {p.f.map((x) => <li key={x} className="text-sm text-[#CBD5E1] leading-relaxed flex gap-2"><span className="text-[#22D3EE]">·</span>{x}</li>)}
                 </ul>
-                <Link to={p.cta ? p.cta.to : "/contact"} data-testid={`quesen-plan-${p.n.toLowerCase()}-cta`} className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-[#22D3EE] hover:underline">
-                  {p.cta ? p.cta.l : "Talk to us"} <ArrowRight size={13} />
-                </Link>
+                {p.cta ? (
+                  <Link to={p.cta.to} data-testid={`quesen-plan-${p.n.toLowerCase()}-cta`} className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-[#22D3EE] hover:underline">
+                    {p.cta.l} <ArrowRight size={13} />
+                  </Link>
+                ) : (
+                  <a
+                    href={`mailto:info@senueren.co.za?subject=${encodeURIComponent(`Quesen ${p.n} plan: invoice request`)}&body=${encodeURIComponent("Company or name to invoice:\nBilling email:\nPlan: " + p.n + "\nWhat the key will be used for:\nStart date wanted:\n")}`}
+                    data-testid={`quesen-plan-${p.n.toLowerCase()}-cta`}
+                    className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-[#22D3EE] hover:underline"
+                  >
+                    Request an invoice <ArrowRight size={13} />
+                  </a>
+                )}
               </div>
             ))}
+          </div>
+          <div id="plan-terms" className="scroll-mt-28 mt-6 bg-[#0B1424]/70 border border-white/[0.06] rounded-2xl p-6 backdrop-blur" data-testid="quesen-plan-terms">
+            <h3 className="text-lg font-bold text-white font-['Outfit'] mb-3">Plan terms</h3>
+            <ul className="space-y-2 text-sm text-[#CBD5E1] leading-relaxed">
+              <li><span className="text-white font-medium">What you get.</span> One production API key at the plan's rate limit, for the same engine and endpoints as the sandbox.</li>
+              <li><span className="text-white font-medium">When it starts.</span> We reply to an invoice request within one working day. The key is issued within two working days of cleared payment, and the paid month starts the day the key is sent.</li>
+              <li><span className="text-white font-medium">Renewal.</span> Nothing renews by itself. We send the next invoice seven days before the month ends; if it is not paid, the key is switched off at month end.</li>
+              <li><span className="text-white font-medium">Cancellation.</span> By email at any time. The key works to the end of the paid month. A started month is not refunded; a month paid for but not started is refunded in full.</li>
+              <li><span className="text-white font-medium">What is not automated yet.</span> The monthly call allowance is a limit in these terms, not a meter in the engine, and there is no automatic overage charge. If you outgrow a plan we move you to the next one with a new invoice.</li>
+              <li><span className="text-white font-medium">Not for sale yet.</span> Call packs appear in the API catalogue but cannot be delivered against an invoice, so we do not sell them here.</li>
+            </ul>
+            <p className="text-xs text-[#94A3B8] mt-4">The same prices are served at <code className="text-[#E2E8F0]">GET /billing/plans</code>, which also states that plans are bought by invoice.</p>
           </div>
         </section>
 
@@ -354,8 +376,22 @@ run(action)`}</CodeBlock>
             A signature proves who issued a record and that it was not altered. It does not prove the inputs were true
             or that the action ran. The <code className="text-[#E2E8F0]">confidence</code> value on a decision is context
             completeness weighted by verified provenance, by a formula published at <code className="text-[#E2E8F0]">GET /tsc/ruleset</code>.
-            It is not a probability, not authority, and no rule reads it.
+            It is not a probability, not authority, and no rule reads it. Risk is decided separately: the rules run in a
+            fixed order and the first one that matches decides, so a BLOCK stands whatever the confidence is.
           </p>
+          <a
+            href="https://api.senueren.co.za/tsc/ruleset" target="_blank" rel="noreferrer" data-testid="quesen-ruleset-manifest-link"
+            className="mt-6 block bg-[#0B1424]/70 border border-[#22D3EE]/30 rounded-2xl p-6 backdrop-blur hover:border-[#22D3EE]/60 transition-colors max-w-3xl"
+          >
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#22D3EE] mb-2">Start here if you are reviewing Quesen</p>
+            <h3 className="text-lg font-bold text-white font-['Outfit'] mb-2 inline-flex items-center gap-2">The ruleset manifest <ExternalLink size={15} /></h3>
+            <p className="text-sm text-[#94A3B8] leading-relaxed">
+              Every rule the engine runs, in order: seven rules, first match decides, no model and no network in the
+              decision. It defines what counts as an egress, publishes the confidence formula, and states the trust
+              model: a caller cannot establish trust for its own decision. Served live with its hash at{" "}
+              <code className="text-[#E2E8F0]">GET /tsc/ruleset</code>.
+            </p>
+          </a>
         </section>
 
         {/* MCP tool schemas */}

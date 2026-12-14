@@ -76,9 +76,9 @@ const QUESEN_FAQ = [
   ["How do I verify a Quesen receipt myself?", "Decision receipts are Ed25519-signed and the keys are published at GET /tsc/keys; the public repository has offline verifiers. Grants use a separate key at GET /tsc/grants/keys and settlement receipts another at GET /asp/keys. ASP quotes use a server-held HMAC secret and can only be checked by the server at POST /asp/quotes/verify."],
   ["What does the confidence value mean?", "It measures how complete the supplied context is, weighted by verified provenance, using a formula published at GET /tsc/ruleset. It is not a probability that an action is safe, it is not authority, and no rule reads it, so it cannot change a decision."],
   ["Is there an LLM in the decision path?", "No. Decisions are computed by fixed rules, so the same input always returns the same decision, and any decision can be replayed from its input hash and ruleset version."],
-  ["How do I try Quesen and what does it cost?", "The sandbox is free: get a key with one call to POST /sandbox/keys, or use the Try page. A sandbox key can also register its own attester so you can take a sensitive action to PASS and receive an execution grant while evaluating. Paid plans are arranged by conversation and invoice; we do not publish plan prices while there is no online checkout."],
+  ["How do I try Quesen and what does it cost?", "The sandbox is free: get a key with one call to POST /sandbox/keys, or use the Try page. A sandbox key can also register its own attester so you can take a sensitive action to PASS and receive an execution grant while evaluating. Paid plans are $49, $249 and $1,499 a month and are bought by invoice: request one from the Quesen page, and the production key is issued within two working days of payment. There is no card checkout."],
   ["Which SDKs and frameworks are supported?", "Python and JavaScript/TypeScript SDKs, wrappers for LangChain, CrewAI and AutoGen, a hosted MCP endpoint over Streamable HTTP with eight tools, including execution grants, and plain HTTP. The tool schemas are readable at GET /mcp/tools."],
-  ["Is on-chain enrichment available?", "Not on the hosted engine today, and no plan includes it. The chain probes exist for seven EVM chains but the rules that would use them are not finished, so it stays switched off and GET /version reports that."],
+    ["Is on-chain enrichment available?", "Only on the chains listed live at GET /version under onchain_configured_chains. On each deploy the engine tests every chain from the production host (contract age, source verification, holder shares against total supply) and configures only the ones that pass. On 14 December 2026 that was Optimism. A request for any other chain is answered with status no_config, not a guess."],
 ];
 
 const routes = {
@@ -512,15 +512,18 @@ async function liveStatus() {
   const checked_at = new Date().toISOString();
   try {
     const h = await get("/health");
+    let healthOk = false;
+    if (h.ok) { try { healthOk = (await h.json()).status === "ok"; } catch { healthOk = false; } }
+    if (!healthOk) return { status: "unavailable", version: null, checked_at };
     let version = null;
-    try { version = (await (await get("/version")).json()).engine_version || null; } catch { /* optional */ }
-    return { status: h.ok ? "operational" : "degraded", version, checked_at };
+    try { version = (await (await get("/version")).json()).engine_version || null; } catch { /* degraded */ }
+    return { status: version ? "operational" : "degraded", version, checked_at };
   } catch {
-    return { status: "offline", version: null, checked_at };
+    return { status: "undetermined", version: null, checked_at };
   }
 }
 const STATUS = await liveStatus();
-const STATUS_LABEL = { operational: "Operational", degraded: "Degraded", offline: "Unreachable" }[STATUS.status];
+const STATUS_LABEL = { operational: "Operational", degraded: "Degraded", unavailable: "Unavailable", undetermined: "Not determined" }[STATUS.status];
 console.log(`prerender: live status ${STATUS.status} ${STATUS.version || ""} at ${STATUS.checked_at}`);
 routes[""].body += `\n      <p data-status="quesen-api">Quesen API status when this page was built (${STATUS.checked_at}): <strong>${STATUS_LABEL}</strong>${STATUS.version ? `, engine ${STATUS.version}` : ""}. Live: <a href="${API_BASE}/health">${API_BASE}/health</a>.</p>`;
 
