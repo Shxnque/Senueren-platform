@@ -781,6 +781,33 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* ══════════════════════ FOUNDER ══════════════════════ */}
+      <section className="pb-20 md:pb-24 px-6 md:px-12" data-testid="home-founder">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn>
+            <div className="bg-[#0F1419] border border-[#1A2332] rounded-2xl p-8 md:p-10 grid md:grid-cols-[minmax(0,1fr)_auto] gap-8 items-center">
+              <div>
+                <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#22D3EE] mb-3">Founder</p>
+                <h2 className="text-2xl md:text-3xl font-bold text-white font-['Outfit'] tracking-tight">Quelum Wilson</h2>
+                <p className="text-[#94A3B8] mt-3 text-sm md:text-base leading-relaxed max-w-2xl">
+                  Senueren is founder-led from Cape Town. Four security learning credentials from The Linux Foundation, AttackIQ and IBM SkillsBuild, each verifiable on Credly and each set beside the engineering work it relates to.
+                </p>
+                <Link to="/about#credentials" data-testid="home-founder-credentials-link"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#00FFD4] hover:underline">
+                  Credentials and the work behind them <ArrowRight size={14} />
+                </Link>
+              </div>
+              <div className="flex items-center gap-3" aria-hidden="true">
+                {["lfd121", "lfs182", "purple-teaming", "cybersecurity-fundamentals"].map((s) => (
+                  <img key={s} src={`/credentials/${s}.png`} alt="" width="64" height="64" loading="lazy" decoding="async"
+                    className="w-14 h-14 md:w-16 md:h-16 object-contain" />
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* ══════════════════════ CTA RAIL ══════════════════════ */}
       <section className="pb-28 md:pb-36 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
