@@ -260,10 +260,10 @@ const SHINREN = [
     url: "https://github.com/veracindarella/votechain-contracts/issues/92",
   },
   {
-    repo: "Conrad-sudo/sh-protocol", ref: "#1 · PR#2", rung: "Merge-ready", rc: "#34D399",
+    repo: "Conrad-sudo/sh-protocol", ref: "#1 · PR#2", rung: "Merged", rc: "#34D399",
     title: "Per-key (target, selector) session-key scope (EIP-712 SessionGrant)",
     detail: "For an ERC-4337/ERC-7579 smart account whose session keys were bare signers bounded only by a USD cap, contributed an owner-signed EIP-712 SessionGrant that makes the admission decision a validate-time, per-call, recomputable check — a merge-ready src/SessionGrantLib.sol (merkle (target,selector) scope, fail-closed, atomic batch revert) verified against the real Execution[] decode path. forge test 9/9 PASS on the maintainer's solc 0.8.33 + viaIR.",
-    tags: ["ERC-4337/7579", "Solidity", "forge 9/9", "PR open"],
+    tags: ["ERC-4337/7579", "Solidity", "forge 9/9", "merged 2026-09-29"],
     url: "https://github.com/Conrad-sudo/sh-protocol/pull/2",
   },
   {

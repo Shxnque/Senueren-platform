@@ -71,14 +71,14 @@ const STUDIES = [
   },
   {
     id: "sh-protocol",
-    repo: "Conrad-sudo/sh-protocol", ref: "#1 · PR#2", rung: "Merge-ready", rc: "#34D399", sev: "PR OPEN",
+    repo: "Conrad-sudo/sh-protocol", ref: "#1 · PR#2", rung: "Merged", rc: "#34D399", sev: "MERGED",
     stack: "ERC-4337 / 7579 · Solidity",
     title: "Per-key (target, selector) session-key scope via owner-signed EIP-712 SessionGrant",
     context: "An ERC-4337 / ERC-7579 smart-account whose session keys were bare signers bounded only by a USD cap. A capped session key can still call any target and any selector under the cap — the authority is far broader than the spend limit implies.",
     method: "Reviewed the real Execution[] decode path and modelled the admission decision as a validate-time, per-call, recomputable check rather than a trust-the-signer assumption. Built the scope as a merkle set of (target, selector) pairs authorized by an owner-signed EIP-712 SessionGrant, fail-closed on anything outside the set, with atomic revert across a batch.",
     finding: "Session-key authority could be tightened from 'any call under a cap' to an explicit, owner-attested set of (target, selector) pairs — closing the gap where a capped key still holds unnecessarily broad execution authority.",
     evidence: "Delivered as a merge-ready src/SessionGrantLib.sol verified against the maintainer's real ERC-4337/7579 execution path; forge test 9/9 PASS on the maintainer's solc 0.8.33 + viaIR. Contribution, not a vulnerability claim.",
-    outcome: "Open as a merge-ready PR with the library, tests and an EIP-712 grant flow; wiring into the guard path is the maintainer's architectural call, offered in-thread.",
+    outcome: "The pull request, with the library, tests and an EIP-712 grant flow, was merged by the maintainer on 29 September 2026. Wiring it into the guard path remains the maintainer's architectural call.",
     url: "https://github.com/Conrad-sudo/sh-protocol/pull/2",
   },
   {

@@ -46,10 +46,15 @@
 - **Quesen integration** — deterministic pre-action governance for agent frameworks / MCP / payment execution.
 - **Shinren security research** — authorized, public-scope security research for on-chain and agent infrastructure.
 
+## Guides and focused service pages
+
+- MCP server security checklist, the fifteen checks run in every review, with how to test each: https://senueren.co.za/mcp-security-checklist
+- Soroban (Rust) smart contract security review, what is read for and two public findings: https://senueren.co.za/soroban-security-review
+
 ## Founder
 
-- Quelum Wilson, founder. GitHub username: Shxnque (https://github.com/Shxnque).
-- Learning credentials held by the founder personally (course badges, not professional certifications, not company certifications), each verifiable on Credly and listed with the engineering work it relates to at https://senueren.co.za/about#credentials:
+- Quelum Wilson, founder. Profile with the public record of the work: https://senueren.co.za/founder. LinkedIn: https://www.linkedin.com/in/quelumwilson. GitHub username: Shxnque (https://github.com/Shxnque).
+- Learning credentials held by the founder personally (course badges, not professional certifications, not company certifications), each verifiable on Credly and listed with the engineering work it relates to at https://senueren.co.za/founder#credentials:
   - LFD121: Developing Secure Software, The Linux Foundation: https://www.credly.com/badges/cd6b2e61-dfc2-40b1-bb49-05559d124af4/public_url
   - LFS182: Securing Your Software Supply Chain with Sigstore, The Linux Foundation: https://www.credly.com/badges/5301a6da-c5c8-4afb-adfa-451c3f9508af/public_url
   - Foundations of Purple Teaming, AttackIQ: https://www.credly.com/badges/2e5f5895-0dc0-4ab1-860d-8391befb9cda/public_url

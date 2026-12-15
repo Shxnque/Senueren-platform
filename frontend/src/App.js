@@ -20,7 +20,9 @@ import TryQuesenPage from "./components/TryQuesenPage";
 import ServicesPage from "./components/ServicesPage";
 import AgentAuthorizationPage from "./components/AgentAuthorizationPage";
 import CaseStudiesPage from "./components/CaseStudiesPage";
-import FounderCredentials from "./components/FounderCredentials";
+import FounderPage from "./components/FounderPage";
+import SorobanReviewPage from "./components/SorobanReviewPage";
+import McpChecklistPage from "./components/McpChecklistPage";
 
 const CONTACT_EMAIL = "info@senueren.co.za";
 const CONTACT_WHATSAPP_DISPLAY = "067 326 7417";
@@ -256,6 +258,9 @@ const Footer = () => (
         <Link to="/case-studies" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-case-studies-link">Case Studies</Link>
         <Link to="/quesen/servers" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-servers-link">Servers</Link>
         <Link to="/about" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-about-link">About</Link>
+        <Link to="/founder" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-founder-link">Founder</Link>
+        <Link to="/mcp-security-checklist" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-mcp-checklist-link">MCP security checklist</Link>
+        <Link to="/soroban-security-review" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-soroban-link">Soroban review</Link>
         <Link to="/legacy" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-legacy-link">Legacy Infrastructure</Link>
         <Link to="/services" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-services-link">Services</Link>
         <Link to="/trust" className="text-[#8B9BB4] hover:text-[#00FFD4] transition-colors" data-testid="footer-trust-link">Trust &amp; Policies</Link>
@@ -790,11 +795,11 @@ const HomePage = () => {
                 <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#22D3EE] mb-3">Founder</p>
                 <h2 className="text-2xl md:text-3xl font-bold text-white font-['Outfit'] tracking-tight">Quelum Wilson</h2>
                 <p className="text-[#94A3B8] mt-3 text-sm md:text-base leading-relaxed max-w-2xl">
-                  Senueren is founder-led from Cape Town. Four security learning credentials from The Linux Foundation, AttackIQ and IBM SkillsBuild, each verifiable on Credly and each set beside the engineering work it relates to.
+                  Senueren is founder-led from Cape Town. Four security learning credentials from The Linux Foundation, AttackIQ and IBM SkillsBuild, each verifiable on Credly, alongside merged open-source contributions and published security findings.
                 </p>
-                <Link to="/about#credentials" data-testid="home-founder-credentials-link"
+                <Link to="/founder" data-testid="home-founder-link"
                   className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#00FFD4] hover:underline">
-                  Credentials and the work behind them <ArrowRight size={14} />
+                  The work, with a link to each public record <ArrowRight size={14} />
                 </Link>
               </div>
               <div className="flex items-center gap-3" aria-hidden="true">
@@ -942,18 +947,18 @@ const AboutPage = () => {
                   <p className="text-[#8B9BB4] leading-relaxed">
                     Prior to the bureau's current configuration, foundational work in systems architecture and operational engineering informed the development of each proprietary primitive.
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-4 text-sm text-[#8B9BB4]">
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#8B9BB4]">
                     <span className="flex items-center gap-2">
                       <MapPin size={14} className="text-[#00FFD4]" /> Cape Town, South Africa
                     </span>
+                    <Link to="/founder" data-testid="about-founder-link" className="inline-flex items-center gap-1.5 font-semibold text-[#00FFD4] hover:underline">
+                      Work, public record and credentials <ArrowRight size={14} />
+                    </Link>
+                    <a href="https://www.linkedin.com/in/quelumwilson" target="_blank" rel="me noopener noreferrer" data-testid="about-linkedin-link" className="text-white hover:text-[#00FFD4] transition-colors">LinkedIn</a>
                   </div>
                 </div>
               </div>
             </div>
-          </FadeIn>
-
-          <FadeIn delay={160}>
-            <FounderCredentials />
           </FadeIn>
 
           {/* Key Facts — crawlable definition list for AI search / AEO (verifiable facts only) */}
@@ -973,7 +978,8 @@ const AboutPage = () => {
                   ["Response time", "Within one working day"],
                   ["Website", "senueren.co.za"],
                   ["GitHub", "github.com/Shxnque"],
-                  ["Founder credentials", "Four learning badges (The Linux Foundation, AttackIQ, IBM SkillsBuild), verifiable on Credly"],
+                  ["Founder profile", "senueren.co.za/founder"],
+                  ["LinkedIn", "linkedin.com/in/quelumwilson"],
                   ["Public record", "Verifiable engagements at senueren.co.za/evidence"],
                 ].map(([k, v]) => (
                   <div key={k} className="border-b border-[#1A2332] pb-3">
@@ -1233,6 +1239,9 @@ function App() {
           <Route path="/case-studies" element={<CaseStudiesPage />} />
           <Route path="/legacy" element={<LegacyPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/founder" element={<FounderPage />} />
+          <Route path="/soroban-security-review" element={<SorobanReviewPage />} />
+          <Route path="/mcp-security-checklist" element={<McpChecklistPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/trust" element={<TrustPage />} />
           <Route path="/sample-report" element={<SampleReportPage />} />

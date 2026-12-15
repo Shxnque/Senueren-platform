@@ -13,7 +13,10 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import * as P from "../src/data/pages.mjs";
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const link = (x) => `<li><a href="${x.to || x.href}">${x.label}</a></li>`;
 const BUILD = process.env.PRERENDER_BUILD_DIR || join(__dirname, "..", "build");
 const ORIGIN = "https://senueren.co.za";
 const OG_IMAGE = `${ORIGIN}/logo-full.png`;
@@ -66,7 +69,7 @@ const credlyUrl = (id) => `https://www.credly.com/badges/${id}/public_url`;
 const credentialsHtml = `<h2>Security engineering and professional development</h2>
       <p>Four learning credentials earned by the founder, Quelum Wilson, each verifiable on Credly. They are course badges held by the founder personally. They are not professional certifications and are not certifications held by Senueren as a company.</p>
       <ul>` + FOUNDER_CREDENTIALS.map(([id, name, issuer, area]) => `<li><a href="${credlyUrl(id)}">${name}</a>, issued by ${issuer} on 15 December 2026. Subject: ${area}.</li>`).join("") + `</ul>
-      <p>Credentials establish learning. Engineering evidence establishes capability. See <a href="/evidence">the evidence</a>.</p>`;
+      <p>Credentials establish learning. Engineering evidence establishes capability. Verified delivery establishes trust.</p>`;
 const founderLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -74,8 +77,9 @@ const founderLd = {
   "jobTitle": "Founder",
   "worksFor": { "@type": "Organization", "name": "Senueren", "url": `${ORIGIN}/` },
   "address": { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressCountry": "ZA" },
-  "url": `${ORIGIN}/about`,
-  "sameAs": ["https://github.com/Shxnque"],
+  "url": `${ORIGIN}/founder`,
+  "sameAs": ["https://www.linkedin.com/in/quelumwilson", "https://github.com/Shxnque"],
+  "knowsAbout": ["AI agent authorization", "Model Context Protocol security", "smart contract security", "Soroban", "software supply chain security"],
   "hasCredential": FOUNDER_CREDENTIALS.map(([id, name, issuer, area]) => ({
     "@type": "EducationalOccupationalCredential",
     "name": name,
@@ -94,7 +98,7 @@ const SHINREN_HTML = `
   <ul>
     <li><strong>Runtime-confirmed — <a href="https://github.com/Zenith-options/contracts/issues/120">Zenith-options/contracts #120</a>:</strong> CRITICAL caller-supplied-authorizer vault drain in a Soroban (Rust) options vault; reproduced with a native cross-contract Soroban proof-of-concept (PoC pass), then reported. Source-level review only.</li>
     <li><strong>Runtime-confirmed — <a href="https://github.com/veracindarella/votechain-contracts/issues/92">veracindarella/votechain-contracts #92</a>:</strong> governance vote-weight recycling defeats quorum (one 100-token stake drove 300 votes); elevated to a cargo-test PoC against the real contracts, remediation (snapshot-at-creation) posted.</li>
-    <li><strong>Merge-ready — <a href="https://github.com/Conrad-sudo/sh-protocol/pull/2">Conrad-sudo/sh-protocol #1 / PR#2</a>:</strong> per-key (target, selector) session-key scope via an owner-signed EIP-712 SessionGrant; merge-ready src/SessionGrantLib.sol verified against the real ERC-4337/7579 Execution[] path, forge test 9/9 pass on solc 0.8.33.</li>
+    <li><strong>Merged (29 September 2026) — <a href="https://github.com/Conrad-sudo/sh-protocol/pull/2">Conrad-sudo/sh-protocol #1 / PR#2</a>:</strong> per-key (target, selector) session-key scope via an owner-signed EIP-712 SessionGrant; merge-ready src/SessionGrantLib.sol verified against the real ERC-4337/7579 Execution[] path, forge test 9/9 pass on solc 0.8.33.</li>
     <li><strong>Retested — <a href="https://github.com/CallistoSecurity/Smart-contract-auditing/issues/90">CallistoSecurity #90 (ZINZ)</a>:</strong> ERC-20 pre-audit cleared an explicit evidence gate — solc-js recompile structurally matches the on-chain bytecode, interface enumerated (ERC-20 + Burnable, 0 privileged selectors), delivered with a reproducible verify.py. Honest verdict: VERIFIED CLEAN.</li>
     <li><strong>Reported — <a href="https://github.com/open-trust-layer/protocol/issues/35">open-trust-layer/protocol #35</a>:</strong> on an invited external review of a frozen commit, found the in-tree security policy routes reviewers to closed trackers for a superseded review target — a source-binding/identity-drift defect; proposed a promotion-gate CI assertion.</li>
     <li><strong>Reported — <a href="https://github.com/Resomnium/cellos/issues/1">Resomnium/cellos #1</a>:</strong> agent capability scope used an adversarially bypassable substring match and defaulted fail-open; proposed a typed, segment-exact, fail-closed matcher plus a recomputable AuditEntry.</li>
@@ -338,7 +342,7 @@ curl -X POST ${API_BASE}/tsc/validate \\
       <p>Voting power was read from live balance with no per-proposal snapshot, so one 100-token stake drove 300 votes and defeated a 250 quorum. Confirmed with a cargo-test PoC against the real contracts; snapshot-at-creation remediation posted. <a href="https://github.com/veracindarella/votechain-contracts/issues/92">Public finding</a>.</p>
       <h2>ERC-20 pre-audit VERIFIED CLEAN — CallistoSecurity #90 (ZINZ, EVM, Retested)</h2>
       <p>solc-js recompile structurally matches the on-chain bytecode; interface enumerated as ERC-20 + Burnable with zero privileged selectors; delivered with a reproducible verify.py and its scope limitation stated plainly. An honest clean verdict backed by evidence, not assertion. <a href="https://github.com/CallistoSecurity/Smart-contract-auditing/issues/90">Public finding</a>.</p>
-      <h2>Session-key scope hardening — Conrad-sudo/sh-protocol #1 / PR#2 (ERC-4337/7579, Merge-ready)</h2>
+      <h2>Session-key scope hardening — Conrad-sudo/sh-protocol #1 / PR#2 (ERC-4337/7579, merged 29 September 2026)</h2>
       <p>Per-key (target, selector) session-key scoping via an owner-signed EIP-712 SessionGrant. Merge-ready src/SessionGrantLib.sol was verified against the real ERC-4337/7579 Execution[] path with forge test 9/9 passing on solc 0.8.33. <a href="https://github.com/Conrad-sudo/sh-protocol/pull/2">Public contribution</a>.</p>
       <h2>Source-binding / identity-drift defect — open-trust-layer/protocol #35 (Reported)</h2>
       <p>On an invited external review of a frozen commit, the in-tree security policy routed reviewers to closed trackers for a superseded review target — a source-binding / identity-drift defect. Proposed a promotion-gate CI assertion so the documented review target always matches the reviewed source. <a href="https://github.com/open-trust-layer/protocol/issues/35">Public finding</a>.</p>
@@ -373,6 +377,52 @@ curl -X POST ${API_BASE}/tsc/validate \\
       }
     }],
   },
+  "founder": {
+    title: "Quelum Wilson, Founder of Senueren | Security Engineering",
+    description: "Quelum Wilson founded Senueren Group in Cape Town and builds Quesen, an authorization layer for AI agents. Security findings and merged work, each linked.",
+    canonical: `${ORIGIN}/founder`,
+    body: `<h1>Quelum Wilson</h1>
+      <p>I founded Senueren Group in Cape Town. I build Quesen, a deterministic authorization layer for AI agents, and I lead Shinren, our security research practice. This page lists the work with a link to each public record, so you can check it instead of taking my word.</p>
+      <p>Cape Town, South Africa · <a rel="me" href="https://www.linkedin.com/in/quelumwilson">LinkedIn</a> · <a rel="me" href="https://github.com/Shxnque">GitHub (Shxnque)</a> · <a href="mailto:info@senueren.co.za">info@senueren.co.za</a></p>
+      <h2>What I build</h2>` + P.FOUNDER_BUILT.map((b) => `<h3>${b.name}</h3><p>${b.what}</p><ul>${b.proof.map(link).join("")}</ul>`).join("") + `
+      <h2>Security findings</h2>
+      <ul>` + P.FOUNDER_FINDINGS.map((f) => `<li><strong>${f.title}</strong> (${f.stack}, ${f.level}). ${f.note} <a href="${f.href}">${f.where}</a></li>`).join("") + `</ul>
+      <h2>Open-source contributions</h2>
+      <ul>` + P.FOUNDER_UPSTREAM.map((u) => `<li>${u.what}. <a href="${u.href}">${u.where}</a>: ${u.state}, ${u.date}.</li>`).join("") + `</ul>
+      <h3>Standards discussions</h3>
+      <ul>` + P.FOUNDER_STANDARDS.map(link).join("") + `</ul>` + credentialsHtml + `
+      <ul><li><a href="/services">Security reviews and prices</a></li><li><a href="/evidence">The full evidence record</a></li><li><a href="/about">About Senueren</a></li></ul>`,
+    jsonld: [{ "@context": "https://schema.org", "@type": "ProfilePage", "url": `${ORIGIN}/founder`, "name": "Quelum Wilson, Founder of Senueren", "dateModified": "2026-12-15", "isPartOf": { "@type": "WebSite", "name": "Senueren", "url": `${ORIGIN}/` }, "mainEntity": (({ "@context": _c, ...person }) => person)(founderLd) }],
+  },
+  "soroban-security-review": {
+    title: "Soroban Smart Contract Security Review (Rust) | Senueren",
+    description: "Security review of one Soroban (Rust) contract component at a frozen commit. Every confirmed finding ships with a proof of concept you can run.",
+    canonical: `${ORIGIN}/soroban-security-review`,
+    body: `<h1>Soroban smart contract security review</h1>
+      <p>A targeted review of one Soroban (Rust) component at a frozen commit: a vault, an escrow, a governance module, an access-control path. You get the findings that hold up, each with a proof of concept you can run yourself.</p>
+      <h2>What the review reads for</h2>
+      <dl>` + P.SOROBAN_READS.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("") + `</dl>
+      <h2>Public Soroban findings</h2>
+      <ul>` + P.SOROBAN_PUBLIC_WORK.map((w) => `<li><strong>${w.title}</strong> (${w.level}). ${w.note} <a href="${w.href}">${w.where}</a></li>`).join("") + `</ul>
+      <h2>What you receive</h2>
+      <ul>` + P.SOROBAN_DELIVERED.map((d) => `<li>${d}</li>`).join("") + `</ul>
+      <p>Terms: written authorization and scope first, first payment before work, source review and local reproduction only. <a href="/trust">Engagement terms</a>.</p>` + faqHtml(P.SOROBAN_FAQ) + `
+      <ul><li><a href="/services">Security reviews and prices</a></li><li><a href="/case-studies">Case studies</a></li><li><a href="/sample-report">Sample report</a></li><li><a href="/founder">The reviewer</a></li></ul>`,
+    jsonld: [faqLd(P.SOROBAN_FAQ), { "@context": "https://schema.org", "@type": "Service", "name": "Soroban smart contract security review", "serviceType": "Smart contract security review", "url": `${ORIGIN}/soroban-security-review`, "provider": { "@type": "Organization", "name": "Senueren", "url": `${ORIGIN}/` }, "areaServed": "Worldwide", "description": "Targeted security review of one Soroban (Rust) contract component at a frozen commit, with a runnable proof of concept for every confirmed finding." }],
+  },
+  "mcp-security-checklist": {
+    title: "MCP Server Security Checklist: 15 Checks | Senueren",
+    description: "The fifteen checks Senueren runs against an MCP server or AI agent tool boundary, and how to test each: authorization, SSRF, token passthrough and more.",
+    canonical: `${ORIGIN}/mcp-security-checklist`,
+    body: `<h1>MCP server security checklist</h1>
+      <p>The fifteen checks we run against every MCP server and agent tool boundary we review, with how to test each one. Use it on your own server. It is the fixed checklist behind our reviews, published in full.</p>
+      <h2>The fifteen checks</h2>
+      <ol>` + P.MCP_CHECKS.map(([k, v]) => `<li><h3>${k}</h3><p>${v}</p></li>`).join("") + `</ol>
+      <h2>Where the checklist stops</h2>
+      <p>A checklist finds known shapes of mistake. It does not model how several agents share authority, and it does not prove that an approved action is the one that runs. For that second problem we build Quesen, which binds a decision to the exact call so the executor can refuse anything else. <a href="/agent-authorization">How agent authorization works</a>. <a href="/try">Try the engine</a>.</p>` + faqHtml(P.MCP_FAQ) + `
+      <ul><li><a href="/services">Security reviews and prices</a></li><li><a href="/sample-report">Sample report</a></li><li><a href="/founder">The reviewer</a></li></ul>`,
+    jsonld: [faqLd(P.MCP_FAQ), { "@context": "https://schema.org", "@type": "Article", "headline": "MCP server security checklist: 15 checks", "url": `${ORIGIN}/mcp-security-checklist`, "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": { "@type": "Person", "name": "Quelum Wilson", "url": `${ORIGIN}/founder` }, "publisher": { "@type": "Organization", "name": "Senueren", "url": `${ORIGIN}/`, "logo": { "@type": "ImageObject", "url": OG_IMAGE } }, "about": ["Model Context Protocol", "MCP server security", "AI agent security"] }],
+  },
   "legacy": {
     title: "Legacy Infrastructure — Bespoke Sites & Platforms for Founders | Senueren",
     description: "Senueren designs and builds bespoke legacy infrastructure — production websites and platforms for founders, brands and operators — architected, built and maintained end to end by the same team.",
@@ -396,8 +446,9 @@ curl -X POST ${API_BASE}/tsc/validate \\
         <li><a href="/why">Why deterministic trust matters</a></li>
         <li><a href="/evidence">What we can prove today</a></li>
         <li><a href="/contact">Contact</a></li>
-      </ul>` + credentialsHtml + faqHtml(ABOUT_FAQ),
-    jsonld: [faqLd(ABOUT_FAQ), founderLd],
+      </ul>
+      <p>Founder: <a href="/founder">Quelum Wilson</a>, with the public record of the work and the founder's learning credentials.</p>` + faqHtml(ABOUT_FAQ),
+    jsonld: [faqLd(ABOUT_FAQ)],
   },
   "faq": {
     title: "FAQ — Senueren, Quesen & Shinren | Frequently Asked Questions",
@@ -480,6 +531,9 @@ function apply(template, cfg, route = "") {
   html = html.replace(/<meta property="og:url" content="[\s\S]*?"\s*\/>/, `<meta property="og:url" content="${cfg.canonical}" />`);
   html = html.replace(/<meta name="twitter:title" content="[\s\S]*?"\s*\/>/, `<meta name="twitter:title" content="${esc(cfg.title)}" />`);
   html = html.replace(/<meta name="twitter:description" content="[\s\S]*?"\s*\/>/, `<meta name="twitter:description" content="${esc(cfg.description)}" />`);
+  // The template's FAQPage describes the home page FAQ. Structured data must match what the
+  // page shows, so every other route drops it and carries only its own.
+  if (route) html = html.replace(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"@type":\s*"FAQPage"(?:(?!<\/script>)[\s\S])*?<\/script>/, "");
   // JSON-LD structured data: WebPage + publisher Organization graph (rich indexing).
   const ld = {
     "@context": "https://schema.org",

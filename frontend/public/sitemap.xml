@@ -102,4 +102,22 @@
     <priority>0.75</priority>
     <lastmod>2026-12-13</lastmod>
   </url>
+  <url>
+    <loc>https://senueren.co.za/founder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://senueren.co.za/soroban-security-review</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://senueren.co.za/mcp-security-checklist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
 </urlset>
