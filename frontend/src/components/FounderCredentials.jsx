@@ -38,8 +38,10 @@ export const CREDENTIALS = [
     status: "practice",
     evidence: [
       { label: "Ed25519-signed Quesen receipts, with verifiers anyone can run offline", href: `${QUESEN_REPO}/tree/main/verify` },
+      { label: "SDK release workflow that records Sigstore-signed build provenance (Python)", href: "https://github.com/Shxnque/quesen-sdk-py/blob/main/.github/workflows/release.yml" },
+      { label: "The same for the JavaScript SDK", href: "https://github.com/Shxnque/quesen-sdk-js/blob/main/.github/workflows/release.yml" },
     ],
-    next: "Sigstore keyless signing and build provenance for the Quesen SDK releases. Not implemented yet.",
+    next: "The first registry release built this way. A build of 0.9.0 was signed and verified on 15 December 2026; the 0.8.0 packages on PyPI and npm were uploaded by hand and carry no provenance.",
   },
   {
     id: "2e5f5895-0dc0-4ab1-860d-8391befb9cda",
