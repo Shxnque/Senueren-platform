@@ -20,6 +20,7 @@ import TryQuesenPage from "./components/TryQuesenPage";
 import ServicesPage from "./components/ServicesPage";
 import AgentAuthorizationPage from "./components/AgentAuthorizationPage";
 import CaseStudiesPage from "./components/CaseStudiesPage";
+import FounderCredentials from "./components/FounderCredentials";
 
 const CONTACT_EMAIL = "info@senueren.co.za";
 const CONTACT_WHATSAPP_DISPLAY = "067 326 7417";
@@ -924,6 +925,10 @@ const AboutPage = () => {
             </div>
           </FadeIn>
 
+          <FadeIn delay={160}>
+            <FounderCredentials />
+          </FadeIn>
+
           {/* Key Facts — crawlable definition list for AI search / AEO (verifiable facts only) */}
           <FadeIn delay={175}>
             <div className="bg-[#0F1419] border border-[#1A2332] rounded-2xl p-8 md:p-10">
@@ -941,6 +946,7 @@ const AboutPage = () => {
                   ["Response time", "Within one working day"],
                   ["Website", "senueren.co.za"],
                   ["GitHub", "github.com/Shxnque"],
+                  ["Founder credentials", "Four learning badges (The Linux Foundation, AttackIQ, IBM SkillsBuild), verifiable on Credly"],
                   ["Public record", "Verifiable engagements at senueren.co.za/evidence"],
                 ].map(([k, v]) => (
                   <div key={k} className="border-b border-[#1A2332] pb-3">

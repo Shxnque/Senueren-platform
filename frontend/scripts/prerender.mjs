@@ -54,6 +54,39 @@ const ABOUT_FAQ = [
 const faqHtml = (items) => `<h2>Frequently asked questions</h2>` + items.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("");
 const faqLd = (items) => ({ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })) });
 
+// Founder learning credentials (mirrors src/components/FounderCredentials.jsx). Titles,
+// issuers and dates are as shown on each public Credly record on 2026-12-15.
+const FOUNDER_CREDENTIALS = [
+  ["cd6b2e61-dfc2-40b1-bb49-05559d124af4", "LFD121: Developing Secure Software", "The Linux Foundation", "Secure software development"],
+  ["5301a6da-c5c8-4afb-adfa-451c3f9508af", "LFS182: Securing Your Software Supply Chain with Sigstore", "The Linux Foundation", "Software supply-chain security"],
+  ["2e5f5895-0dc0-4ab1-860d-8391befb9cda", "Foundations of Purple Teaming", "AttackIQ", "Purple teaming"],
+  ["039a74f1-5162-47ff-b5c2-0dcd8d5fecc0", "Cybersecurity Fundamentals", "IBM SkillsBuild", "Foundational cybersecurity"],
+];
+const credlyUrl = (id) => `https://www.credly.com/badges/${id}/public_url`;
+const credentialsHtml = `<h2>Security engineering and professional development</h2>
+      <p>Four learning credentials earned by the founder, Quelum Wilson, each verifiable on Credly. They are course badges held by the founder personally. They are not professional certifications and are not certifications held by Senueren as a company.</p>
+      <ul>` + FOUNDER_CREDENTIALS.map(([id, name, issuer, area]) => `<li><a href="${credlyUrl(id)}">${name}</a>, issued by ${issuer} on 15 December 2026. Subject: ${area}.</li>`).join("") + `</ul>
+      <p>Credentials establish learning. Engineering evidence establishes capability. See <a href="/evidence">the evidence</a>.</p>`;
+const founderLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Quelum Wilson",
+  "jobTitle": "Founder",
+  "worksFor": { "@type": "Organization", "name": "Senueren", "url": `${ORIGIN}/` },
+  "address": { "@type": "PostalAddress", "addressLocality": "Cape Town", "addressCountry": "ZA" },
+  "url": `${ORIGIN}/about`,
+  "sameAs": ["https://github.com/Shxnque"],
+  "hasCredential": FOUNDER_CREDENTIALS.map(([id, name, issuer, area]) => ({
+    "@type": "EducationalOccupationalCredential",
+    "name": name,
+    "credentialCategory": "Learning badge",
+    "about": area,
+    "dateCreated": "2026-12-15",
+    "url": credlyUrl(id),
+    "recognizedBy": { "@type": "Organization", "name": issuer },
+  })),
+};
+
 // Shared Shinren evidence (mirrors /evidence + /shinren React) — crawlable text.
 const SHINREN_HTML = `
   <h2>Shinren security research — findings (rung-honest)</h2>
@@ -363,8 +396,8 @@ curl -X POST ${API_BASE}/tsc/validate \\
         <li><a href="/why">Why deterministic trust matters</a></li>
         <li><a href="/evidence">What we can prove today</a></li>
         <li><a href="/contact">Contact</a></li>
-      </ul>` + faqHtml(ABOUT_FAQ),
-    jsonld: [faqLd(ABOUT_FAQ)],
+      </ul>` + credentialsHtml + faqHtml(ABOUT_FAQ),
+    jsonld: [faqLd(ABOUT_FAQ), founderLd],
   },
   "faq": {
     title: "FAQ — Senueren, Quesen & Shinren | Frequently Asked Questions",
