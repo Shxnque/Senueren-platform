@@ -519,7 +519,21 @@ curl -X POST ${API_BASE}/tsc/validate \\
   },
 };
 
-function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+
+// JSON serialization alone is not safe inside an HTML script element: the HTML
+// parser recognizes </script> before JavaScript/JSON gets to interpret strings.
+export function scriptJson(value) {
+  const escapes = { "<": "\\u003c", ">": "\\u003e", "&": "\\u0026", "\u2028": "\\u2028", "\u2029": "\\u2029" };
+  return JSON.stringify(value).replace(/[<>&\u2028\u2029]/g, (c) => escapes[c]);
+}
+
+function versionLabel(value) {
+  // A display label, not arbitrary upstream markup. Reject rather than coerce or
+  // truncate malformed values; a healthy API without a usable label is degraded.
+  return typeof value === "string" && value.length > 0 && value.length <= 32
+    && /^[0-9A-Za-z]/.test(value) && !/[^0-9A-Za-z.+-]/.test(value) ? value : null;
+}
 
 function apply(template, cfg, route = "") {
   let html = template;
@@ -552,7 +566,7 @@ function apply(template, cfg, route = "") {
       "sameAs": ["https://github.com/Shxnque", "https://twitter.com/SenuerenGroup"]
     }
   };
-  html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n</head>`);
+  html = html.replace("</head>", `  <script type="application/ld+json">${scriptJson(ld)}</script>\n</head>`);
   // BreadcrumbList for non-home routes (Home > … > current), improves rich results.
   if (route) {
     const segs = route.split("/");
@@ -564,13 +578,13 @@ function apply(template, cfg, route = "") {
       items.push({ "@type": "ListItem", "position": i + 2, "name": name, "item": `${ORIGIN}${acc}` });
     });
     const crumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items };
-    html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(crumb)}</script>\n</head>`);
+    html = html.replace("</head>", `  <script type="application/ld+json">${scriptJson(crumb)}</script>\n</head>`);
   }
   // Optional route-specific structured data (e.g. Service on /services). Injected
   // post-build so it is never stripped by the HTML minifier (see craco.config.js).
   if (Array.isArray(cfg.jsonld)) {
     for (const block of cfg.jsonld) {
-      html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(block)}</script>\n</head>`);
+      html = html.replace("</head>", `  <script type="application/ld+json">${scriptJson(block)}</script>\n</head>`);
     }
   }
   // Inject crawlable content into the (empty) root container.
@@ -603,7 +617,10 @@ async function liveStatus() {
     if (h.ok) { try { healthOk = (await h.json()).status === "ok"; } catch { healthOk = false; } }
     if (!healthOk) return { status: "unavailable", version: null, checked_at };
     let version = null;
-    try { version = (await (await get("/version")).json()).engine_version || null; } catch { /* degraded */ }
+    try {
+      const response = await get("/version");
+      if (response.ok) version = versionLabel((await response.json()).engine_version);
+    } catch { /* degraded */ }
     return { status: version ? "operational" : "degraded", version, checked_at };
   } catch {
     return { status: "undetermined", version: null, checked_at };
@@ -612,10 +629,10 @@ async function liveStatus() {
 const STATUS = await liveStatus();
 const STATUS_LABEL = { operational: "Operational", degraded: "Degraded", unavailable: "Unavailable", undetermined: "Not determined" }[STATUS.status];
 console.log(`prerender: live status ${STATUS.status} ${STATUS.version || ""} at ${STATUS.checked_at}`);
-routes[""].body += `\n      <p data-status="quesen-api">Quesen API status when this page was built (${STATUS.checked_at}): <strong>${STATUS_LABEL}</strong>${STATUS.version ? `, engine ${STATUS.version}` : ""}. Live: <a href="${API_BASE}/health">${API_BASE}/health</a>.</p>`;
+routes[""].body += `\n      <p data-status="quesen-api">Quesen API status when this page was built (${esc(STATUS.checked_at)}): <strong>${esc(STATUS_LABEL)}</strong>${STATUS.version ? `, engine ${esc(STATUS.version)}` : ""}. Live: <a href="${API_BASE}/health">${API_BASE}/health</a>.</p>`;
 
 const template = readFileSync(join(BUILD, "index.html"), "utf8").replace(
-  "</head>", `  <script>window.__QUESEN_STATUS__=${JSON.stringify(STATUS)};</script>\n</head>`);
+  "</head>", `  <script>window.__QUESEN_STATUS__=${scriptJson(STATUS)};</script>\n</head>`);
 let n = 0;
 for (const [route, cfg] of Object.entries(routes)) { writeRoute(route, apply(template, cfg, route)); n++; }
 console.log(`prerender: wrote ${n} routes into ${BUILD}`);

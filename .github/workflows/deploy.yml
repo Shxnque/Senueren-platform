@@ -38,7 +38,13 @@ jobs:
         working-directory: frontend
         run: yarn install --frozen-lockfile
 
-      - name: Build
+      - name: Prerender security regression tests
+        # Guard the actual prerender path before creating a publishable artifact.
+        # Python is already supplied by the ubuntu-latest runner; no test packages.
+        working-directory: .
+        run: python3 -m unittest discover -s tests -p 'test_prerender_security.py' -v
+
+      - name: Build production frontend
         working-directory: frontend
         env:
           REACT_APP_BACKEND_URL: ${{ vars.REACT_APP_BACKEND_URL }}
